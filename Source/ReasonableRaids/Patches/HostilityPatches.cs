@@ -3,9 +3,7 @@ using RimWorld;
 using Rokk.ReasonableRaids.Goals;
 using Rokk.ReasonableRaids.Negotiation;
 using Rokk.ReasonableRaids.Rescue;
-using Rokk.ReasonableRaids.Targeted;
 using Verse;
-using Verse.AI;
 using Verse.AI.Group;
 
 namespace Rokk.ReasonableRaids.Patches
@@ -25,17 +23,9 @@ namespace Rokk.ReasonableRaids.Patches
         // This runs very often, so the cheap checks that are almost always false come first
         private static bool AreAtPeace(Pawn raider, Pawn colonist)
         {
-            return IsPeaceful(raider, colonist) || IsRescuerOf(raider, colonist);
-        }
-
-        // Raiders with these duties aren't seen as a threat, but by itself that doesn't stop them from hitting colonists
-        // who stand right next to them
-        private static bool IsPeaceful(Pawn raider, Pawn colonist)
-        {
-            DutyDef duty = raider.mindState?.duty?.def;
-            return duty != null
-                && (duty == NegotiationDefOf.RR_PrepareInPeace || duty == TargetedDefOf.RR_LeaveInPeace)
-                && colonist.Faction == Faction.OfPlayer;
+            // Peaceful raiders aren't seen as a threat, but by itself that doesn't stop them from hitting colonists who
+            // stand right next to them
+            return (NegotiationUtility.IsInPeace(raider) && colonist.Faction == Faction.OfPlayer) || IsRescuerOf(raider, colonist);
         }
 
         // Slaves belong to the player's faction, so raiders would normally shoot the people they came to free,

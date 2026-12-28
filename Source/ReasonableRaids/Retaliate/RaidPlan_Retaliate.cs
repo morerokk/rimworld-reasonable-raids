@@ -58,8 +58,8 @@ namespace Rokk.ReasonableRaids.Retaliate
         {
             graph.transitions.RemoveAll(IsVanillaReasonToStop);
 
-            List<LordToil> assaults = graph.lordToils.Where(IsAssault).ToList();
-            List<LordToil> others = graph.lordToils.Where(toil => !IsAssault(toil) && !(toil is LordToil_ExitMap)).ToList();
+            List<LordToil> assaults = graph.lordToils.Where(RaidGraphUtility.IsAssault).ToList();
+            List<LordToil> others = graph.lordToils.Where(toil => !RaidGraphUtility.IsAssault(toil) && !(toil is LordToil_ExitMap)).ToList();
             if (assaults.Count == 0)
             {
                 Log.Warning($"[Reasonable Raids] Can't use {goal.defName} for {lord.LordJob}, because it never assaults the colony.");
@@ -74,15 +74,10 @@ namespace Rokk.ReasonableRaids.Retaliate
             RaidGraphUtility.AddLeaveTransition(this, graph, assaults[0], leave, RaidOutcome.GaveUp, goal.gaveUpMessage).AddSources(assaults.Skip(1));
         }
 
-        private static bool IsAssault(LordToil toil)
-        {
-            return toil is LordToil_AssaultColony || toil is LordToil_AssaultColonySappers || toil is LordToil_AssaultColonyBreaching;
-        }
-
         // Making peace still ends the raid
         private static bool IsVanillaReasonToStop(Transition transition)
         {
-            return transition.sources.Any(IsAssault)
+            return transition.sources.Any(RaidGraphUtility.IsAssault)
                 && transition.triggers.Any(trigger => trigger is Trigger_FractionColonyDamageTaken
                     || trigger is Trigger_KidnapVictimPresent
                     || trigger is Trigger_HighValueThingsAround
@@ -92,7 +87,7 @@ namespace Rokk.ReasonableRaids.Retaliate
         protected override void UpdateProgress(Map map, List<Lord> lords)
         {
             CountHarmedColonists(map);
-            if (attackedInTick < 0 && lords.Any(lord => IsAssault(lord.CurLordToil)))
+            if (attackedInTick < 0 && lords.Any(lord => RaidGraphUtility.IsAssault(lord.CurLordToil)))
             {
                 attackedInTick = Find.TickManager.TicksGame;
             }

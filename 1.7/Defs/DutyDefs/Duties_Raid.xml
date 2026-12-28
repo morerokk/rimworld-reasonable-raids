@@ -20,7 +20,7 @@
 				<!-- Drop pod raiders may have to make a way out before they can take anything -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
 				<!-- Make their way to the loot, breaks through walls and doors if there's no open route -->
-				<li Class="JobGiver_AISapper" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>
@@ -48,7 +48,7 @@
 				</li>
 				<li Class="Rokk.ReasonableRaids.Smash.JobGiver_SmashTarget" />
 				<!-- Make their way to the targets, breaks through walls and doors if there's no open route -->
-				<li Class="JobGiver_AISapper" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>
@@ -79,7 +79,7 @@
 				<!-- Drop pod raiders may have to make a way out before they can take anyone -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
 				<!-- Make their way to the colonists, breaks through walls and doors if there's no open route -->
-				<li Class="JobGiver_AISapper" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>
@@ -111,7 +111,7 @@
 				<!-- Drop pod raiders may have to make a way out before they can take anyone along -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
 				<!-- Make their way to their people, breaks through walls and doors if there's no open route -->
-				<li Class="JobGiver_AISapper" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>

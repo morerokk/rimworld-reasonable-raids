@@ -20,6 +20,24 @@ namespace Rokk.ReasonableRaids.Abduct
             return taken + lords.Sum(lord => lord.ownedPawns.Count(RaidGoalWorker_Abduct.IsCarryingCaptive));
         }
 
+        public override void Update(Map map, List<Lord> lords)
+        {
+            foreach (Pawn raider in lords.SelectMany(lord => lord.ownedPawns).Where(RaidGoalWorker_Abduct.IsCarryingCaptive))
+            {
+                TieUp((Pawn)raider.carryTracker.CarriedThing);
+            }
+            base.Update(map, lords);
+        }
+
+        // Raiders drop captives who can walk again, and many captives would recover before they reach the edge of the map
+        private static void TieUp(Pawn captive)
+        {
+            if (!captive.health.hediffSet.HasHediff(AbductDefOf.RR_TiedUp))
+            {
+                captive.health.AddHediff(AbductDefOf.RR_TiedUp);
+            }
+        }
+
         /// <summary>Whether someone else should go and grab a captive, counting the raiders who are already doing that.</summary>
         public bool NeedsMoreGrabbers(Map map)
         {

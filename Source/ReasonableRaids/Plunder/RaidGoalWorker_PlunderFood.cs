@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -48,6 +50,12 @@ namespace Rokk.ReasonableRaids.Plunder
                 weight *= highTechFactor;
             }
             return AreTimesHard((Map)parms.target) ? weight * hardTimesFactor : weight;
+        }
+
+        public override bool IsUsefulTo(List<Pawn> raiders)
+        {
+            // Some mods have factions of robots
+            return raiders.Any(raider => raider.RaceProps.Humanlike && raider.needs?.food != null);
         }
 
         private static bool AreTimesHard(Map map)

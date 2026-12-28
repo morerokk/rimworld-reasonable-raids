@@ -1,4 +1,5 @@
 using RimWorld;
+using Verse;
 using Verse.AI;
 
 namespace Rokk.ReasonableRaids.Abduct
@@ -7,6 +8,7 @@ namespace Rokk.ReasonableRaids.Abduct
     public static class AbductDefOf
     {
         public static DutyDef RR_Abduct;
+        public static HediffDef RR_TiedUp;
 
         static AbductDefOf()
         {

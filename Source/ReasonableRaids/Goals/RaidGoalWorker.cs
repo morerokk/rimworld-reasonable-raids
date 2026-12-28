@@ -21,6 +21,14 @@ namespace Rokk.ReasonableRaids.Goals
             return def.strategies ?? Enumerable.Empty<RaidStrategyDef>();
         }
 
+        /// <summary>Other mods can still change the strategy after this goal was picked.</summary>
+        public bool AllowsStrategy(RaidStrategyDef strategy, IncidentParms parms)
+        {
+            List<RaidStrategyDef> strategies = StrategiesFor(parms).ToList();
+            // Strategies from other mods usually come with a reason of their own
+            return strategies.Count > 0 ? strategies.Contains(strategy) : strategy.modContentPack?.IsOfficialMod == true;
+        }
+
         /// <summary>Makes the plan for one raid, or returns null if the goal turns out not to be possible.</summary>
         public virtual RaidPlan TryMakePlan(IncidentParms parms)
         {

@@ -21,6 +21,12 @@ namespace Rokk.ReasonableRaids.Plunder
 
         protected abstract bool IsWantedKind(Thing thing);
 
+        /// <summary>Whether this kind of loot is of any use to these raiders.</summary>
+        public virtual bool IsUsefulTo(List<Pawn> raiders)
+        {
+            return true;
+        }
+
         public override bool IsTarget(Thing thing, Faction raiders)
         {
             return thing.def.stealable

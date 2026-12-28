@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Rokk.ReasonableRaids.Compat.CombatExtended</RootNamespace>
+    <AssemblyName>ReasonableRaids.Compat.CombatExtended</AssemblyName>
+    <Version>0.1.0</Version>
+    <Authors>Rokk</Authors>
+    <OutputPath>..\..\..\Compat\CombatExtended\1.7\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile-time references only. The game and the Harmony mod provide the real assemblies. -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ReasonableRaids\ReasonableRaids.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- From the Steam Workshop version of the mod -->
+    <Reference Include="CombatExtended">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2890901044\Assemblies\CombatExtended.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

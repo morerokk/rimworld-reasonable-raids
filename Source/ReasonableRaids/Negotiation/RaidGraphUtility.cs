@@ -9,6 +9,12 @@ namespace Rokk.ReasonableRaids.Negotiation
     /// <summary>Helps plans to change how vanilla raids behave.</summary>
     public static class RaidGraphUtility
     {
+        /// <summary>Whether raiders in this toil are attacking the colony, in any of the ways that vanilla has.</summary>
+        public static bool IsAssault(LordToil toil)
+        {
+            return toil is LordToil_AssaultColony || toil is LordToil_AssaultColonySappers || toil is LordToil_AssaultColonyBreaching;
+        }
+
         /// <summary>Puts a toil in the exact place of another one, including all transitions from and to it.</summary>
         public static void ReplaceToil(StateGraph graph, LordToil original, LordToil replacement)
         {

@@ -44,6 +44,16 @@ namespace Rokk.ReasonableRaids.Goals
 
         public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterExtraDetail).Resolve().CapitalizeFirst();
 
+        /// <summary>
+        /// Whether these raiders can do what they came for. This runs once they exist, but before the player hears about them.
+        /// If not, it becomes a vanilla raid.
+        /// </summary>
+        public virtual bool IsPossibleFor(List<Pawn> raiders)
+        {
+            // Animals and mechs can't negotiate
+            return !goal.CanBePaidOff || raiders.Any(raider => raider.RaceProps.Humanlike);
+        }
+
         // The members below are only used when goal.CanBePaidOff
 
         /// <summary>What the raiders want, for the menu option to offer it.</summary>

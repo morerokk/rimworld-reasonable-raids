@@ -35,6 +35,11 @@ namespace Rokk.ReasonableRaids.Targeted
             return true;
         }
 
+        public override bool IsPossibleFor(List<Pawn> raiders)
+        {
+            return base.IsPossibleFor(raiders) && raiders.Any(CanContribute);
+        }
+
         /// <summary>
         /// Whether the raiders still have something to do when there are no targets left that they can reach.
         /// If not, they give up.
@@ -59,27 +64,28 @@ namespace Rokk.ReasonableRaids.Targeted
 
         public override void ModifyGraph(Lord lord, StateGraph graph)
         {
-            int assaultIndex = graph.lordToils.FindIndex(toil => toil is LordToil_AssaultColony);
-            if (assaultIndex < 0)
+            // Usually there's only one, but sappers and breachers have an extra one that comes first. Some mods turn every
+            // raid into that.
+            List<LordToil> assaults = graph.lordToils.Where(RaidGraphUtility.IsAssault).ToList();
+            if (assaults.Count == 0)
             {
                 Log.Warning($"[Reasonable Raids] Can't use {goal.defName} for {lord.LordJob}, because it never assaults the colony.");
                 return;
             }
 
-            // The new toil takes the exact place of the assault toil, because the game expects the first toil
+            // The new toil takes the exact place of the first assault toil, because the game expects the first toil
             // to be the starting one
-            LordToil assault = graph.lordToils[assaultIndex];
-            LordToil pursue = new LordToil_PursueTargets(this) { useAvoidGrid = assault.useAvoidGrid };
-            graph.lordToils[assaultIndex] = pursue;
+            LordToil pursue = new LordToil_PursueTargets(this) { useAvoidGrid = assaults[0].useAvoidGrid };
+            graph.lordToils[graph.lordToils.IndexOf(assaults[0])] = pursue;
 
             foreach (Transition transition in graph.transitions)
             {
-                if (transition.target == assault)
+                if (assaults.Contains(transition.target))
                 {
                     transition.target = pursue;
                 }
                 // Making peace still ends the raid. Vanilla's other reasons to stop assaulting are replaced by the ones below.
-                if (transition.sources.Remove(assault) && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))
+                if (transition.sources.RemoveAll(assaults.Contains) > 0 && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))
                 {
                     transition.sources.Add(pursue);
                 }

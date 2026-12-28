@@ -28,6 +28,11 @@ namespace Rokk.ReasonableRaids.Plunder
             return Worker.TryMakeOffer(negotiator, wanted, out offer);
         }
 
+        public override bool IsPossibleFor(List<Pawn> raiders)
+        {
+            return base.IsPossibleFor(raiders) && Worker.IsUsefulTo(raiders);
+        }
+
         protected override bool CanContribute(Pawn pawn)
         {
             return CarryUtility.CanCarryOff(pawn);

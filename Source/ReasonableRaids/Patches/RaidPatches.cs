@@ -21,6 +21,20 @@ namespace Rokk.ReasonableRaids.Patches
         }
     }
 
+    [HarmonyPatch(typeof(IncidentWorker_Raid), nameof(IncidentWorker_Raid.TryGenerateRaidInfo))]
+    internal static class Patch_CheckGoal
+    {
+        // Other mods can use the same moment to change the raid
+        [HarmonyPriority(Priority.Last)]
+        private static void Postfix(IncidentParms parms, List<Pawn> pawns, bool __result)
+        {
+            if (__result && pawns != null)
+            {
+                RaidGoalSelector.CheckGoal(parms, pawns);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "GetLetterText")]
     internal static class Patch_ExplainGoalInLetter
     {

@@ -18,9 +18,7 @@ namespace Rokk.ReasonableRaids.Targeted
             {
                 return null;
             }
-            using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, exit, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings));
-            Thing blocker = path.FirstBlockingBuilding(out IntVec3 cellBefore, pawn);
-            return blocker == null ? null : DigUtility.PassBlockerJob(pawn, blocker, cellBefore, canMineMineables: true, canMineNonMineables: true);
+            return BreakThroughUtility.TryMakeBreakThroughJob(pawn, exit);
         }
     }
 }

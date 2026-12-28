@@ -5,7 +5,7 @@ namespace Rokk.ReasonableRaids
 {
     public class Core : Mod
     {
-        internal static Harmony Harmony;
+        public static Harmony Harmony { get; private set; }
 
         public Core(ModContentPack content) : base(content)
         {

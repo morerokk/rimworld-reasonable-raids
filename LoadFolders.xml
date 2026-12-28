@@ -5,5 +5,8 @@
 		<li>Common</li>
 		<li>1.7</li>
 		<li IfModActive="Sarg.AlphaMemes,Sarg.AlphaMemes_steam">Compat/AlphaMemes/1.7</li>
+		<li IfModActive="CETeam.CombatExtended,CETeam.CombatExtended_steam">Compat/CombatExtended/1.7</li>
+		<li IfModActive="Dubwise.Rimatomics,Dubwise.Rimatomics_steam">Compat/Rimatomics/1.7</li>
+		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.SettlersModule,OskarPotocki.VanillaFactionsExpanded.SettlersModule_steam">Compat/VFESettlers/1.7</li>
 	</v1.7>
 </loadFolders>

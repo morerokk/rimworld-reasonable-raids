@@ -17,5 +17,16 @@
 		</li>
 	</modDependencies>
 
+	<loadAfter>
+		<li>CETeam.CombatExtended</li>
+		<li>Dubwise.Rimatomics</li>
+		<li>OskarPotocki.VanillaFactionsExpanded.SettlersModule</li>
+	</loadAfter>
+
+	<incompatibleWith>
+		<!-- CAI 5000 - Advanced AI + Fog Of War. Its fog of war also hides things from the raiders. -->
+		<li>krkr.rule56</li>
+	</incompatibleWith>
+
 	<description>Reworks raids so that every raid has a reason for attacking you, a way of attacking that fits that reason, and a point at which the raiders are satisfied or back off.</description>
 </ModMetaData>

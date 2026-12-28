@@ -42,7 +42,7 @@ namespace Rokk.ReasonableRaids.Patches
         {
             if (!__state && factionBase.Destroyed)
             {
-                GrudgeTracker.Current?.Add(factionBase.Faction, RetaliateDefOf.RR_DestroyedSettlement, RetaliateDefOf.RR_DestroyedSettlement.severity, factionBase.Label);
+                GrudgeUtility.RememberDestruction(factionBase);
             }
         }
     }
@@ -59,10 +59,9 @@ namespace Rokk.ReasonableRaids.Patches
         {
             // Without hostility, there were never any enemies to defeat
             if (!__state && ___allEnemiesDefeatedSignalSent
-                && __instance.Faction != null && __instance.Faction.HostileTo(Faction.OfPlayer)
-                && __instance.parts.Any(part => part.def.Worker is SitePartWorker_WorkSite))
+                && __instance.Faction != null && __instance.Faction.HostileTo(Faction.OfPlayer))
             {
-                GrudgeTracker.Current?.Add(__instance.Faction, RetaliateDefOf.RR_RaidedWorksite, RetaliateDefOf.RR_RaidedWorksite.severity, __instance.Label);
+                GrudgeUtility.RememberDestruction(__instance);
             }
         }
     }

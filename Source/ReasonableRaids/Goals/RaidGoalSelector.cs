@@ -3,6 +3,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using RimWorld;
 using RimWorld.QuestGen;
+using Rokk.ReasonableRaids.Compat;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Goals
@@ -71,6 +72,28 @@ namespace Rokk.ReasonableRaids.Goals
             if (forcedGoal != null)
             {
                 Log.Warning($"[Reasonable Raids] {forcedGoal.defName} isn't possible for this raid, so it will be a vanilla raid. {parms}");
+            }
+        }
+
+        /// <summary>Drops the goal if it turns out not to fit the raid. Runs once the raiders exist, but before the letter is made.</summary>
+        public static void CheckGoal(IncidentParms parms, List<Pawn> raiders)
+        {
+            RaidPlan plan = PendingPlanFor(parms);
+            if (plan == null)
+            {
+                return;
+            }
+            string problem = !plan.goal.worker.AllowsStrategy(parms.raidStrategy, parms) ? $"another mod made it use {parms.raidStrategy.defName}"
+                : !plan.IsPossibleFor(raiders) ? "these raiders can't do it"
+                : SimpleWarrants.IsRaidForWarrant ? "it's after someone with a warrant"
+                : null;
+            if (problem != null)
+            {
+                pendingPlans.Remove(parms);
+                if (forcedGoal != null)
+                {
+                    Log.Warning($"[Reasonable Raids] Dropped {plan.goal.defName} for this raid, because {problem}. {parms}");
+                }
             }
         }
 

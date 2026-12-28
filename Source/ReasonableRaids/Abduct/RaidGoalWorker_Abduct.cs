@@ -51,7 +51,8 @@ namespace Rokk.ReasonableRaids.Abduct
 
         public static bool IsCarryingCaptive(Pawn pawn)
         {
-            return pawn.CurJobDef == JobDefOf.Kidnap && pawn.carryTracker?.CarriedThing is Pawn;
+            // Some mods also make raiders use this job to carry their own people home
+            return pawn.CurJobDef == JobDefOf.Kidnap && pawn.carryTracker?.CarriedThing is Pawn carried && carried.Faction != pawn.Faction;
         }
     }
 }
