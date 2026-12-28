@@ -6,6 +6,7 @@ namespace Rokk.ReasonableRaids.Goals
     public static class RaidGoalDefOf
     {
         public static RaidGoalDef RR_Intimidation;
+        public static RaidGoalDef RR_Retaliation;
 
         static RaidGoalDefOf()
         {

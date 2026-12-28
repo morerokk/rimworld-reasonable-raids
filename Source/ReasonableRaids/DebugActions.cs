@@ -3,6 +3,7 @@ using System.Linq;
 using LudeonTK;
 using RimWorld;
 using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.Retaliate;
 using Verse;
 
 namespace Rokk.ReasonableRaids
@@ -49,6 +50,41 @@ namespace Rokk.ReasonableRaids
             {
                 RaidGoalSelector.forcedGoal = null;
             }
+        }
+
+        [DebugAction("Reasonable Raids", "Give faction a grudge...", allowedGameStates = AllowedGameStates.Playing)]
+        private static List<DebugActionNode> GiveGrudge()
+        {
+            List<DebugActionNode> factionNodes = new List<DebugActionNode>();
+            foreach (Faction faction in Find.FactionManager.AllFactionsVisible.Where(faction => !faction.IsPlayer && faction.def.humanlikeFaction))
+            {
+                DebugActionNode factionNode = new DebugActionNode(faction.Name);
+                foreach (GrievanceDef grievance in DefDatabase<GrievanceDef>.AllDefs)
+                {
+                    factionNode.AddChild(new DebugActionNode(grievance.LabelCap, DebugActionType.Action, () => GiveGrudge(faction, grievance)));
+                }
+                factionNodes.Add(factionNode);
+            }
+            return factionNodes;
+        }
+
+        private static void GiveGrudge(Faction faction, GrievanceDef def)
+        {
+            GrudgeTracker tracker = GrudgeTracker.Current;
+            // Grievances that depend on goodwill act as if it went from neutral to hostile
+            tracker.Add(faction, def, def.severity + 75 * def.severityPerGoodwill, "test");
+            // No need to wait until they're done preparing
+            if (tracker.Grudges.FirstOrDefault(grudge => grudge.faction == faction) is Grudge added)
+            {
+                added.readyTick = 0;
+            }
+        }
+
+        [DebugAction("Reasonable Raids", "Log grudges", allowedGameStates = AllowedGameStates.Playing)]
+        private static void LogGrudges()
+        {
+            IReadOnlyList<Grudge> grudges = GrudgeTracker.Current.Grudges;
+            Log.Message(grudges.Count == 0 ? "[Reasonable Raids] No faction holds a grudge." : "[Reasonable Raids] " + grudges.ToStringSafeEnumerable());
         }
 
         [DebugAction("Reasonable Raids", "Log active raid plans", allowedGameStates = AllowedGameStates.PlayingOnMap)]

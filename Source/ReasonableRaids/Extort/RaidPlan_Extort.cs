@@ -22,7 +22,7 @@ namespace Rokk.ReasonableRaids.Extort
 
         protected override string LetterDetail => PaymentLabel;
 
-        protected override string LetterTimeLimit => timeToPay.ToStringTicksToPeriod();
+        protected override string LetterExtraDetail => timeToPay.ToStringTicksToPeriod();
 
         public override string PaymentLabel => GenLabel.ThingLabel(demandedDef, null, demandedCount);
 

@@ -67,6 +67,10 @@ namespace Rokk.ReasonableRaids.Goals
             {
                 yield return "offerLabel and paidOffMessage only work together";
             }
+            foreach (string error in worker.ConfigErrors())
+            {
+                yield return error;
+            }
         }
     }
 }

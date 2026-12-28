@@ -58,6 +58,7 @@ namespace Rokk.ReasonableRaids.Goals
                 if (tmpLords.Count == 0)
                 {
                     plans.RemoveAt(i);
+                    plan.Notify_RaidOver();
                 }
                 else
                 {

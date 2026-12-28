@@ -167,4 +167,54 @@
 		<offerLabel>pay them off ({0})</offerLabel>
 		<paidOffMessage>The {0} from {1} have been paid off and are leaving.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!--
+		Only possible for factions that hold a grudge against you. See Grievances.xml for what causes those, and how severe they are.
+		Severities and amounts of damage are parts of the whole colony. For comparison, vanilla raiders leave after destroying 0.25 to 0.35.
+	-->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Retaliation</defName>
+		<label>retaliation</label>
+		<description>The raiders want revenge for something the colony did to their faction. They will leave once they've done enough damage.</description>
+		<!-- So high that a faction with a grudge practically always picks this -->
+		<selectionWeight>1000</selectionWeight>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Retaliate.RaidGoalWorker_Retaliate">
+			<!-- Grudges smaller than this don't cause a raid -->
+			<minSeverity>0.05</minSeverity>
+			<!-- They want to do as much damage as their grudge is severe, but always within this range -->
+			<damageRange>0.1~0.5</damageRange>
+			<!-- From this severity on, they can also use these strategies -->
+			<seriousSeverity>0.25</seriousSeverity>
+			<seriousStrategies>
+				<li>ImmediateAttackSappers</li>
+				<li>ImmediateAttackBreaching</li>
+				<li>ImmediateAttackBreachingSmart</li>
+				<li>Siege</li>
+			</seriousStrategies>
+			<!-- How much damage a downed or killed colonist counts for -->
+			<damagePerDowned>0.02</damagePerDowned>
+			<damagePerKilled>0.05</damagePerKilled>
+			<!-- (severity, part of the raid that has to be lost before they leave). They can also panic and flee earlier, like in vanilla. -->
+			<lossesBeforeLeaving>
+				<points>
+					<li>(0.1, 0.35)</li>
+					<li>(0.3, 0.6)</li>
+				</points>
+			</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>26000~38000</ticksBeforeGivingUp>
+			<!-- The part of the grudge that remains if they leave without getting even -->
+			<remainingGrudge>0.5</remainingGrudge>
+		</worker>
+		<letterLabel>Retaliation</letterLabel>
+		<!-- {2} = sentence about what you did, {3} = how much of the colony they want to destroy -->
+		<letterText>{2} The {0} are here for revenge. They will leave once they've damaged about {3} of your colony, or harmed enough people. They aren't interested in taking anything. Enough losses will drive them off before that, but they may still hold a grudge.</letterText>
+		<satisfiedMessage>The {0} from {1} are satisfied with their revenge and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on getting revenge and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 </Defs>

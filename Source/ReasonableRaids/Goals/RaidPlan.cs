@@ -40,9 +40,9 @@ namespace Rokk.ReasonableRaids.Goals
         protected virtual string LetterDetail => "";
 
         /// <summary>Fills in {3} of the goal's letter text.</summary>
-        protected virtual string LetterTimeLimit => "";
+        protected virtual string LetterExtraDetail => "";
 
-        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterTimeLimit).Resolve().CapitalizeFirst();
+        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterExtraDetail).Resolve().CapitalizeFirst();
 
         // The members below are only used when goal.CanBePaidOff
 
@@ -59,6 +59,16 @@ namespace Rokk.ReasonableRaids.Goals
 
         /// <summary>Whether these raiders expect an answer, and attack if it's no.</summary>
         public virtual bool AttacksWhenRefused => false;
+
+        /// <summary>Runs when the raiders have arrived, just before they get their lords.</summary>
+        public virtual void Notify_RaidStarted(Map map)
+        {
+        }
+
+        /// <summary>Runs when none of the raiders are left on the map, for whatever reason.</summary>
+        public virtual void Notify_RaidOver()
+        {
+        }
 
         /// <summary>
         /// Changes the behaviour of one of the raid's lords. This also runs when loading a save, and has to produce

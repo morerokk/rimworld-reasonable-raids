@@ -21,15 +21,21 @@ namespace Rokk.ReasonableRaids.Goals
             return pendingPlans.TryGetValue(parms, out RaidPlan plan) ? plan : null;
         }
 
-        /// <summary>
-        /// Only raids that nobody has made decisions about yet get a goal. Quests and other scripted raids already have a reason.
-        /// </summary>
         public static bool CanHaveGoal(IncidentParms parms)
         {
-            return parms.raidStrategy == null
+            return IsOrdinaryRaid(parms)
                 && parms.faction != null
                 && parms.faction.def.humanlikeFaction
-                && parms.faction.HostileTo(Faction.OfPlayer)
+                && parms.faction.HostileTo(Faction.OfPlayer);
+        }
+
+        /// <summary>
+        /// Whether nobody has made decisions about this raid yet, apart from its faction. Quests and other scripted raids
+        /// already have a reason.
+        /// </summary>
+        public static bool IsOrdinaryRaid(IncidentParms parms)
+        {
+            return parms.raidStrategy == null
                 && parms.target is Map map && map.IsPlayerHome && map.CanEverExit
                 && parms.attackTargets.NullOrEmpty()
                 && parms.controllerPawn == null
@@ -71,8 +77,9 @@ namespace Rokk.ReasonableRaids.Goals
         private static bool TryUseGoal(RaidGoalDef goal, IncidentParms parms, PawnGroupKindDef groupKind)
         {
             RaidStrategyDef strategy = null;
-            if (!goal.strategies.NullOrEmpty()
-                && !goal.strategies
+            List<RaidStrategyDef> strategies = goal.worker.StrategiesFor(parms).ToList();
+            if (strategies.Count > 0
+                && !strategies
                     .Where(candidate => CanUseStrategy(candidate, parms, groupKind))
                     .TryRandomElementByWeight(candidate => candidate.Worker.SelectionWeightForFaction((Map)parms.target, parms.faction, parms.points), out strategy))
             {

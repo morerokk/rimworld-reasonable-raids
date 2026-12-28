@@ -68,7 +68,9 @@ namespace Rokk.ReasonableRaids.Patches
             if (planBeingStarted != null)
             {
                 planBeingStarted.pawnsTotal = pawns.Count;
-                ((Map)parms.target).GetComponent<RaidPlanTracker>().Add(planBeingStarted);
+                Map map = (Map)parms.target;
+                map.GetComponent<RaidPlanTracker>().Add(planBeingStarted);
+                planBeingStarted.Notify_RaidStarted(map);
             }
         }
 

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 
 namespace Rokk.ReasonableRaids.Goals
@@ -13,10 +15,21 @@ namespace Rokk.ReasonableRaids.Goals
             return def.FitsBeliefsOf(parms.faction) ? def.selectionWeight : 0f;
         }
 
+        /// <summary>The strategies that this raid can use. If this is empty, vanilla picks one.</summary>
+        public virtual IEnumerable<RaidStrategyDef> StrategiesFor(IncidentParms parms)
+        {
+            return def.strategies ?? Enumerable.Empty<RaidStrategyDef>();
+        }
+
         /// <summary>Makes the plan for one raid, or returns null if the goal turns out not to be possible.</summary>
         public virtual RaidPlan TryMakePlan(IncidentParms parms)
         {
             return new RaidPlan { goal = def, faction = parms.faction };
+        }
+
+        public virtual IEnumerable<string> ConfigErrors()
+        {
+            return Enumerable.Empty<string>();
         }
     }
 }
