@@ -1,0 +1,47 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace Rokk.ReasonableRaids.Goals
+{
+    /// <summary>Why a raid happens. Decides which strategies fit, and when the raiders leave.</summary>
+    public class RaidGoalDef : Def
+    {
+        public float selectionWeight = 1f;
+
+        /// <summary>Strategies that fit this goal. Leave empty to allow whatever vanilla would pick.</summary>
+        public List<RaidStrategyDef> strategies;
+
+        /// <summary>Holds the goal's logic and its tuning values.</summary>
+        public RaidGoalWorker worker = new RaidGoalWorker();
+
+        // In these texts, {0} is the plural name of the raiders and {1} is the faction name.
+        // letterText can also use {2}, which is described by the goal's plan.
+        [MustTranslate]
+        public string letterText;
+        [MustTranslate]
+        public string satisfiedMessage;
+        [MustTranslate]
+        public string lossesMessage;
+        [MustTranslate]
+        public string gaveUpMessage;
+
+        public override void ResolveReferences()
+        {
+            base.ResolveReferences();
+            worker.def = this;
+        }
+
+        public override IEnumerable<string> ConfigErrors()
+        {
+            foreach (string error in base.ConfigErrors())
+            {
+                yield return error;
+            }
+            if (letterText.NullOrEmpty())
+            {
+                yield return "letterText is empty, so players can't see why the raid is happening";
+            }
+        }
+    }
+}

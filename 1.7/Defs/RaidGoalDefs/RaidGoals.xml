@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+		In all texts: {0} = plural name of the raiders, {1} = faction name.
+		selectionWeight is relative to the other goals that are possible for a raid.
+	-->
+
+	<!-- The fallback that is always possible. Behaves like a vanilla raid. -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Intimidation</defName>
+		<label>intimidation</label>
+		<description>The raiders want to hurt the colony. They will leave once they've done enough damage.</description>
+		<selectionWeight>1</selectionWeight>
+		<letterText>The {0} want to make an example of you. They will leave once they've done enough damage (or taken enough losses).</letterText>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- What both kinds of plunder raid have in common -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef Name="RR_PlunderBase" Abstract="True">
+		<selectionWeight>1</selectionWeight>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Amounts are in nutrition. A person eats about 1.6 per day. -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef ParentName="RR_PlunderBase">
+		<defName>RR_PlunderFood</defName>
+		<label>plunder food</label>
+		<description>Desperate starving raiders will head for the colony's food supply. They will not give up until they have enough food, or take heavy losses.</description>
+		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderFood">
+			<!-- How much they want per raid point -->
+			<amountPerPoint>0.03</amountPerPoint>
+			<!-- They never want more than this part of all food on the map -->
+			<maxLootFraction>0.4</maxLootFraction>
+			<!-- Colonies with less food than this aren't raided for it -->
+			<minColonyLoot>20</minColonyLoot>
+			<!-- Smaller stacks are ignored. This is 30 rice, or 2 simple meals. -->
+			<minStackAmount>1.5</minStackAmount>
+			<!-- They leave once this part of the raid is dead, downed or captured -->
+			<lossesBeforeLeaving>0.4~0.5</lossesBeforeLeaving>
+			<!-- They leave after trying for this long. 2500 ticks is one hour. -->
+			<ticksBeforeGivingUp>25000~35000</ticksBeforeGivingUp>
+			<!-- How much more or less likely this goal is for medieval tech and below, for spacer tech and above,
+			     and in winter, volcanic winter or toxic fallout -->
+			<lowTechFactor>1.5</lowTechFactor>
+			<highTechFactor>0.25</highTechFactor>
+			<hardTimesFactor>2</hardTimesFactor>
+		</worker>
+		<!-- {2} = nutrition they want -->
+		<letterText>The {0} are starving, and desperate enough to come for your food supply. They'll leave once they've grabbed about {2} nutrition worth of food. Only heavy losses will drive them off before that.</letterText>
+		<satisfiedMessage>The {0} from {1} have stolen enough food and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on finding more food and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Amounts are in market value -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef ParentName="RR_PlunderBase">
+		<defName>RR_PlunderValuables</defName>
+		<label>plunder valuables</label>
+		<description>Opportunistic raiders head for the colony's valuables. They don't think it's worth dying for, and will give up if they take too many losses.</description>
+		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderValuables">
+			<amountPerPoint>2</amountPerPoint>
+			<maxLootFraction>0.3</maxLootFraction>
+			<minColonyLoot>1500</minColonyLoot>
+			<minStackAmount>320</minStackAmount>
+			<!-- Installed furniture and other minifiable buildings have to be worth at least this much. Turrets are never stolen. -->
+			<minFurnitureValue>500</minFurnitureValue>
+			<lossesBeforeLeaving>0.2~0.3</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>17500~25000</ticksBeforeGivingUp>
+		</worker>
+		<!-- {2} = market value they want -->
+		<letterText>The {0} are looking to make a quick buck. They're after your valuable things, and will leave once they've grabbed about {2} worth. They don't want to die for it, so light losses may drive them off.</letterText>
+		<satisfiedMessage>The {0} from {1} have what they came for and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have decided your valuables aren't worth dying for, and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on finding more valuables and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+</Defs>

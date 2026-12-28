@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Loot plundering -->
+	<DutyDef>
+		<defName>RR_Plunder</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug" />
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<!-- Shoot back at anyone close, but don't go hunting for colonists across the map -->
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Plunder.JobGiver_GrabLoot" />
+				<!-- Drop pod raiders may have to make a way out before they can take anything -->
+				<li Class="Rokk.ReasonableRaids.Plunder.JobGiver_BreakOut" />
+				<!-- Make their way to the loot, breaks through walls and doors if there's no open route -->
+				<li Class="JobGiver_AISapper" />
+				<!-- Nothing to do anymore, stand guard for the others -->
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+</Defs>

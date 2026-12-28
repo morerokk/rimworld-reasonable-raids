@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using Verse.AI.Group;
+
+namespace Rokk.ReasonableRaids.Goals
+{
+    public enum RaidOutcome : byte
+    {
+        InProgress,
+        Satisfied,
+        TooManyLosses,
+        GaveUp
+    }
+
+    /// <summary>
+    /// The goal and progress of a single raid. A raid can be split into several lords (groups), which all share one plan.
+    /// The base class leaves the raid's vanilla behaviour alone.
+    /// </summary>
+    public class RaidPlan : IExposable
+    {
+        public RaidGoalDef goal;
+        public Faction faction;
+        public RaidOutcome outcome;
+        public int pawnsTotal;
+        public int pawnsLost;
+        public List<int> lordIds = new List<int>();
+
+        /// <summary>Fills in {2} of the goal's letter text.</summary>
+        protected virtual string LetterDetail => "";
+
+        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail).Resolve().CapitalizeFirst();
+
+        /// <summary>
+        /// Changes the behaviour of one of the raid's lords. This also runs when loading a save, and has to produce
+        /// the same graph again, because the game saves the lord's progress by index.
+        /// </summary>
+        public virtual void ModifyGraph(Lord lord, StateGraph graph)
+        {
+        }
+
+        /// <summary>Runs about once per in-game minute while the raid has raiders on the map.</summary>
+        public virtual void UpdateProgress(Map map, List<Lord> lords)
+        {
+        }
+
+        public virtual void Notify_PawnLost(Pawn pawn, PawnLostCondition condition)
+        {
+            // The same conditions that vanilla counts towards raiders fleeing
+            if (condition == PawnLostCondition.Incapped || condition == PawnLostCondition.Killed || condition == PawnLostCondition.MadePrisoner)
+            {
+                pawnsLost++;
+            }
+        }
+
+        public virtual void ExposeData()
+        {
+            Scribe_Defs.Look(ref goal, "goal");
+            Scribe_References.Look(ref faction, "faction");
+            Scribe_Values.Look(ref outcome, "outcome", RaidOutcome.InProgress);
+            Scribe_Values.Look(ref pawnsTotal, "pawnsTotal", 0);
+            Scribe_Values.Look(ref pawnsLost, "pawnsLost", 0);
+            Scribe_Collections.Look(ref lordIds, "lordIds", LookMode.Value);
+        }
+
+        public override string ToString()
+        {
+            return $"{goal.defName} ({outcome}): lost {pawnsLost}/{pawnsTotal}";
+        }
+    }
+}
