@@ -75,9 +75,11 @@ namespace Rokk.ReasonableRaids.Patches
                 && __instance.GetType() == typeof(IncidentWorker_RaidEnemy)
                 && RaidGoalSelector.IsOrdinaryRaid(parms)
                 && GrudgeTracker.Current is GrudgeTracker tracker
+                && RaidGoalSelector.RollFor(RaidGoalDefOf.RR_Retaliation)
                 && tracker.TryFindAvenger(parms, faction => __instance.FactionCanBeGroupSource(faction, parms), out Faction avenger))
             {
                 parms.faction = avenger;
+                RaidGoalSelector.AllowGoal(parms, RaidGoalDefOf.RR_Retaliation);
             }
         }
     }

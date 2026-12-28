@@ -18,7 +18,28 @@
 	<ReasonableRaids.SurvivorHunt.WarningLabel>Defenses broken</ReasonableRaids.SurvivorHunt.WarningLabel>
 	<ReasonableRaids.SurvivorHunt.WarningText>The {0} have broken your defenses. You're not a threat to them anymore.\n\nA smaller group will come to hunt down any survivors in {2}-{3} days.\n\nTake care of your wounded, and then decide whether to stand your ground, or flee.</ReasonableRaids.SurvivorHunt.WarningText>
 
+	<!-- Added to the letter of the first raid -->
+	<ReasonableRaids.SurvivorHunt.LetterHint>If anyone survives, expect them to come back for you later.</ReasonableRaids.SurvivorHunt.LetterHint>
+	<!-- Only shown when no hunters will come. {0} = plural name of the raiders -->
+	<ReasonableRaids.Extermination.MovingOn>the {0} have broken your defenses and are moving on.</ReasonableRaids.Extermination.MovingOn>
+
+	<!-- {0} = plural name of the raiders, {1} = faction name -->
+	<ReasonableRaids.DumpWaste.Attacking>the {0} from {1} are defending themselves.</ReasonableRaids.DumpWaste.Attacking>
+
+	<!-- {0} = the person they want -->
+	<ReasonableRaids.Turncoat.Accept>Hand over {0}</ReasonableRaids.Turncoat.Accept>
+	<ReasonableRaids.Turncoat.CantWalk>{0} can't walk over to them right now</ReasonableRaids.Turncoat.CantWalk>
+	<!-- {0} = plural name of the raiders, {1} = faction name, {2} = the person they want -->
+	<ReasonableRaids.Turncoat.OfferText>the {0} from {1} will leave peacefully if you hand over {2}.\n\n{2} will go with them and will not be part of your colony anymore. Your other colonists will not like this.</ReasonableRaids.Turncoat.OfferText>
+
 	<!-- Settings -->
+	<ReasonableRaids.Settings.RaidTypes>How often raids can be of each type, on top of the normal chances. If nothing else fits, it will be a vanilla raid.</ReasonableRaids.Settings.RaidTypes>
+	<!-- {0} = mod name -->
+	<ReasonableRaids.Settings.RaidTypesFrom>Added by {0}:</ReasonableRaids.Settings.RaidTypesFrom>
+	<!-- {0} = type of raid, {1} = percentage, or the text for "never" -->
+	<ReasonableRaids.Settings.RaidType>{0}: {1}</ReasonableRaids.Settings.RaidType>
+	<ReasonableRaids.Settings.Never>never</ReasonableRaids.Settings.Never>
+	<ReasonableRaids.Settings.ResetChances>Reset raid types to 100%</ReasonableRaids.Settings.ResetChances>
 	<ReasonableRaids.Settings.HumanShortcuts>Human raiders take shortcuts through walls</ReasonableRaids.Settings.HumanShortcuts>
 	<ReasonableRaids.Settings.HumanShortcuts.Help>If enabled, human raiders who are after something specific can break through walls when the way around is too long.\n\nThis doesn't affect sappers, or raiders who say they'll breach your walls. Default: enabled.</ReasonableRaids.Settings.HumanShortcuts.Help>
 	<ReasonableRaids.Settings.MechanoidShortcuts>Mechanoids take shortcuts through walls</ReasonableRaids.Settings.MechanoidShortcuts>

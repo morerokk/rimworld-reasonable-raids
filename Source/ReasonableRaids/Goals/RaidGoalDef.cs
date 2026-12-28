@@ -15,6 +15,9 @@ namespace Rokk.ReasonableRaids.Goals
         /// <summary>Only factions that believe in at least one of these can have this goal. Leave empty to allow any faction.</summary>
         public List<MemeDef> factionMemes;
 
+        /// <summary>Only factions that are at least this advanced can have this goal.</summary>
+        public TechLevel minTechLevel = TechLevel.Undefined;
+
         /// <summary>Whether this goal is for mechanoids instead of people. They never share goals.</summary>
         public bool forMechanoids;
 
@@ -46,7 +49,7 @@ namespace Rokk.ReasonableRaids.Goals
 
         public bool Fits(Faction faction)
         {
-            return forMechanoids ? faction == Faction.OfMechanoids : faction.def.humanlikeFaction && FitsBeliefsOf(faction);
+            return forMechanoids ? faction == Faction.OfMechanoids : faction.def.humanlikeFaction && faction.def.techLevel >= minTechLevel && FitsBeliefsOf(faction);
         }
 
         private bool FitsBeliefsOf(Faction faction)

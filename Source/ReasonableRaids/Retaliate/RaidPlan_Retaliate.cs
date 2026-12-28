@@ -37,7 +37,7 @@ namespace Rokk.ReasonableRaids.Retaliate
 
         protected override string LetterExtraDetail => wanted.ToStringPercent("F0");
 
-        public override void Notify_RaidStarted(Map map)
+        public override void Notify_RaidStarted(Map map, List<Pawn> raiders)
         {
             GrudgeTracker.Current.Remove(faction);
             startTick = Find.TickManager.TicksGame;

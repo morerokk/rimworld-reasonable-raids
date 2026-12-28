@@ -30,7 +30,7 @@ namespace Rokk.ReasonableRaids.Abduct
         }
 
         // Raiders drop captives who can walk again, and many captives would recover before they reach the edge of the map
-        private static void TieUp(Pawn captive)
+        internal static void TieUp(Pawn captive)
         {
             if (!captive.health.hediffSet.HasHediff(AbductDefOf.RR_TiedUp))
             {
@@ -65,7 +65,7 @@ namespace Rokk.ReasonableRaids.Abduct
         /// Stops the captive's bleeding. Vanilla only treats people outside the map every 3 hours, so captives would
         /// often bleed to death, and dead captives are of no use to anyone.
         /// </summary>
-        private static void PatchUp(Pawn captive)
+        internal static void PatchUp(Pawn captive)
         {
             for (int i = 0; i < 30 && captive.health.HasHediffsNeedingTend(); i++)
             {

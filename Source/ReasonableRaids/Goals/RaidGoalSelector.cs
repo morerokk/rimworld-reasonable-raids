@@ -14,6 +14,9 @@ namespace Rokk.ReasonableRaids.Goals
         // Raids are generated in one go, so the plan only has to live as long as the incident's parameters do
         private static readonly ConditionalWeakTable<IncidentParms, RaidPlan> pendingPlans = new ConditionalWeakTable<IncidentParms, RaidPlan>();
 
+        // Goals that already passed the player's chance setting for a raid, before its goal is chosen
+        private static readonly ConditionalWeakTable<IncidentParms, RaidGoalDef> goalsAlreadyAllowed = new ConditionalWeakTable<IncidentParms, RaidGoalDef>();
+
         /// <summary>Usually should only be set by debug actions, to always pick this goal.</summary>
         public static RaidGoalDef forcedGoal;
 
@@ -58,7 +61,7 @@ namespace Rokk.ReasonableRaids.Goals
 
             List<RaidGoalDef> candidates = forcedGoal != null
                 ? new List<RaidGoalDef> { forcedGoal }
-                : DefDatabase<RaidGoalDef>.AllDefsListForReading.ToList();
+                : DefDatabase<RaidGoalDef>.AllDefsListForReading.Where(goal => IsAllowed(goal, parms)).ToList();
 
             while (candidates.TryRandomElementByWeight(goal => forcedGoal != null ? 1f : goal.worker.SelectionWeight(parms), out RaidGoalDef goal))
             {
@@ -73,6 +76,27 @@ namespace Rokk.ReasonableRaids.Goals
             {
                 Log.Warning($"[Reasonable Raids] {forcedGoal.defName} isn't possible for this raid, so it will be a vanilla raid. {parms}");
             }
+        }
+
+        /// <summary>
+        /// Decides whether this raid can have this goal, based on the chance that the player chose for it. That's separate from
+        /// the selection weights, because those only say something about goals compared to each other: a goal without any
+        /// alternatives would always be picked, no matter how low its weight is.
+        /// </summary>
+        public static bool RollFor(RaidGoalDef goal)
+        {
+            return Rand.Chance(Core.Settings.ChanceOf(goal));
+        }
+
+        /// <summary>For raids that already exist because of this goal, so it shouldn't depend on chance a second time.</summary>
+        public static void AllowGoal(IncidentParms parms, RaidGoalDef goal)
+        {
+            goalsAlreadyAllowed.AddOrUpdate(parms, goal);
+        }
+
+        private static bool IsAllowed(RaidGoalDef goal, IncidentParms parms)
+        {
+            return (goalsAlreadyAllowed.TryGetValue(parms, out RaidGoalDef allowed) && allowed == goal) || RollFor(goal);
         }
 
         /// <summary>Drops the goal if it turns out not to fit the raid. Runs once the raiders exist, but before the letter is made.</summary>

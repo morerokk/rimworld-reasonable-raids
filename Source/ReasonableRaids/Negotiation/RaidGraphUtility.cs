@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Rokk.ReasonableRaids.Goals;
@@ -31,6 +32,28 @@ namespace Rokk.ReasonableRaids.Negotiation
                     transition.sources[sourceIndex] = replacement;
                 }
             }
+        }
+
+        /// <summary>
+        /// Makes raiders do something else instead of attacking the colony. Making peace still ends the raid, but vanilla's
+        /// other reasons to stop are removed.
+        /// </summary>
+        public static void ReplaceAssaults(StateGraph graph, List<LordToil> assaults, LordToil replacement)
+        {
+            // It takes the exact place of the first assault toil, because the game expects the first toil to be the starting one
+            graph.lordToils[graph.lordToils.IndexOf(assaults[0])] = replacement;
+            foreach (Transition transition in graph.transitions)
+            {
+                if (assaults.Contains(transition.target))
+                {
+                    transition.target = replacement;
+                }
+                if (transition.sources.RemoveAll(assaults.Contains) > 0 && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))
+                {
+                    transition.sources.Add(replacement);
+                }
+            }
+            graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
         }
 
         /// <summary>Makes raiders leave once the plan reaches this outcome.</summary>

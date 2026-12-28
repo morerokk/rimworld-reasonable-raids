@@ -16,7 +16,7 @@ namespace Rokk.ReasonableRaids.Exterminate
 
         public override RaidPlan TryMakePlan(IncidentParms parms)
         {
-            return new RaidPlan_BreakDefence { goal = def, faction = parms.faction };
+            return new RaidPlan_BreakDefence { goal = def, faction = parms.faction, huntersFollow = RaidGoalSelector.RollFor(ExterminateDefOf.RR_SurvivorHunt) };
         }
 
         public override IEnumerable<string> ConfigErrors()

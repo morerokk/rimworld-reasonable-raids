@@ -218,6 +218,100 @@
 		<gaveUpMessage>The {0} from {1} have given up on getting revenge and are leaving.</gaveUpMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 
+	<!-- Amounts are in machines -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Sabotage</defName>
+		<label>sabotage</label>
+		<description>A small group of raiders wants to cripple the colony. They will try to destroy generators, batteries and comms consoles, and leave before things get too dangerous.</description>
+		<selectionWeight>1</selectionWeight>
+		<!-- Less advanced factions wouldn't know what to break -->
+		<minTechLevel>Industrial</minTechLevel>
+		<strategies>
+			<!-- They stay out of sight of your turrets where possible -->
+			<li>ImmediateAttackSmart</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Sabotage.RaidGoalWorker_Sabotage">
+			<!-- 3 machines at 1000 points -->
+			<amountPerPoint>0.003</amountPerPoint>
+			<!-- They never want to destroy more than this part of all of them -->
+			<maxColonyFraction>0.5</maxColonyFraction>
+			<!-- Colonies with fewer than this aren't worth sabotaging -->
+			<minColonyAmount>3</minColonyAmount>
+			<!-- How big the raid is compared to a normal one -->
+			<pointsFactor>0.5</pointsFactor>
+			<lossesBeforeLeaving>0.25~0.35</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>17500~25000</ticksBeforeGivingUp>
+		</worker>
+		<letterLabel>Sabotage</letterLabel>
+		<!-- {2} = number of machines they want to destroy -->
+		<letterText>These {0} are saboteurs, sent to cripple your colony. They will try to destroy your generators, batteries and comms consoles, and will leave once about {2} of them are destroyed.\n\nIt's only a small group, and they would rather avoid a fight. Some losses will drive them off.</letterText>
+		<satisfiedMessage>The {0} from {1} have done enough damage to your machines and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} can't get to any more of your machines and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>RR_DumpWaste</defName>
+		<label>waste dumping</label>
+		<description>The raiders are dumping wastepacks on your colony. They won't attack anyone, unless they're attacked first.</description>
+		<!-- A bit lower than the others, because cleaning up isn't much fun -->
+		<selectionWeight>0.5</selectionWeight>
+		<!-- Less advanced factions don't have toxic waste -->
+		<minTechLevel>Industrial</minTechLevel>
+		<strategies>
+			<li>ImmediateAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.DumpWaste.RaidGoalWorker_DumpWaste">
+			<!-- 30 wastepacks at 1000 points. One wastepack pollutes 6 cells if it isn't cleaned up in time. -->
+			<packsPerPoint>0.03</packsPerPoint>
+			<packRange>10~60</packRange>
+			<!-- They like pollution. Factions that mostly consist of them keep their waste. -->
+			<wasteLovers>
+				<li>Waster</li>
+			</wasteLovers>
+			<!-- These only matter if you attack them -->
+			<lossesBeforeLeaving>0.3~0.4</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>20000~27500</ticksBeforeGivingUp>
+		</worker>
+		<letterLabel>Waste dumping</letterLabel>
+		<!-- {2} = number of wastepacks -->
+		<letterText>These {0} have {2} toxic wastepacks that they are trying to dump on your colony. They will dump them just outside your base, and then leave.\n\nThey won't attack anyone unless you attack them first.</letterText>
+		<satisfiedMessage>The {0} from {1} have dumped their toxic waste and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses, and are leaving with the rest of their wastepacks.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on dumping their wastepacks and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Only possible for factions that one of your colonists used to belong to -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Turncoat</defName>
+		<label>turncoat</label>
+		<description>One of your colonists used to be a part of the raiding faction. The raiders demand that you hand this person over.\n\nIf you refuse, they will try to take them by force.</description>
+		<!-- High, because only a few factions can have this goal -->
+		<selectionWeight>3</selectionWeight>
+		<strategies>
+			<!-- They always wait for a while first, so there's time to decide -->
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Turncoat.RaidGoalWorker_Turncoat">
+			<!-- How long someone has to be with you before they come. The same goes for trying again after a failed raid. 60000 ticks is one day. -->
+			<minTicksSinceLeaving>600000</minTicksSinceLeaving>
+			<!-- Colonies with fewer people than this are left alone -->
+			<minColonists>3</minColonists>
+			<minColonyAmount>1</minColonyAmount>
+			<lossesBeforeLeaving>0.35~0.45</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>20000~27500</ticksBeforeGivingUp>
+		</worker>
+		<letterLabel>Turncoat</letterLabel>
+		<!-- {2} = the person they want -->
+		<letterText>{2} used to be a part of the {0}, and they want {2} back.\n\nThey will wait near the edge of the map for a while, and won't attack anyone until then unless you attack them first. You can send someone to talk to them and hand over {2}.\n\nIf you refuse or take too long, they will come and get {2} themselves.</letterText>
+		<satisfiedMessage>The {0} from {1} have dealt with their turncoat and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have decided that their target isn't worth any more losses, and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on finding their target and are leaving.</gaveUpMessage>
+		<!-- These two make it possible to talk to the raiders while they're waiting. {0} = the person they want -->
+		<offerLabel>hand over {0}</offerLabel>
+		<paidOffMessage>The {0} from {1} have their target back, and are leaving peacefully.</paidOffMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
 	<!-- Every ordinary mechanoid raid. Mechanoids never talk, and never leave because of losses. -->
 	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
 		<defName>RR_Extermination</defName>
@@ -243,8 +337,8 @@
 				<turretRange>10~80</turretRange>
 			</strengths>
 		</worker>
-		<!-- {2} = the part of the defence they want to break -->
-		<letterText>The {0} want every human dead. They can't be reasoned with, and no amount of losses will drive them off. Their army will move on to its next target once it has broken your defence, by taking out about {2} of everyone and everything that can fight back. If anyone survives, expect them to come back for you later.</letterText>
+		<!-- {2} = the part of the defence they want to break, {3} = a warning about the hunters, if they will come -->
+		<letterText>The {0} want every human dead. They can't be reasoned with, and no amount of losses will drive them off. Their army will move on to its next target once it has broken your defence, by taking out about {2} of everyone and everything that can fight back. {3}</letterText>
 		<!-- There's no satisfiedMessage, because the letter that warns about the hunters already explains it -->
 		<gaveUpMessage>The {0} can't find anyone left to kill and are moving on.</gaveUpMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>

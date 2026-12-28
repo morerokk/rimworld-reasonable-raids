@@ -33,8 +33,8 @@ namespace Rokk.ReasonableRaids.Negotiation
                 return;
             }
 
-            DiaNode node = new DiaNode("ReasonableRaids.OfferPayment.Text".Translate(plan.faction.def.pawnsPlural, plan.faction.NameColored, GenLabel.ThingsLabel(payment)).CapitalizeFirst());
-            node.options.Add(new DiaOption("ReasonableRaids.OfferPayment.Accept".Translate())
+            DiaNode node = new DiaNode(plan.GetOfferText(payment));
+            node.options.Add(new DiaOption(plan.AcceptLabel)
             {
                 action = () => NegotiationUtility.PayOff(plan, payment),
                 resolveTree = true

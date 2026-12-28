@@ -6,6 +6,18 @@
 		<reportString>freeing TargetA.</reportString>
 	</JobDef>
 
+	<JobDef>
+		<defName>RR_DumpWastepacks</defName>
+		<driverClass>Rokk.ReasonableRaids.DumpWaste.JobDriver_DumpWastepacks</driverClass>
+		<reportString>dumping toxic waste.</reportString>
+	</JobDef>
+
+	<JobDef>
+		<defName>RR_PatchUpCaptive</defName>
+		<driverClass>Rokk.ReasonableRaids.Turncoat.JobDriver_PatchUpCaptive</driverClass>
+		<reportString>tying up and patching up TargetA.</reportString>
+	</JobDef>
+
 	<!-- Done by colonists, not raiders -->
 	<JobDef>
 		<defName>RR_OfferPayment</defName>

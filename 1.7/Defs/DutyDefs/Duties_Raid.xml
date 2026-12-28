@@ -197,4 +197,102 @@
 			</subNodes>
 		</thinkNode>
 	</DutyDef>
+
+	<!-- Like RR_Smash, but saboteurs only fight people who get really close -->
+	<DutyDef>
+		<defName>RR_Sabotage</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug" />
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>12</targetAcquireRadius>
+					<targetKeepRadius>15</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Smash.JobGiver_SmashTarget" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
+				<!-- Nothing to do anymore, stand guard for the others -->
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- Dumping toxic waste without intentionally going to attack anyone -->
+	<DutyDef>
+		<defName>RR_DumpInPeace</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<threatDisabled>true</threatDisabled>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="Rokk.ReasonableRaids.DumpWaste.JobGiver_DumpWaste" />
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>8</wanderRadius>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- The same, but after they've been attacked -->
+	<DutyDef>
+		<defName>RR_DumpWaste</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug" />
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>35</targetAcquireRadius>
+					<targetKeepRadius>38</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.DumpWaste.JobGiver_DumpWaste" />
+				<!-- Nothing to do anymore, stand guard for the others -->
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- Going after a single person. The duty's focus is a place to stand near them. -->
+	<DutyDef>
+		<defName>RR_FetchTurncoat</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug" />
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Turncoat.JobGiver_GrabTurncoat" />
+				<!-- They aren't here for anyone else, but do fight back -->
+				<li Class="Rokk.ReasonableRaids.Turncoat.JobGiver_FightForTurncoat">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<!-- Drop pod raiders may have to make a way out before they can take anyone -->
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
+				<!-- Nothing to do anymore, stand guard for the others -->
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
 </Defs>

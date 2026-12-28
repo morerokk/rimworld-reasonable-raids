@@ -32,7 +32,7 @@ namespace Rokk.ReasonableRaids.Negotiation
             }
             if (!plan.TryMakeOffer(negotiator, out _))
             {
-                return Disabled(label, "ReasonableRaids.OfferPayment.NotEnough".Translate());
+                return Disabled(label, plan.CantOfferReason);
             }
             return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>
             {

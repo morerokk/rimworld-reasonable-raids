@@ -73,24 +73,8 @@ namespace Rokk.ReasonableRaids.Targeted
                 return;
             }
 
-            // The new toil takes the exact place of the first assault toil, because the game expects the first toil
-            // to be the starting one
             LordToil pursue = new LordToil_PursueTargets(this) { useAvoidGrid = assaults[0].useAvoidGrid };
-            graph.lordToils[graph.lordToils.IndexOf(assaults[0])] = pursue;
-
-            foreach (Transition transition in graph.transitions)
-            {
-                if (assaults.Contains(transition.target))
-                {
-                    transition.target = pursue;
-                }
-                // Making peace still ends the raid. Vanilla's other reasons to stop assaulting are replaced by the ones below.
-                if (transition.sources.RemoveAll(assaults.Contains) > 0 && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))
-                {
-                    transition.sources.Add(pursue);
-                }
-            }
-            graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
+            RaidGraphUtility.ReplaceAssaults(graph, assaults, pursue);
 
             LordToil prepareInPeace = null;
             if (goal.CanBePaidOff && graph.lordToils.Find(toil => toil is LordToil_Stage) is LordToil stage)

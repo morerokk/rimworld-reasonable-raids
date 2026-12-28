@@ -4,6 +4,7 @@ using LudeonTK;
 using RimWorld;
 using Rokk.ReasonableRaids.Goals;
 using Rokk.ReasonableRaids.Retaliate;
+using Rokk.ReasonableRaids.Turncoat;
 using Verse;
 
 namespace Rokk.ReasonableRaids
@@ -29,30 +30,51 @@ namespace Rokk.ReasonableRaids
         internal static bool ExecuteRaid(RaidGoalDef goal, float points)
         {
             IncidentParms parms = new IncidentParms { target = Find.CurrentMap, points = points, forced = true };
-            // Some goals only make sense for certain factions, for example because of their beliefs or because you hold their people
-            if (goal.forMechanoids)
-            {
-                parms.faction = Faction.OfMechanoids;
-            }
-            else if (Find.FactionManager.AllFactionsVisible
-                .Where(faction => faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer)
-                    && goal.worker.SelectionWeight(new IncidentParms { target = parms.target, points = points, faction = faction }) > 0f)
-                .TryRandomElement(out Faction fittingFaction))
-            {
-                parms.faction = fittingFaction;
-            }
-            else
-            {
-                Log.Warning($"[Reasonable Raids] {goal.defName} doesn't make sense for any enemy faction right now. Trying it with a random one.");
-            }
+            // Has to be set before looking for a faction, so goals that are turned off in the settings work too
             RaidGoalSelector.forcedGoal = goal;
             try
             {
+                parms.faction = goal.forMechanoids ? Faction.OfMechanoids : FindFactionFor(goal, parms);
                 return IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
             }
             finally
             {
                 RaidGoalSelector.forcedGoal = null;
+            }
+        }
+
+        // Some goals only make sense for certain factions, for example because of their beliefs or because you hold their people
+        private static Faction FindFactionFor(RaidGoalDef goal, IncidentParms parms)
+        {
+            if (!Find.FactionManager.AllFactionsVisible
+                .Where(faction => faction.HostileTo(Faction.OfPlayer)
+                    && goal.worker.SelectionWeight(new IncidentParms { target = parms.target, points = parms.points, faction = faction }) > 0f)
+                .TryRandomElement(out Faction fittingFaction))
+            {
+                Log.Warning($"[Reasonable Raids] {goal.defName} doesn't make sense for any enemy faction right now. Trying it with a random one.");
+            }
+            return fittingFaction;
+        }
+
+        [DebugAction("Reasonable Raids", "Make selected colonist a turncoat of...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static List<DebugActionNode> MakeTurncoat()
+        {
+            return Find.FactionManager.AllFactionsVisible
+                .Where(faction => faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer))
+                .Select(faction => new DebugActionNode(faction.Name, DebugActionType.Action, () => MakeTurncoat(faction)))
+                .ToList();
+        }
+
+        private static void MakeTurncoat(Faction faction)
+        {
+            if (Find.Selector.SingleSelectedThing is Pawn { IsColonist: true } colonist)
+            {
+                TurncoatTracker.Current.MakeTurncoat(colonist, faction);
+                Log.Message($"[Reasonable Raids] {TurncoatTracker.Current}");
+            }
+            else
+            {
+                Messages.Message("Select a colonist first.", MessageTypeDefOf.RejectInput, historical: false);
             }
         }
 

@@ -45,7 +45,7 @@ namespace Rokk.ReasonableRaids.Patches
             {
                 return;
             }
-            if (plan.goal.CanBePaidOff && __result.Contains(parms.raidStrategy.arrivalTextEnemy))
+            if (plan.StartsInPeace && __result.Contains(parms.raidStrategy.arrivalTextEnemy))
             {
                 // Vanilla tells the player to prepare for a fight, but these raiders wait in peace first
                 __result = __result.Replace(parms.raidStrategy.arrivalTextEnemy, plan.LetterText);
@@ -84,7 +84,7 @@ namespace Rokk.ReasonableRaids.Patches
                 planBeingStarted.pawnsTotal = pawns.Count;
                 Map map = (Map)parms.target;
                 map.GetComponent<RaidPlanTracker>().Add(planBeingStarted);
-                planBeingStarted.Notify_RaidStarted(map);
+                planBeingStarted.Notify_RaidStarted(map, pawns);
             }
         }
 

@@ -13,6 +13,8 @@ namespace Rokk.ReasonableRaids.Exterminate
     /// </summary>
     public class RaidPlan_BreakDefence : RaidPlan_Exterminate
     {
+        /// <summary>Whether hunters come for the survivors later. Already known at the start, so the letter can warn about it.</summary>
+        public bool huntersFollow = true;
         private ColonyDefence defence = new ColonyDefence();
 
         private RaidGoalWorker_BreakDefence Worker => (RaidGoalWorker_BreakDefence)goal.worker;
@@ -21,9 +23,11 @@ namespace Rokk.ReasonableRaids.Exterminate
 
         protected override string LetterDetail => Worker.defenceToBreak.ToStringPercent("F0");
 
+        protected override string LetterExtraDetail => huntersFollow ? "ReasonableRaids.SurvivorHunt.LetterHint".Translate().Resolve() : "";
+
         public override IEnumerable<Thing> Targets(Map map) => defence.RemainingTargets(map);
 
-        public override void Notify_RaidStarted(Map map)
+        public override void Notify_RaidStarted(Map map, List<Pawn> raiders)
         {
             defence.CountAll(map, Worker.strengths);
         }
@@ -51,9 +55,13 @@ namespace Rokk.ReasonableRaids.Exterminate
             {
                 bool anySurvivors = SurvivorHuntUtility.Survivors(map).Any();
                 outcome = anySurvivors ? RaidOutcome.Satisfied : RaidOutcome.GaveUp;
-                if (anySurvivors)
+                if (anySurvivors && huntersFollow)
                 {
                     SurvivorHuntUtility.ScheduleHunt(map, faction);
+                }
+                else if (anySurvivors)
+                {
+                    Messages.Message("ReasonableRaids.Extermination.MovingOn".Translate(faction.def.pawnsPlural).CapitalizeFirst(), MessageTypeDefOf.NeutralEvent);
                 }
             }
             else if (Find.TickManager.TicksGame > lastTargetTick + Worker.ticksWithoutTargets)
@@ -65,6 +73,7 @@ namespace Rokk.ReasonableRaids.Exterminate
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref huntersFollow, "huntersFollow", true);
             Scribe_Deep.Look(ref defence, "defence");
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {

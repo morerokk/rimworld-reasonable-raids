@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using Rokk.ReasonableRaids.DumpWaste;
 using Rokk.ReasonableRaids.Goals;
 using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
@@ -12,11 +13,11 @@ namespace Rokk.ReasonableRaids.Negotiation
 {
     public static class NegotiationUtility
     {
-        /// <summary>Whether this raider is waiting for an answer, or leaving because they got what they wanted.</summary>
+        /// <summary>Whether this raider and the colony leave each other alone right now.</summary>
         public static bool IsInPeace(Pawn raider)
         {
             DutyDef duty = raider.mindState?.duty?.def;
-            return duty != null && (duty == NegotiationDefOf.RR_PrepareInPeace || duty == TargetedDefOf.RR_LeaveInPeace);
+            return duty != null && (duty == NegotiationDefOf.RR_PrepareInPeace || duty == TargetedDefOf.RR_LeaveInPeace || duty == DumpWasteDefOf.RR_DumpInPeace);
         }
 
         /// <summary>The plan of this raider's raid, if they're willing to talk about payment. That's only while they're waiting in peace.</summary>
@@ -67,10 +68,7 @@ namespace Rokk.ReasonableRaids.Negotiation
 
         public static void PayOff(RaidPlan plan, List<ThingCount> payment)
         {
-            foreach (ThingCount thingCount in payment)
-            {
-                thingCount.Thing.SplitOff(thingCount.Count).Destroy();
-            }
+            plan.AcceptOffer(payment);
             plan.outcome = RaidOutcome.PaidOff;
         }
     }

@@ -11,7 +11,9 @@ namespace Rokk.ReasonableRaids.Exterminate
         protected override bool CanFireNowSub(IncidentParms parms)
         {
             // The mechanoids can be shut down for good in the meantime, and the colonists can leave
-            return parms.target is Map map
+            // Someone may have turned them off after they were announced
+            return Core.Settings.ChanceOf(ExterminateDefOf.RR_SurvivorHunt) > 0f
+                && parms.target is Map map
                 && parms.faction != null
                 && parms.faction.HostileTo(Faction.OfPlayer)
                 && FactionCanBeGroupSource(parms.faction, parms, desperate: true)

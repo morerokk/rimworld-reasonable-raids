@@ -42,7 +42,7 @@ namespace Rokk.ReasonableRaids.Goals
         /// <summary>Fills in {3} of the goal's letter text.</summary>
         protected virtual string LetterExtraDetail => "";
 
-        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterExtraDetail).Resolve().CapitalizeFirst();
+        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterExtraDetail).Resolve().Trim().CapitalizeFirst();
 
         /// <summary>
         /// Whether these raiders can do what they came for. This runs once they exist, but before the player hears about them.
@@ -53,6 +53,9 @@ namespace Rokk.ReasonableRaids.Goals
             // Animals and mechs can't negotiate
             return !goal.CanBePaidOff || raiders.Any(raider => raider.RaceProps.Humanlike);
         }
+
+        /// <summary>Whether the raiders don't attack anyone at first, so the letter shouldn't say that they do.</summary>
+        public virtual bool StartsInPeace => goal.CanBePaidOff;
 
         // The members below are only used when goal.CanBePaidOff
 
@@ -67,11 +70,32 @@ namespace Rokk.ReasonableRaids.Goals
             return false;
         }
 
+        /// <summary>Why <see cref="TryMakeOffer"/> isn't possible, for the menu option.</summary>
+        public virtual string CantOfferReason => "ReasonableRaids.OfferPayment.NotEnough".Translate();
+
+        /// <summary>The button to really hand it over.</summary>
+        public virtual string AcceptLabel => "ReasonableRaids.OfferPayment.Accept".Translate();
+
+        /// <summary>What the player is asked before they really hand it over.</summary>
+        public virtual string GetOfferText(List<ThingCount> offer)
+        {
+            return "ReasonableRaids.OfferPayment.Text".Translate(faction.def.pawnsPlural, faction.NameColored, GenLabel.ThingsLabel(offer)).CapitalizeFirst();
+        }
+
+        /// <summary>The raiders take what they were offered.</summary>
+        public virtual void AcceptOffer(List<ThingCount> offer)
+        {
+            foreach (ThingCount thingCount in offer)
+            {
+                thingCount.Thing.SplitOff(thingCount.Count).Destroy();
+            }
+        }
+
         /// <summary>Whether these raiders expect an answer, and attack if it's no.</summary>
         public virtual bool AttacksWhenRefused => false;
 
         /// <summary>Runs when the raiders have arrived, just before they get their lords.</summary>
-        public virtual void Notify_RaidStarted(Map map)
+        public virtual void Notify_RaidStarted(Map map, List<Pawn> raiders)
         {
         }
 
