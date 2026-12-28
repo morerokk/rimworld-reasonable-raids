@@ -76,4 +76,60 @@
 		<lossesMessage>The {0} from {1} have decided your valuables aren't worth dying for, and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on finding more valuables and are leaving.</gaveUpMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Amounts are in people -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Abduction</defName>
+		<label>abduction</label>
+		<description>The raiders want to take captives. They will try to abduct your colonists, and leave as soon as they have enough.</description>
+		<!-- A bit lower than the others, because losing people hurts more than losing things -->
+		<selectionWeight>0.75</selectionWeight>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Abduct.RaidGoalWorker_Abduct">
+			<!-- 1 captive below 1000 points, 2 from 1000 points and 3 from about 1700 points -->
+			<amountPerPoint>0.0015</amountPerPoint>
+			<!-- They never want more captives than this -->
+			<maxCaptives>3</maxCaptives>
+			<!-- They never want more than this part of the colonists, but always at least one -->
+			<maxColonyFraction>0.34</maxColonyFraction>
+			<!-- Colonies with fewer people than this are left alone -->
+			<minColonyAmount>4</minColonyAmount>
+			<lossesBeforeLeaving>0.3~0.4</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>20000~27500</ticksBeforeGivingUp>
+		</worker>
+		<!-- {2} = number of people they want -->
+		<letterText>The {0} are here to take captives. They will try to abduct {2} of them, and will leave as soon as they have them. They will stop once they have taken some losses.</letterText>
+		<satisfiedMessage>The {0} from {1} have the captives they came for and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on taking captives and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Amounts are in people -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Rescue</defName>
+		<label>prison break</label>
+		<description>The raiders want to free their own people. They will leave when the colony is no longer holding any of their faction's people as prisoners or slaves.</description>
+		<!-- High, because this is only possible for factions whose people you're holding -->
+		<selectionWeight>4</selectionWeight>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Rescue.RaidGoalWorker_Rescue">
+			<!-- How many of their people you have to be holding -->
+			<minColonyAmount>1</minColonyAmount>
+			<lossesBeforeLeaving>0.4~0.5</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>25000~35000</ticksBeforeGivingUp>
+		</worker>
+		<!-- {2} = number of their people you're holding -->
+		<letterText>The {0} are here to free their people. You're holding {2} of them as prisoners or slaves. They will try to breach through your walls to rescue them, and they will leave as soon as their people are free. Only heavy losses will drive them off before that.</letterText>
+		<satisfiedMessage>The {0} from {1} have their people back and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on freeing their people and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 </Defs>

@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Rokk.ReasonableRaids.Targeted;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace Rokk.ReasonableRaids.Abduct
+{
+    public class RaidPlan_Abduct : RaidPlan_Targeted
+    {
+        /// <summary>How many captives have left the map.</summary>
+        public int taken;
+
+        protected override DutyDef Duty => AbductDefOf.RR_Abduct;
+
+        protected override float GetProgress(Map map, List<Lord> lords)
+        {
+            return taken + lords.Sum(lord => lord.ownedPawns.Count(RaidGoalWorker_Abduct.IsCarryingCaptive));
+        }
+
+        /// <summary>Whether someone else should go and grab a captive, counting the raiders who are already doing that.</summary>
+        public bool NeedsMoreGrabbers(Map map)
+        {
+            int grabbing = map.lordManager.lords
+                .Where(lord => lordIds.Contains(lord.loadID))
+                .Sum(lord => lord.ownedPawns.Count(pawn => pawn.CurJobDef == JobDefOf.Kidnap));
+            return taken + grabbing < wanted;
+        }
+
+        protected override bool CanContribute(Pawn pawn)
+        {
+            return CarryUtility.CanCarryOff(pawn);
+        }
+
+        public override void Notify_PawnLost(Pawn pawn, PawnLostCondition condition)
+        {
+            base.Notify_PawnLost(pawn, condition);
+            if (condition == PawnLostCondition.ExitedMap && RaidGoalWorker_Abduct.IsCarryingCaptive(pawn))
+            {
+                taken++;
+                PatchUp((Pawn)pawn.carryTracker.CarriedThing);
+            }
+        }
+
+        /// <summary>
+        /// Stops the captive's bleeding. Vanilla only treats people outside the map every 3 hours, so captives would
+        /// often bleed to death, and dead captives are of no use to anyone.
+        /// </summary>
+        private static void PatchUp(Pawn captive)
+        {
+            for (int i = 0; i < 30 && captive.health.HasHediffsNeedingTend(); i++)
+            {
+                TendUtility.DoTend(null, captive, null);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref taken, "taken", 0);
+        }
+
+        public override string ToString()
+        {
+            return base.ToString() + $", taken {taken}";
+        }
+    }
+}

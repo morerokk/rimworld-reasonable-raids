@@ -23,10 +23,30 @@ namespace Rokk.ReasonableRaids.Targeted
         protected override string LetterDetail => Worker.FormatAmount(wanted);
 
         /// <summary>What the raiders do on their way to the spot and once they're there. The duty's focus is the spot.</summary>
-        public abstract DutyDef Duty { get; }
+        protected abstract DutyDef Duty { get; }
 
         /// <summary>How much of the wanted amount the raiders have so far.</summary>
         protected abstract float GetProgress(Map map, List<Lord> lords);
+
+        /// <summary>Whether this raider can help reach the goal. The raid ends when there's nobody left who can.</summary>
+        protected virtual bool CanContribute(Pawn pawn)
+        {
+            return true;
+        }
+
+        /// <summary>
+        /// Whether the raiders still have something to do when there are no targets left that they can reach.
+        /// If not, they give up.
+        /// </summary>
+        protected virtual bool CanFinishWithoutTargets(Map map)
+        {
+            return false;
+        }
+
+        public virtual PawnDuty MakeDutyFor(Pawn pawn)
+        {
+            return new PawnDuty(Duty, spot);
+        }
 
         public void Notify_MovedIn()
         {
@@ -67,12 +87,14 @@ namespace Rokk.ReasonableRaids.Targeted
 
             LordToil leave = new LordToil_LeaveInOrder { useAvoidGrid = true };
             graph.AddToil(leave);
-            AddLeaveTransition(graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage);
+            Transition satisfied = AddLeaveTransition(graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage);
+            // Players can give the raiders what they want while they're still preparing
+            satisfied.AddSources(graph.lordToils.Where(toil => toil is LordToil_Stage));
             AddLeaveTransition(graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
             AddLeaveTransition(graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
         }
 
-        private void AddLeaveTransition(StateGraph graph, LordToil pursue, LordToil leave, RaidOutcome reason, string message)
+        private Transition AddLeaveTransition(StateGraph graph, LordToil pursue, LordToil leave, RaidOutcome reason, string message)
         {
             Transition transition = new Transition(pursue, leave);
             transition.AddTrigger(new Trigger_RaidOutcome(this, reason));
@@ -81,25 +103,24 @@ namespace Rokk.ReasonableRaids.Targeted
                 message.Formatted(faction.def.pawnsPlural, faction.Name).Resolve().CapitalizeFirst(),
                 "RR_RaidEnded-" + lordIds.FirstOrDefault()));
             graph.AddTransition(transition);
+            return transition;
         }
 
-        public override void UpdateProgress(Map map, List<Lord> lords)
+        protected override void UpdateProgress(Map map, List<Lord> lords)
         {
-            if (movedInTick < 0)
-            {
-                // Still preparing. Vanilla makes them attack early if they take losses.
-                return;
-            }
-
             if (GetProgress(map, lords) >= wanted)
             {
                 outcome = RaidOutcome.Satisfied;
+            }
+            else if (movedInTick < 0)
+            {
+                // Still preparing. Vanilla makes them attack early if they take losses.
             }
             else if (pawnsLost >= pawnsTotal * maxLosses)
             {
                 outcome = RaidOutcome.TooManyLosses;
             }
-            else if (Find.TickManager.TicksGame > movedInTick + patienceTicks)
+            else if (Find.TickManager.TicksGame > movedInTick + patienceTicks || !lords.Any(lord => lord.ownedPawns.Any(CanContribute)))
             {
                 outcome = RaidOutcome.GaveUp;
             }
@@ -112,19 +133,19 @@ namespace Rokk.ReasonableRaids.Targeted
         private void UpdateSpot(Map map, List<Lord> lords)
         {
             List<Pawn> landedRaiders = lords.SelectMany(lord => lord.ownedPawns).Where(pawn => pawn.Spawned).ToList();
-            if (landedRaiders.Count == 0 || (spotIsReachable && Worker.AnyTargetAt(spot, map)))
+            if (landedRaiders.Count == 0 || (spotIsReachable && Worker.AnyTargetAt(spot, map, faction)))
             {
                 return;
             }
 
             bool CanReach(IntVec3 cell) => landedRaiders.Any(pawn => pawn.CanReach(cell, PathEndMode.OnCell, Danger.Deadly, mode: TraverseMode.PassAllDestroyableThings));
             spotIsReachable = CanReach(spot);
-            if (spotIsReachable && Worker.AnyTargetAt(spot, map))
+            if (spotIsReachable && Worker.AnyTargetAt(spot, map, faction))
             {
                 return;
             }
 
-            if (Worker.TryFindBestSpot(map, CanReach, out IntVec3 newSpot))
+            if (Worker.TryFindBestSpot(map, faction, CanReach, out IntVec3 newSpot))
             {
                 spot = newSpot;
                 spotIsReachable = true;
@@ -133,7 +154,7 @@ namespace Rokk.ReasonableRaids.Targeted
                     lord.CurLordToil.UpdateAllDuties();
                 }
             }
-            else
+            else if (!CanFinishWithoutTargets(map))
             {
                 outcome = RaidOutcome.GaveUp;
             }

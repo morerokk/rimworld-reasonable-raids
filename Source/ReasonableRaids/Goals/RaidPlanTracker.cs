@@ -59,9 +59,9 @@ namespace Rokk.ReasonableRaids.Goals
                 {
                     plans.RemoveAt(i);
                 }
-                else if (plan.outcome == RaidOutcome.InProgress)
+                else
                 {
-                    plan.UpdateProgress(map, tmpLords);
+                    plan.Update(map, tmpLords);
                 }
             }
             tmpLords.Clear();

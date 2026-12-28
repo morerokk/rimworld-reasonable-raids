@@ -20,7 +20,7 @@ namespace Rokk.ReasonableRaids.Smash
             return IsArt(thing) ? 1f : RelicsIn(thing).Count() * relicAmount;
         }
 
-        public override bool IsTarget(Thing thing)
+        public override bool IsTarget(Thing thing, Faction raiders)
         {
             return thing.def.useHitPoints
                 && thing.def.destroyable
@@ -29,11 +29,11 @@ namespace Rokk.ReasonableRaids.Smash
                 && AmountOf(thing) > 0f;
         }
 
-        public override List<Thing> AllPieces(Map map)
+        public override List<Thing> AllPieces(Map map, Faction raiders)
         {
             // Breaking a reliquary only makes the relic fall out, so the relic itself is what counts. Packed art is counted
             // by what's inside, because the crate no longer knows that once it's destroyed.
-            return AllTargets(map).SelectMany(target => RelicsIn(target).DefaultIfEmpty(target.GetInnerIfMinified())).ToList();
+            return AllTargets(map, raiders).SelectMany(target => RelicsIn(target).DefaultIfEmpty(target.GetInnerIfMinified())).ToList();
         }
 
         private static bool IsArt(Thing thing)

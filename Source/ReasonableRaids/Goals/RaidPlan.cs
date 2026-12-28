@@ -39,8 +39,17 @@ namespace Rokk.ReasonableRaids.Goals
         {
         }
 
-        /// <summary>Runs about once per in-game minute while the raid has raiders on the map.</summary>
-        public virtual void UpdateProgress(Map map, List<Lord> lords)
+        /// <summary>Runs every 60 ticks while the raid has raiders on the map, also when they're already leaving.</summary>
+        public virtual void Update(Map map, List<Lord> lords)
+        {
+            if (outcome == RaidOutcome.InProgress)
+            {
+                UpdateProgress(map, lords);
+            }
+        }
+
+        /// <summary>Decides whether the raid is over.</summary>
+        protected virtual void UpdateProgress(Map map, List<Lord> lords)
         {
         }
 

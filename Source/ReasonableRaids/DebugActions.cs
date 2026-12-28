@@ -28,18 +28,17 @@ namespace Rokk.ReasonableRaids
         internal static bool ExecuteRaid(RaidGoalDef goal, float points)
         {
             IncidentParms parms = new IncidentParms { target = Find.CurrentMap, points = points, forced = true };
-            if (!goal.factionMemes.NullOrEmpty())
+            // Some goals only make sense for certain factions, for example because of their beliefs or because you hold their people
+            if (Find.FactionManager.AllFactionsVisible
+                .Where(faction => faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer)
+                    && goal.worker.SelectionWeight(new IncidentParms { target = parms.target, points = points, faction = faction }) > 0f)
+                .TryRandomElement(out Faction fittingFaction))
             {
-                if (Find.FactionManager.AllFactionsVisible
-                    .Where(faction => faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer) && goal.FitsBeliefsOf(faction))
-                    .TryRandomElement(out Faction believers))
-                {
-                    parms.faction = believers;
-                }
-                else
-                {
-                    Log.Warning($"[Reasonable Raids] No enemy faction has the right beliefs for {goal.defName}. Using any enemy faction instead.");
-                }
+                parms.faction = fittingFaction;
+            }
+            else
+            {
+                Log.Warning($"[Reasonable Raids] {goal.defName} doesn't make sense for any enemy faction right now. Trying it with a random one.");
             }
             RaidGoalSelector.forcedGoal = goal;
             try

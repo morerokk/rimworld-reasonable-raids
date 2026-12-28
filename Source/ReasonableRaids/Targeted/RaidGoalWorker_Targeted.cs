@@ -41,37 +41,37 @@ namespace Rokk.ReasonableRaids.Targeted
 
         public abstract string FormatAmount(float amount);
 
-        public abstract bool IsTarget(Thing thing);
+        public abstract bool IsTarget(Thing thing, Faction raiders);
 
         /// <summary>Things on the map that could be targets. <see cref="IsTarget"/> still has to be checked.</summary>
         protected abstract IEnumerable<Thing> CandidatesOn(Map map);
 
-        protected abstract RaidPlan_Targeted NewPlan(Map map);
+        protected abstract RaidPlan_Targeted NewPlan(Map map, Faction raiders);
 
-        public List<Thing> AllTargets(Map map)
+        public List<Thing> AllTargets(Map map, Faction raiders)
         {
-            return CandidatesOn(map).Where(IsTarget).ToList();
+            return CandidatesOn(map).Where(thing => IsTarget(thing, raiders)).ToList();
         }
 
         public override float SelectionWeight(IncidentParms parms)
         {
             float weight = base.SelectionWeight(parms);
-            return weight > 0f && AllTargets((Map)parms.target).Sum(AmountOf) >= minColonyAmount ? weight : 0f;
+            return weight > 0f && AllTargets((Map)parms.target, parms.faction).Sum(AmountOf) >= minColonyAmount ? weight : 0f;
         }
 
         public override RaidPlan TryMakePlan(IncidentParms parms)
         {
             Map map = (Map)parms.target;
             // Nobody knows yet where the raiders will arrive, so they check whether they can reach the spot once they're there
-            if (!TryFindBestSpot(map, _ => true, out IntVec3 spot))
+            if (!TryFindBestSpot(map, parms.faction, _ => true, out IntVec3 spot))
             {
                 return null;
             }
-            RaidPlan_Targeted plan = NewPlan(map);
+            RaidPlan_Targeted plan = NewPlan(map, parms.faction);
             plan.goal = def;
             plan.faction = parms.faction;
             plan.spot = spot;
-            plan.wanted = WantedAmount(parms.points, AllTargets(map).Sum(AmountOf));
+            plan.wanted = WantedAmount(parms.points, AllTargets(map, parms.faction).Sum(AmountOf));
             plan.maxLosses = lossesBeforeLeaving.RandomInRange;
             plan.patienceTicks = ticksBeforeGivingUp.RandomInRange;
             return plan;
@@ -83,18 +83,18 @@ namespace Rokk.ReasonableRaids.Targeted
         }
 
         /// <summary>Whether there's still a target at this spot that doesn't take breaking into another room.</summary>
-        public bool AnyTargetAt(IntVec3 spot, Map map)
+        public bool AnyTargetAt(IntVec3 spot, Map map, Faction raiders)
         {
             TraverseParms walking = TraverseParms.For(TraverseMode.NoPassClosedDoors);
             return GenRadial.RadialDistinctThingsAround(spot, map, SpotRadius, useCenter: true)
-                .Any(thing => IsTarget(thing) && map.reachability.CanReach(spot, thing, PathEndMode.Touch, walking));
+                .Any(thing => IsTarget(thing, raiders) && map.reachability.CanReach(spot, thing, PathEndMode.Touch, walking));
         }
 
         /// <summary>Finds a place to stand in the middle of the most targets.</summary>
-        public bool TryFindBestSpot(Map map, Predicate<IntVec3> canReach, out IntVec3 spot)
+        public bool TryFindBestSpot(Map map, Faction raiders, Predicate<IntVec3> canReach, out IntVec3 spot)
         {
             spot = IntVec3.Invalid;
-            List<Thing> targets = AllTargets(map);
+            List<Thing> targets = AllTargets(map, raiders);
             IEnumerable<Thing> centers = targets
                 .OrderByDescending(AmountOf)
                 .Take(MaxSpotCandidates)

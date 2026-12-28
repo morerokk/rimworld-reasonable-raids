@@ -14,11 +14,16 @@ namespace Rokk.ReasonableRaids.Plunder
 
         public RaidGoalWorker_Plunder Worker => (RaidGoalWorker_Plunder)goal.worker;
 
-        public override DutyDef Duty => PlunderDefOf.RR_Plunder;
+        protected override DutyDef Duty => PlunderDefOf.RR_Plunder;
 
         protected override float GetProgress(Map map, List<Lord> lords)
         {
             return secured + lords.Sum(lord => lord.ownedPawns.Sum(Worker.CarriedAmount));
+        }
+
+        protected override bool CanContribute(Pawn pawn)
+        {
+            return CarryUtility.CanCarryOff(pawn);
         }
 
         public override void Notify_PawnLost(Pawn pawn, PawnLostCondition condition)

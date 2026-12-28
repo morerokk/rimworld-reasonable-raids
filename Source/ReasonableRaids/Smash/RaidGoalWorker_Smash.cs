@@ -20,9 +20,9 @@ namespace Rokk.ReasonableRaids.Smash
             return map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver).Concat(map.listerBuildings.allBuildingsColonist);
         }
 
-        protected override RaidPlan_Targeted NewPlan(Map map)
+        protected override RaidPlan_Targeted NewPlan(Map map, Faction raiders)
         {
-            return new RaidPlan_Smash { pieces = AllPieces(map) };
+            return new RaidPlan_Smash { pieces = AllPieces(map, raiders) };
         }
 
         protected override float WantedAmount(float points, float colonyAmount)
@@ -36,16 +36,16 @@ namespace Rokk.ReasonableRaids.Smash
         }
 
         /// <summary>Everything that counts once it's destroyed. Usually the same as the targets.</summary>
-        public virtual List<Thing> AllPieces(Map map)
+        public virtual List<Thing> AllPieces(Map map, Faction raiders)
         {
-            return AllTargets(map);
+            return AllTargets(map, raiders);
         }
 
         /// <summary>Finds the nearest target at the spot that this raider can get to without having to break through anything.</summary>
         public bool TryFindTargetFor(Pawn pawn, IntVec3 spot, out Thing target)
         {
             return GenRadial.RadialDistinctThingsAround(spot, pawn.Map, SpotRadius, useCenter: true)
-                .Where(thing => IsTarget(thing) && pawn.CanReach(thing, PathEndMode.Touch, Danger.Deadly, mode: TraverseMode.NoPassClosedDoors))
+                .Where(thing => IsTarget(thing, pawn.Faction) && pawn.CanReach(thing, PathEndMode.Touch, Danger.Deadly, mode: TraverseMode.NoPassClosedDoors))
                 .TryMinBy(thing => thing.Position.DistanceToSquared(pawn.Position), out target);
         }
     }

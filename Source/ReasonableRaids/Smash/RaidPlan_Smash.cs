@@ -15,12 +15,12 @@ namespace Rokk.ReasonableRaids.Smash
 
         public RaidGoalWorker_Smash Worker => (RaidGoalWorker_Smash)goal.worker;
 
-        public override DutyDef Duty => SmashDefOf.RR_Smash;
+        protected override DutyDef Duty => SmashDefOf.RR_Smash;
 
         protected override float GetProgress(Map map, List<Lord> lords)
         {
             CountSmashedPieces();
-            pieces = Worker.AllPieces(map);
+            pieces = Worker.AllPieces(map, faction);
             return smashed;
         }
 

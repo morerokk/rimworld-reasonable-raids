@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>RR_FreePerson</defName>
+		<driverClass>Rokk.ReasonableRaids.Rescue.JobDriver_FreePerson</driverClass>
+		<reportString>freeing TargetA.</reportString>
+	</JobDef>
+</Defs>

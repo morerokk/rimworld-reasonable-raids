@@ -19,7 +19,7 @@ namespace Rokk.ReasonableRaids.Plunder
 
         protected abstract bool IsWantedKind(Thing thing);
 
-        public override bool IsTarget(Thing thing)
+        public override bool IsTarget(Thing thing, Faction raiders)
         {
             return thing.def.stealable
                 && !(thing is Corpse)
@@ -34,7 +34,7 @@ namespace Rokk.ReasonableRaids.Plunder
             return map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEverOrMinifiable);
         }
 
-        protected override RaidPlan_Targeted NewPlan(Map map)
+        protected override RaidPlan_Targeted NewPlan(Map map, Faction raiders)
         {
             return new RaidPlan_Plunder();
         }
@@ -47,7 +47,7 @@ namespace Rokk.ReasonableRaids.Plunder
         /// <summary>Finds the best loot that this raider can carry off without having to break through anything.</summary>
         public bool TryFindLootFor(Pawn pawn, out Thing loot)
         {
-            Predicate<Thing> validator = thing => IsTarget(thing) && !thing.IsBurning() && pawn.CanReserve(thing);
+            Predicate<Thing> validator = thing => IsTarget(thing, pawn.Faction) && !thing.IsBurning() && pawn.CanReserve(thing);
             loot = GenClosest.ClosestThing_Regionwise_ReachablePrioritized(
                 pawn.Position, pawn.Map, ThingRequest.ForGroup(ThingRequestGroup.HaulableEverOrMinifiable), PathEndMode.ClosestTouch,
                 TraverseParms.For(TraverseMode.NoPassClosedDoors, Danger.Some), SpotRadius * 2f, validator, AmountOf, 30, 30);
