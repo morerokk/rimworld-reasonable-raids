@@ -23,8 +23,7 @@ namespace Rokk.ReasonableRaids.Abduct
         /// <summary>Whether someone else should go and grab a captive, counting the raiders who are already doing that.</summary>
         public bool NeedsMoreGrabbers(Map map)
         {
-            int grabbing = map.lordManager.lords
-                .Where(lord => lordIds.Contains(lord.loadID))
+            int grabbing = LordsOn(map)
                 .Sum(lord => lord.ownedPawns.Count(pawn => pawn.CurJobDef == JobDefOf.Kidnap));
             return taken + grabbing < wanted;
         }

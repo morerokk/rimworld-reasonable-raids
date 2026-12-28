@@ -27,9 +27,31 @@ namespace Rokk.ReasonableRaids.Patches
         private static void Postfix(IncidentParms parms, ref string __result)
         {
             RaidPlan plan = RaidGoalSelector.PendingPlanFor(parms);
-            if (plan != null)
+            if (plan == null)
+            {
+                return;
+            }
+            if (plan.goal.CanBePaidOff && __result.Contains(parms.raidStrategy.arrivalTextEnemy))
+            {
+                // Vanilla tells the player to prepare for a fight, but these raiders wait in peace first
+                __result = __result.Replace(parms.raidStrategy.arrivalTextEnemy, plan.LetterText);
+            }
+            else
             {
                 __result += "\n\n" + plan.LetterText;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "GetLetterLabel")]
+    internal static class Patch_NameGoalInLetter
+    {
+        private static void Postfix(IncidentParms parms, ref string __result)
+        {
+            RaidPlan plan = RaidGoalSelector.PendingPlanFor(parms);
+            if (plan != null && !plan.goal.letterLabel.NullOrEmpty())
+            {
+                __result = plan.goal.letterLabel + ": " + parms.faction.Name;
             }
         }
     }

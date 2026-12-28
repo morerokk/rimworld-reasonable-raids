@@ -39,9 +39,19 @@ namespace Rokk.ReasonableRaids.Targeted
     /// <summary>The raid is over, and everyone goes straight home. Raiders who are carrying loot or a person keep it.</summary>
     public class LordToil_LeaveInOrder : LordToil
     {
-        public static PawnDuty MakeLeaveDuty()
+        private readonly DutyDef leaveDuty;
+        private readonly bool inPeace;
+
+        /// <param name="inPeace">Whether the raiders and the colony leave each other alone. Turrets won't shoot at them either.</param>
+        public LordToil_LeaveInOrder(bool inPeace = false)
         {
-            return new PawnDuty(DutyDefOf.ExitMapBest) { locomotion = LocomotionUrgency.Jog, canDig = true };
+            this.inPeace = inPeace;
+            leaveDuty = inPeace ? TargetedDefOf.RR_LeaveInPeace : DutyDefOf.ExitMapBest;
+        }
+
+        public static PawnDuty MakeLeaveDuty(DutyDef def)
+        {
+            return new PawnDuty(def) { locomotion = LocomotionUrgency.Jog, canDig = true };
         }
 
         public override bool AllowSatisfyLongNeeds => false;
@@ -52,13 +62,15 @@ namespace Rokk.ReasonableRaids.Targeted
             // Someone who's already at the map edge leaves the map, and with that the lord, as soon as their job is interrupted
             foreach (Pawn pawn in lord.ownedPawns.ToList())
             {
-                if (pawn.mindState.duty?.def == DutyDefOf.ExitMapBest)
+                if (pawn.mindState.duty?.def == leaveDuty)
                 {
                     continue;
                 }
-                pawn.mindState.duty = MakeLeaveDuty();
-                // Interrupting someone who's carrying loot or a person would make them drop it
-                if (!CarryUtility.IsCarryingSomethingOff(pawn) && pawn.jobs.curJob != null)
+                pawn.mindState.duty = MakeLeaveDuty(leaveDuty);
+                // Interrupting someone who's carrying loot or a person would make them drop it. Kidnapping isn't part of any
+                // peaceful deal, so then they should.
+                bool keepsCarrying = CarryUtility.IsCarryingSomethingOff(pawn) && !(inPeace && pawn.CurJobDef == JobDefOf.Kidnap);
+                if (!keepsCarrying && pawn.jobs.curJob != null)
                 {
                     pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
                 }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
+using Rokk.ReasonableRaids.Negotiation;
 using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
 using Verse;
@@ -27,6 +29,15 @@ namespace Rokk.ReasonableRaids.Plunder
                 && !thing.Position.Fogged(thing.Map)
                 && IsWantedKind(thing)
                 && AmountOf(thing) >= minStackAmount;
+        }
+
+        /// <summary>Picks things from the colony's stockpiles that make up this amount, cheapest first.</summary>
+        public bool TryMakeOffer(Pawn negotiator, float amount, out List<ThingCount> offer)
+        {
+            IEnumerable<Thing> cheapestFirst = CandidatesOn(negotiator.Map)
+                .Where(IsWantedKind)
+                .OrderBy(thing => thing.MarketValue * thing.stackCount / AmountOf(thing));
+            return NegotiationUtility.TryPickFromStockpiles(negotiator, cheapestFirst, AmountOf, amount, out offer);
         }
 
         protected override IEnumerable<Thing> CandidatesOn(Map map)

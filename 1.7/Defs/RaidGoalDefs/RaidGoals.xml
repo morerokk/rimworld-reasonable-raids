@@ -29,6 +29,10 @@
 		<defName>RR_PlunderFood</defName>
 		<label>plunder food</label>
 		<description>Desperate starving raiders will head for the colony's food supply. They will not give up until they have enough food, or take heavy losses.</description>
+		<!-- They always wait for a while first, so there's time to talk to them -->
+		<strategies Inherit="False">
+			<li>StageThenAttack</li>
+		</strategies>
 		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderFood">
 			<!-- How much they want per raid point -->
 			<amountPerPoint>0.03</amountPerPoint>
@@ -49,10 +53,13 @@
 			<hardTimesFactor>2</hardTimesFactor>
 		</worker>
 		<!-- {2} = nutrition they want -->
-		<letterText>The {0} are starving, and desperate enough to come for your food supply. They'll leave once they've grabbed about {2} nutrition worth of food. Only heavy losses will drive them off before that.</letterText>
+		<letterText>The {0} are starving, and desperate enough to come for your food supply. They'll leave once they've grabbed about {2} nutrition worth of food. Only heavy losses will drive them off before that.\n\nThey'd rather not fight. They will wait near the edge of the map for a while, and won't attack anyone until then unless you attack them first. You can send someone to talk to them and hand over the food yourself.</letterText>
 		<satisfiedMessage>The {0} from {1} have stolen enough food and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on finding more food and are leaving.</gaveUpMessage>
+		<!-- These two make it possible to pay the raiders off. {0} = nutrition they still want -->
+		<offerLabel>offer food ({0} nutrition)</offerLabel>
+		<paidOffMessage>The {0} from {1} have accepted your food and are leaving in peace.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 
 	<!-- Amounts are in market value -->
@@ -131,5 +138,33 @@
 		<satisfiedMessage>The {0} from {1} have their people back and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on freeing their people and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Extortion</defName>
+		<label>extortion</label>
+		<description>The raiders demand something that the colony has in abudance. If they don't get it in time, they will besiege or attack the colony.</description>
+		<selectionWeight>1</selectionWeight>
+		<strategies>
+			<li>Siege</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Extort.RaidGoalWorker_Extort">
+			<!-- Market value they demand per raid point. Lower than for plundering, so paying is worth considering. -->
+			<valuePerPoint>1</valuePerPoint>
+			<!-- They never demand more than this part of what you have of something -->
+			<maxStockFraction>0.5</maxStockFraction>
+			<!-- They don't bother with demands worth less than this -->
+			<minDemandValue>300</minDemandValue>
+			<!-- How much more likely they are to demand silver than something else of the same value -->
+			<silverFactor>3</silverFactor>
+			<!-- How long you have to pay. 2500 ticks is one hour. -->
+			<ticksToPay>15000~25000</ticksToPay>
+		</worker>
+		<letterLabel>Extortion</letterLabel>
+		<!-- {2} = what they demand, {3} = how long you have to pay -->
+		<letterText>The {0} are demanding payment. They want {2}, and give you {3} to hand it over. If you send someone to talk and pay them off, and they will leave in peace.\n\nThey won't attack anyone until then.\n\nIf you refuse, attack them or run out of time, they will stop waiting and attack.</letterText>
+		<offerLabel>pay them off ({0})</offerLabel>
+		<paidOffMessage>The {0} from {1} have been paid off and are leaving.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 </Defs>

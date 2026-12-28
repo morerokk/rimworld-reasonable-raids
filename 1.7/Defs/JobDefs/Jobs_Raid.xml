@@ -5,4 +5,11 @@
 		<driverClass>Rokk.ReasonableRaids.Rescue.JobDriver_FreePerson</driverClass>
 		<reportString>freeing TargetA.</reportString>
 	</JobDef>
+
+	<!-- Done by colonists, not raiders -->
+	<JobDef>
+		<defName>RR_OfferPayment</defName>
+		<driverClass>Rokk.ReasonableRaids.Negotiation.JobDriver_OfferPayment</driverClass>
+		<reportString>going to negotiate with TargetA.</reportString>
+	</JobDef>
 </Defs>

@@ -19,15 +19,27 @@ namespace Rokk.ReasonableRaids.Goals
         public RaidGoalWorker worker = new RaidGoalWorker();
 
         // In these texts, {0} is the plural name of the raiders and {1} is the faction name.
-        // letterText can also use {2}, which is described by the goal's plan.
+        // letterText can also use {2} and {3}, which are described by the goal's plan.
         [MustTranslate]
         public string letterText;
+        /// <summary>Replaces vanilla's "Raid" or "Siege" in the title of the letter. Optional.</summary>
+        [MustTranslate]
+        public string letterLabel;
         [MustTranslate]
         public string satisfiedMessage;
         [MustTranslate]
         public string lossesMessage;
         [MustTranslate]
         public string gaveUpMessage;
+
+        // Only for raiders who can be talked to. Leave these empty for raiders who can't.
+        /// <summary>The menu option to offer the raiders what they want. {0} is what they still want.</summary>
+        [MustTranslate]
+        public string offerLabel;
+        [MustTranslate]
+        public string paidOffMessage;
+
+        public bool CanBePaidOff => !offerLabel.NullOrEmpty();
 
         public bool FitsBeliefsOf(Faction faction)
         {
@@ -50,6 +62,10 @@ namespace Rokk.ReasonableRaids.Goals
             if (letterText.NullOrEmpty())
             {
                 yield return "letterText is empty, so players can't see why the raid is happening";
+            }
+            if (offerLabel.NullOrEmpty() != paidOffMessage.NullOrEmpty())
+            {
+                yield return "offerLabel and paidOffMessage only work together";
             }
         }
     }

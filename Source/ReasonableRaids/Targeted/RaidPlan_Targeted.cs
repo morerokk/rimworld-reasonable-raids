@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.Negotiation;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
@@ -85,25 +86,31 @@ namespace Rokk.ReasonableRaids.Targeted
             }
             graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
 
+            if (goal.CanBePaidOff)
+            {
+                LordToil stage = graph.lordToils.Find(toil => toil is LordToil_Stage);
+                if (stage != null)
+                {
+                    LordToil prepare = new LordToil_PrepareInPeace(stage.FlagLoc);
+                    RaidGraphUtility.ReplaceToil(graph, stage, prepare);
+                    RaidGraphUtility.AddTruceOverTransition(this, graph, prepare, pursue, "MessageRaidersBeginningAssault".Translate(faction.def.pawnsPlural.CapitalizeFirst(), faction.Name));
+                }
+            }
+
             LordToil leave = new LordToil_LeaveInOrder { useAvoidGrid = true };
             graph.AddToil(leave);
-            Transition satisfied = AddLeaveTransition(graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage);
             // Players can give the raiders what they want while they're still preparing
-            satisfied.AddSources(graph.lordToils.Where(toil => toil is LordToil_Stage));
-            AddLeaveTransition(graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
-            AddLeaveTransition(graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
-        }
+            List<LordToil> preparing = graph.lordToils.Where(toil => toil is LordToil_Stage).ToList();
+            RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage).AddSources(preparing);
+            RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
+            RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
 
-        private Transition AddLeaveTransition(StateGraph graph, LordToil pursue, LordToil leave, RaidOutcome reason, string message)
-        {
-            Transition transition = new Transition(pursue, leave);
-            transition.AddTrigger(new Trigger_RaidOutcome(this, reason));
-            // The tag prevents every group in the raid from sending the same message
-            transition.AddPreAction(new TransitionAction_Message(
-                message.Formatted(faction.def.pawnsPlural, faction.Name).Resolve().CapitalizeFirst(),
-                "RR_RaidEnded-" + lordIds.FirstOrDefault()));
-            graph.AddTransition(transition);
-            return transition;
+            if (goal.CanBePaidOff)
+            {
+                LordToil leaveInPeace = new LordToil_LeaveInOrder(inPeace: true) { useAvoidGrid = true };
+                graph.AddToil(leaveInPeace);
+                RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leaveInPeace, RaidOutcome.PaidOff, goal.paidOffMessage).AddSources(preparing);
+            }
         }
 
         protected override void UpdateProgress(Map map, List<Lord> lords)

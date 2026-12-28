@@ -22,7 +22,7 @@ namespace Rokk.ReasonableRaids.Rescue
         public override PawnDuty MakeDutyFor(Pawn pawn)
         {
             // Freed people don't stay to fight
-            return people.Contains(pawn) ? LordToil_LeaveInOrder.MakeLeaveDuty() : base.MakeDutyFor(pawn);
+            return people.Contains(pawn) ? LordToil_LeaveInOrder.MakeLeaveDuty(DutyDefOf.ExitMapBest) : base.MakeDutyFor(pawn);
         }
 
         public override void Update(Map map, List<Lord> lords)

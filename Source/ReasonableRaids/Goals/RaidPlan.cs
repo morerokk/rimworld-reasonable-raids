@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
@@ -10,7 +11,8 @@ namespace Rokk.ReasonableRaids.Goals
         InProgress,
         Satisfied,
         TooManyLosses,
-        GaveUp
+        GaveUp,
+        PaidOff
     }
 
     /// <summary>
@@ -26,10 +28,40 @@ namespace Rokk.ReasonableRaids.Goals
         public int pawnsLost;
         public List<int> lordIds = new List<int>();
 
+        /// <summary>Whether raiders who were waiting in peace are done with that, for example because the player attacked them.</summary>
+        public bool truceOver;
+
+        public List<Lord> LordsOn(Map map)
+        {
+            return map.lordManager.lords.Where(lord => lordIds.Contains(lord.loadID)).ToList();
+        }
+
         /// <summary>Fills in {2} of the goal's letter text.</summary>
         protected virtual string LetterDetail => "";
 
-        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail).Resolve().CapitalizeFirst();
+        /// <summary>Fills in {3} of the goal's letter text.</summary>
+        protected virtual string LetterTimeLimit => "";
+
+        public string LetterText => goal.letterText.Formatted(faction.def.pawnsPlural, faction.Name.ApplyTag(faction), LetterDetail, LetterTimeLimit).Resolve().CapitalizeFirst();
+
+        // The members below are only used when goal.CanBePaidOff
+
+        /// <summary>What the raiders still want, for the menu option to offer it.</summary>
+        public virtual string GetMissingLabel(Map map)
+        {
+            return "";
+        }
+
+        /// <summary>Picks things from the colony's stockpiles that the raiders would leave for.</summary>
+        /// <returns>Whether the colony has enough.</returns>
+        public virtual bool TryMakeOffer(Pawn negotiator, out List<ThingCount> offer)
+        {
+            offer = new List<ThingCount>();
+            return false;
+        }
+
+        /// <summary>Whether these raiders expect an answer, and attack if it's no.</summary>
+        public virtual bool AttacksWhenRefused => false;
 
         /// <summary>
         /// Changes the behaviour of one of the raid's lords. This also runs when loading a save, and has to produce
@@ -70,6 +102,7 @@ namespace Rokk.ReasonableRaids.Goals
             Scribe_Values.Look(ref pawnsTotal, "pawnsTotal", 0);
             Scribe_Values.Look(ref pawnsLost, "pawnsLost", 0);
             Scribe_Collections.Look(ref lordIds, "lordIds", LookMode.Value);
+            Scribe_Values.Look(ref truceOver, "truceOver", false);
         }
 
         public override string ToString()

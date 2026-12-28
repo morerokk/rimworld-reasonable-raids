@@ -121,4 +121,32 @@
 			</subNodes>
 		</thinkNode>
 	</DutyDef>
+
+	<!-- For raiders who can be talked to, before they attack. The duty's focus is where they gather. -->
+	<DutyDef>
+		<defName>RR_PrepareInPeace</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<threatDisabled>true</threatDisabled>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>8</wanderRadius>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- For raiders who got what they want by talking. Like vanilla's ExitMapBest, but nobody sees them as a threat anymore. -->
+	<DutyDef>
+		<defName>RR_LeaveInPeace</defName>
+		<threatDisabled>true</threatDisabled>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_ExitMapBest">
+					<defaultLocomotion>Jog</defaultLocomotion>
+					<canFlyOutOfMap>false</canFlyOutOfMap>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
 </Defs>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<ReasonableRaids.OfferPayment.CantTalk>can't negotiate</ReasonableRaids.OfferPayment.CantTalk>
+	<ReasonableRaids.OfferPayment.NotEnough>not enough in storage or the home area</ReasonableRaids.OfferPayment.NotEnough>
+	<!-- {0} = plural name of the raiders -->
+	<ReasonableRaids.OfferPayment.NotEnoughAnymore>the {0} want more than you can offer right now.</ReasonableRaids.OfferPayment.NotEnoughAnymore>
+	<!-- {0} = plural name of the raiders, {1} = faction name, {2} = list of items -->
+	<ReasonableRaids.OfferPayment.Text>the {0} from {1} will leave in peace if you give them this:\n\n{2}</ReasonableRaids.OfferPayment.Text>
+	<ReasonableRaids.OfferPayment.Accept>Pay them off</ReasonableRaids.OfferPayment.Accept>
+	<ReasonableRaids.OfferPayment.NotNow>Not now</ReasonableRaids.OfferPayment.NotNow>
+	<ReasonableRaids.OfferPayment.Refuse>Refuse (provokes hostility)</ReasonableRaids.OfferPayment.Refuse>
+
+	<!-- {0} = plural name of the raiders, {1} = faction name -->
+	<ReasonableRaids.Extortion.Attacking>the {0} from {1} are tired of waiting for their payment, and are attacking.</ReasonableRaids.Extortion.Attacking>
+	<ReasonableRaids.Extortion.Besieging>the {0} from {1} are tired of waiting for their payment, and are starting a siege.</ReasonableRaids.Extortion.Besieging>
+</LanguageData>

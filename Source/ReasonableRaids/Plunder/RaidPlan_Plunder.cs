@@ -21,6 +21,21 @@ namespace Rokk.ReasonableRaids.Plunder
             return secured + lords.Sum(lord => lord.ownedPawns.Sum(Worker.CarriedAmount));
         }
 
+        public override string GetMissingLabel(Map map)
+        {
+            return Worker.FormatAmount(AmountMissing(map));
+        }
+
+        public override bool TryMakeOffer(Pawn negotiator, out List<ThingCount> offer)
+        {
+            return Worker.TryMakeOffer(negotiator, AmountMissing(negotiator.Map), out offer);
+        }
+
+        private float AmountMissing(Map map)
+        {
+            return wanted - GetProgress(map, LordsOn(map));
+        }
+
         protected override bool CanContribute(Pawn pawn)
         {
             return CarryUtility.CanCarryOff(pawn);

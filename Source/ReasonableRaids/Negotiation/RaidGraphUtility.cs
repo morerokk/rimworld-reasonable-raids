@@ -1,0 +1,53 @@
+using System.Linq;
+using RimWorld;
+using Rokk.ReasonableRaids.Goals;
+using Verse;
+using Verse.AI.Group;
+
+namespace Rokk.ReasonableRaids.Negotiation
+{
+    /// <summary>Helps plans to change how vanilla raids behave.</summary>
+    public static class RaidGraphUtility
+    {
+        /// <summary>Puts a toil in the exact place of another one, including all transitions from and to it.</summary>
+        public static void ReplaceToil(StateGraph graph, LordToil original, LordToil replacement)
+        {
+            graph.lordToils[graph.lordToils.IndexOf(original)] = replacement;
+            foreach (Transition transition in graph.transitions)
+            {
+                if (transition.target == original)
+                {
+                    transition.target = replacement;
+                }
+                int sourceIndex = transition.sources.IndexOf(original);
+                if (sourceIndex >= 0)
+                {
+                    transition.sources[sourceIndex] = replacement;
+                }
+            }
+        }
+
+        /// <summary>Makes raiders leave once the plan reaches this outcome.</summary>
+        public static Transition AddLeaveTransition(RaidPlan plan, StateGraph graph, LordToil from, LordToil leave, RaidOutcome reason, string message)
+        {
+            Transition transition = new Transition(from, leave);
+            transition.AddTrigger(new Trigger_RaidOutcome(plan, reason));
+            // The tag prevents every group in the raid from sending the same message
+            transition.AddPreAction(new TransitionAction_Message(
+                message.Formatted(plan.faction.def.pawnsPlural, plan.faction.Name).Resolve().CapitalizeFirst(),
+                "RR_RaidEnded-" + plan.lordIds.FirstOrDefault()));
+            graph.AddTransition(transition);
+            return transition;
+        }
+
+        /// <summary>Makes raiders who are waiting in peace move on once the truce is over.</summary>
+        public static void AddTruceOverTransition(RaidPlan plan, StateGraph graph, LordToil prepare, LordToil next, string message)
+        {
+            Transition transition = new Transition(prepare, next);
+            transition.AddTrigger(new Trigger_TruceOver(plan));
+            transition.AddPreAction(new TransitionAction_Message(message, MessageTypeDefOf.ThreatBig, "RR_TruceOver-" + plan.lordIds.FirstOrDefault()));
+            transition.AddPostAction(new TransitionAction_WakeAll());
+            graph.AddTransition(transition);
+        }
+    }
+}

@@ -2,6 +2,7 @@
 <loadFolders>
 	<v1.7>
 		<li>/</li>
+		<li>Common</li>
 		<li>1.7</li>
 		<li IfModActive="Sarg.AlphaMemes,Sarg.AlphaMemes_steam">Compat/AlphaMemes/1.7</li>
 	</v1.7>
