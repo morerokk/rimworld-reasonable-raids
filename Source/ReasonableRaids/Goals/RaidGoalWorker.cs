@@ -10,7 +10,7 @@ namespace Rokk.ReasonableRaids.Goals
         /// <summary>How likely this goal is for this raid. Zero means it makes no sense right now.</summary>
         public virtual float SelectionWeight(IncidentParms parms)
         {
-            return def.selectionWeight;
+            return def.FitsBeliefsOf(parms.faction) ? def.selectionWeight : 0f;
         }
 
         /// <summary>Makes the plan for one raid, or returns null if the goal turns out not to be possible.</summary>

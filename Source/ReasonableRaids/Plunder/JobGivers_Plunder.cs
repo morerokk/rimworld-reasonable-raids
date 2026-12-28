@@ -1,5 +1,6 @@
 using RimWorld;
 using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -14,7 +15,7 @@ namespace Rokk.ReasonableRaids.Plunder
         {
             if (!pawn.RaceProps.Humanlike
                 || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
-                || !pawn.Position.InHorDistOf(pawn.mindState.duty.focus.Cell, RaidGoalWorker_Plunder.StashRadius)
+                || !pawn.Position.InHorDistOf(pawn.mindState.duty.focus.Cell, RaidGoalWorker_Targeted.SpotRadius)
                 || GenAI.InDangerousCombat(pawn)
                 || !pawn.CanReachMapEdge()
                 || !(pawn.Map.GetComponent<RaidPlanTracker>()?.PlanFor(pawn.GetLord()) is RaidPlan_Plunder plan)

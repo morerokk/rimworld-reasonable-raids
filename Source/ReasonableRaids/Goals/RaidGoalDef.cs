@@ -12,6 +12,9 @@ namespace Rokk.ReasonableRaids.Goals
         /// <summary>Strategies that fit this goal. Leave empty to allow whatever vanilla would pick.</summary>
         public List<RaidStrategyDef> strategies;
 
+        /// <summary>Only factions that believe in at least one of these can have this goal. Leave empty to allow any faction.</summary>
+        public List<MemeDef> factionMemes;
+
         /// <summary>Holds the goal's logic and its tuning values.</summary>
         public RaidGoalWorker worker = new RaidGoalWorker();
 
@@ -25,6 +28,12 @@ namespace Rokk.ReasonableRaids.Goals
         public string lossesMessage;
         [MustTranslate]
         public string gaveUpMessage;
+
+        public bool FitsBeliefsOf(Faction faction)
+        {
+            return factionMemes.NullOrEmpty()
+                || (faction.ideos?.PrimaryIdeo is Ideo ideo && factionMemes.Any(ideo.HasMeme));
+        }
 
         public override void ResolveReferences()
         {

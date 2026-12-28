@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- See RaidGoals.xml for what {0} and {1} mean -->
+
+	<!-- Amounts are in works of art -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Iconoclasm</defName>
+		<label>iconoclasm</label>
+		<description>The raiders believe that art and relics are obscene. They come to smash them, and don't steal anything.</description>
+		<!-- High, because only iconoclasts can have this goal, and it's what they care about most -->
+		<selectionWeight>5</selectionWeight>
+		<factionMemes>
+			<li>AM_Iconoclast</li>
+		</factionMemes>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.Smash.RaidGoalWorker_SmashIdols">
+			<!-- How much they want to smash per raid point -->
+			<amountPerPoint>0.008</amountPerPoint>
+			<!-- They're satisfied after smashing this part of everything the colony has -->
+			<maxColonyFraction>0.75</maxColonyFraction>
+			<!-- Colonies with less than this don't offend them enough -->
+			<minColonyAmount>5</minColonyAmount>
+			<!-- How many works of art a single relic counts for -->
+			<relicAmount>5</relicAmount>
+			<lossesBeforeLeaving>0.4~0.5</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>25000~35000</ticksBeforeGivingUp>
+		</worker>
+		<!-- {2} = amount they want to smash -->
+		<letterText>Iconoclasts from the {0} believe that your art and relics are obscene. They'll leave once about {2} works of art have been destroyed. Only heavy losses will drive them off before that.</letterText>
+		<satisfiedMessage>The {0} from {1} have smashed enough of your idols and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have lost too many of their own to go on, and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} can't find any more idols to smash and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+</Defs>

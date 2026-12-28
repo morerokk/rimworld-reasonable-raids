@@ -1,0 +1,158 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Rokk.ReasonableRaids.Goals;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace Rokk.ReasonableRaids.Targeted
+{
+    public abstract class RaidPlan_Targeted : RaidPlan
+    {
+        /// <summary>Where the raiders are heading.</summary>
+        public IntVec3 spot;
+        private bool spotIsReachable;
+        public float wanted;
+        public float maxLosses;
+        public int patienceTicks;
+        private int movedInTick = -1;
+
+        private RaidGoalWorker_Targeted Worker => (RaidGoalWorker_Targeted)goal.worker;
+
+        protected override string LetterDetail => Worker.FormatAmount(wanted);
+
+        /// <summary>What the raiders do on their way to the spot and once they're there. The duty's focus is the spot.</summary>
+        public abstract DutyDef Duty { get; }
+
+        /// <summary>How much of the wanted amount the raiders have so far.</summary>
+        protected abstract float GetProgress(Map map, List<Lord> lords);
+
+        public void Notify_MovedIn()
+        {
+            if (movedInTick < 0)
+            {
+                movedInTick = Find.TickManager.TicksGame;
+            }
+        }
+
+        public override void ModifyGraph(Lord lord, StateGraph graph)
+        {
+            int assaultIndex = graph.lordToils.FindIndex(toil => toil is LordToil_AssaultColony);
+            if (assaultIndex < 0)
+            {
+                Log.Warning($"[Reasonable Raids] Can't use {goal.defName} for {lord.LordJob}, because it never assaults the colony.");
+                return;
+            }
+
+            // The new toil takes the exact place of the assault toil, because the game expects the first toil
+            // to be the starting one
+            LordToil assault = graph.lordToils[assaultIndex];
+            LordToil pursue = new LordToil_PursueTargets(this) { useAvoidGrid = assault.useAvoidGrid };
+            graph.lordToils[assaultIndex] = pursue;
+
+            foreach (Transition transition in graph.transitions)
+            {
+                if (transition.target == assault)
+                {
+                    transition.target = pursue;
+                }
+                // Making peace still ends the raid. Vanilla's other reasons to stop assaulting are replaced by the ones below.
+                if (transition.sources.Remove(assault) && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))
+                {
+                    transition.sources.Add(pursue);
+                }
+            }
+            graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
+
+            LordToil leave = new LordToil_LeaveInOrder { useAvoidGrid = true };
+            graph.AddToil(leave);
+            AddLeaveTransition(graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage);
+            AddLeaveTransition(graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
+            AddLeaveTransition(graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
+        }
+
+        private void AddLeaveTransition(StateGraph graph, LordToil pursue, LordToil leave, RaidOutcome reason, string message)
+        {
+            Transition transition = new Transition(pursue, leave);
+            transition.AddTrigger(new Trigger_RaidOutcome(this, reason));
+            // The tag prevents every group in the raid from sending the same message
+            transition.AddPreAction(new TransitionAction_Message(
+                message.Formatted(faction.def.pawnsPlural, faction.Name).Resolve().CapitalizeFirst(),
+                "RR_RaidEnded-" + lordIds.FirstOrDefault()));
+            graph.AddTransition(transition);
+        }
+
+        public override void UpdateProgress(Map map, List<Lord> lords)
+        {
+            if (movedInTick < 0)
+            {
+                // Still preparing. Vanilla makes them attack early if they take losses.
+                return;
+            }
+
+            if (GetProgress(map, lords) >= wanted)
+            {
+                outcome = RaidOutcome.Satisfied;
+            }
+            else if (pawnsLost >= pawnsTotal * maxLosses)
+            {
+                outcome = RaidOutcome.TooManyLosses;
+            }
+            else if (Find.TickManager.TicksGame > movedInTick + patienceTicks)
+            {
+                outcome = RaidOutcome.GaveUp;
+            }
+            else
+            {
+                UpdateSpot(map, lords);
+            }
+        }
+
+        private void UpdateSpot(Map map, List<Lord> lords)
+        {
+            List<Pawn> landedRaiders = lords.SelectMany(lord => lord.ownedPawns).Where(pawn => pawn.Spawned).ToList();
+            if (landedRaiders.Count == 0 || (spotIsReachable && Worker.AnyTargetAt(spot, map)))
+            {
+                return;
+            }
+
+            bool CanReach(IntVec3 cell) => landedRaiders.Any(pawn => pawn.CanReach(cell, PathEndMode.OnCell, Danger.Deadly, mode: TraverseMode.PassAllDestroyableThings));
+            spotIsReachable = CanReach(spot);
+            if (spotIsReachable && Worker.AnyTargetAt(spot, map))
+            {
+                return;
+            }
+
+            if (Worker.TryFindBestSpot(map, CanReach, out IntVec3 newSpot))
+            {
+                spot = newSpot;
+                spotIsReachable = true;
+                foreach (Lord lord in lords)
+                {
+                    lord.CurLordToil.UpdateAllDuties();
+                }
+            }
+            else
+            {
+                outcome = RaidOutcome.GaveUp;
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref spot, "spot");
+            Scribe_Values.Look(ref spotIsReachable, "spotIsReachable", false);
+            Scribe_Values.Look(ref wanted, "wanted", 0f);
+            Scribe_Values.Look(ref maxLosses, "maxLosses", 0f);
+            Scribe_Values.Look(ref patienceTicks, "patienceTicks", 0);
+            Scribe_Values.Look(ref movedInTick, "movedInTick", -1);
+        }
+
+        public override string ToString()
+        {
+            return base.ToString() + $", loss limit {maxLosses:P0}, wants {wanted:F0}, spot {spot}";
+        }
+    }
+}

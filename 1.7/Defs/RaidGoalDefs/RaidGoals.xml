@@ -33,9 +33,9 @@
 			<!-- How much they want per raid point -->
 			<amountPerPoint>0.03</amountPerPoint>
 			<!-- They never want more than this part of all food on the map -->
-			<maxLootFraction>0.4</maxLootFraction>
+			<maxColonyFraction>0.4</maxColonyFraction>
 			<!-- Colonies with less food than this aren't raided for it -->
-			<minColonyLoot>20</minColonyLoot>
+			<minColonyAmount>20</minColonyAmount>
 			<!-- Smaller stacks are ignored. This is 30 rice, or 2 simple meals. -->
 			<minStackAmount>1.5</minStackAmount>
 			<!-- They leave once this part of the raid is dead, downed or captured -->
@@ -62,8 +62,8 @@
 		<description>Opportunistic raiders head for the colony's valuables. They don't think it's worth dying for, and will give up if they take too many losses.</description>
 		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderValuables">
 			<amountPerPoint>2</amountPerPoint>
-			<maxLootFraction>0.3</maxLootFraction>
-			<minColonyLoot>1500</minColonyLoot>
+			<maxColonyFraction>0.3</maxColonyFraction>
+			<minColonyAmount>1500</minColonyAmount>
 			<minStackAmount>320</minStackAmount>
 			<!-- Installed furniture and other minifiable buildings have to be worth at least this much. Turrets are never stolen. -->
 			<minFurnitureValue>500</minFurnitureValue>

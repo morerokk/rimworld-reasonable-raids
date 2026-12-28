@@ -1,16 +1,17 @@
 using RimWorld;
+using Rokk.ReasonableRaids.Plunder;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
 
-namespace Rokk.ReasonableRaids.Plunder
+namespace Rokk.ReasonableRaids.Targeted
 {
-    /// <summary>Everyone heads for the stash and grabs what they can. Whoever picks something up leaves with it right away.</summary>
-    public class LordToil_Plunder : LordToil
+    /// <summary>Everyone heads for the spot that the plan picked, and does what the plan's duty says.</summary>
+    public class LordToil_PursueTargets : LordToil
     {
-        private readonly RaidPlan_Plunder plan;
+        private readonly RaidPlan_Targeted plan;
 
-        public LordToil_Plunder(RaidPlan_Plunder plan)
+        public LordToil_PursueTargets(RaidPlan_Targeted plan)
         {
             this.plan = plan;
         }
@@ -29,14 +30,14 @@ namespace Rokk.ReasonableRaids.Plunder
         {
             foreach (Pawn pawn in lord.ownedPawns)
             {
-                pawn.mindState.duty = new PawnDuty(PlunderDefOf.RR_Plunder, plan.stash);
+                pawn.mindState.duty = new PawnDuty(plan.Duty, plan.spot);
                 pawn.TryGetComp<CompCanBeDormant>()?.WakeUp();
             }
         }
     }
 
-    /// <summary>The raid is over. Raiders who have loot keep it, and the others go straight home.</summary>
-    public class LordToil_LeaveWithLoot : LordToil
+    /// <summary>The raid is over, and everyone goes straight home. Raiders who have loot keep it.</summary>
+    public class LordToil_LeaveInOrder : LordToil
     {
         public override bool AllowSatisfyLongNeeds => false;
         public override bool AllowSelfTend => false;
@@ -56,17 +57,6 @@ namespace Rokk.ReasonableRaids.Plunder
                     pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
                 }
             }
-        }
-    }
-
-    [DefOf]
-    public static class PlunderDefOf
-    {
-        public static DutyDef RR_Plunder;
-
-        static PlunderDefOf()
-        {
-            DefOfHelper.EnsureInitializedInCtor(typeof(PlunderDefOf));
         }
     }
 }
