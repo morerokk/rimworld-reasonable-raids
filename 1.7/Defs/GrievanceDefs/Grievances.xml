@@ -29,7 +29,7 @@
 		<severity>0.15</severity>
 		<maxSeverity>0.3</maxSeverity>
 		<replaces>RR_AttackedSettlement</replaces>
-		<deedText>You raided their settlement, {0}, {1} ago.</deedText>
+		<deedText>You raided their {0}, {1} ago.</deedText>
 	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
 
 	<!--

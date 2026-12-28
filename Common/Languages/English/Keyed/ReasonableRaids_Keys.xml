@@ -13,4 +13,8 @@
 	<!-- {0} = plural name of the raiders, {1} = faction name -->
 	<ReasonableRaids.Extortion.Attacking>the {0} from {1} are tired of waiting for their payment, and are attacking.</ReasonableRaids.Extortion.Attacking>
 	<ReasonableRaids.Extortion.Besieging>the {0} from {1} are tired of waiting for their payment, and are starting a siege.</ReasonableRaids.Extortion.Besieging>
+
+	<!-- {0} = plural name of the raiders, {1} = faction name, {2} and {3} = the fewest and most days before the hunters arrive -->
+	<ReasonableRaids.SurvivorHunt.WarningLabel>Defence broken</ReasonableRaids.SurvivorHunt.WarningLabel>
+	<ReasonableRaids.SurvivorHunt.WarningText>the {0} have broken your defence. You're not a threat to them anymore, so their army is moving on to its next target.\n\nThey never leave survivors for long. A smaller group will come to hunt you down in {2} to {3} days.\n\nTake care of your wounded, and then decide whether to make a stand or to be gone by then.</ReasonableRaids.SurvivorHunt.WarningText>
 </LanguageData>

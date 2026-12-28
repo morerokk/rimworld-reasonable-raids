@@ -26,7 +26,7 @@ namespace Rokk.ReasonableRaids.Goals
         {
             return IsOrdinaryRaid(parms)
                 && parms.faction != null
-                && parms.faction.def.humanlikeFaction
+                && (parms.faction.def.humanlikeFaction || parms.faction == Faction.OfMechanoids)
                 && parms.faction.HostileTo(Faction.OfPlayer);
         }
 
@@ -97,7 +97,8 @@ namespace Rokk.ReasonableRaids.Goals
             }
         }
 
-        private static bool TryUseGoal(RaidGoalDef goal, IncidentParms parms, PawnGroupKindDef groupKind)
+        /// <summary>Gives the raid this goal, unless it turns out not to be possible.</summary>
+        public static bool TryUseGoal(RaidGoalDef goal, IncidentParms parms, PawnGroupKindDef groupKind)
         {
             RaidStrategyDef strategy = null;
             List<RaidStrategyDef> strategies = goal.worker.StrategiesFor(parms).ToList();
@@ -115,9 +116,9 @@ namespace Rokk.ReasonableRaids.Goals
                 return false;
             }
 
-            // If this is still null, vanilla picks a strategy
-            parms.raidStrategy = strategy;
-            pendingPlans.Add(parms, plan);
+            // If this is still null, vanilla picks a strategy. The plan can also have picked one.
+            parms.raidStrategy = strategy ?? parms.raidStrategy;
+            pendingPlans.AddOrUpdate(parms, plan);
             return true;
         }
 

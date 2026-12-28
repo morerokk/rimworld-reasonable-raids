@@ -30,7 +30,11 @@ namespace Rokk.ReasonableRaids
         {
             IncidentParms parms = new IncidentParms { target = Find.CurrentMap, points = points, forced = true };
             // Some goals only make sense for certain factions, for example because of their beliefs or because you hold their people
-            if (Find.FactionManager.AllFactionsVisible
+            if (goal.forMechanoids)
+            {
+                parms.faction = Faction.OfMechanoids;
+            }
+            else if (Find.FactionManager.AllFactionsVisible
                 .Where(faction => faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer)
                     && goal.worker.SelectionWeight(new IncidentParms { target = parms.target, points = points, faction = faction }) > 0f)
                 .TryRandomElement(out Faction fittingFaction))

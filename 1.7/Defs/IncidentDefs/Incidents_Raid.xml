@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Never happens on its own. A mechanoid raid that breaks the colony's defence makes this happen a few days later. -->
+	<IncidentDef>
+		<defName>RR_SurvivorHuntRaid</defName>
+		<label>survivor hunt</label>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>Rokk.ReasonableRaids.Exterminate.IncidentWorker_SurvivorHunt</workerClass>
+		<baseChance>0</baseChance>
+		<category>ThreatBig</category>
+		<tale>Raid</tale>
+		<canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+	</IncidentDef>
+</Defs>

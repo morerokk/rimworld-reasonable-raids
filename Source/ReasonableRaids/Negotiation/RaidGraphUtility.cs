@@ -34,14 +34,18 @@ namespace Rokk.ReasonableRaids.Negotiation
         }
 
         /// <summary>Makes raiders leave once the plan reaches this outcome.</summary>
+        /// <param name="message">Can be empty if the player is told in another way.</param>
         public static Transition AddLeaveTransition(RaidPlan plan, StateGraph graph, LordToil from, LordToil leave, RaidOutcome reason, string message)
         {
             Transition transition = new Transition(from, leave);
             transition.AddTrigger(new Trigger_RaidOutcome(plan, reason));
-            // The tag prevents every group in the raid from sending the same message
-            transition.AddPreAction(new TransitionAction_Message(
-                message.Formatted(plan.faction.def.pawnsPlural, plan.faction.Name).Resolve().CapitalizeFirst(),
-                "RR_RaidEnded-" + plan.lordIds.FirstOrDefault()));
+            if (!message.NullOrEmpty())
+            {
+                // The tag prevents every group in the raid from sending the same message
+                transition.AddPreAction(new TransitionAction_Message(
+                    message.Formatted(plan.faction.def.pawnsPlural, plan.faction.Name).Resolve().CapitalizeFirst(),
+                    "RR_RaidEnded-" + plan.lordIds.FirstOrDefault()));
+            }
             graph.AddTransition(transition);
             return transition;
         }

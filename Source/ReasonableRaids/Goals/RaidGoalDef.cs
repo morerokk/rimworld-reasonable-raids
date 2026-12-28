@@ -15,6 +15,9 @@ namespace Rokk.ReasonableRaids.Goals
         /// <summary>Only factions that believe in at least one of these can have this goal. Leave empty to allow any faction.</summary>
         public List<MemeDef> factionMemes;
 
+        /// <summary>Whether this goal is for mechanoids instead of people. They never share goals.</summary>
+        public bool forMechanoids;
+
         /// <summary>Holds the goal's logic and its tuning values.</summary>
         public RaidGoalWorker worker = new RaidGoalWorker();
 
@@ -41,7 +44,12 @@ namespace Rokk.ReasonableRaids.Goals
 
         public bool CanBePaidOff => !offerLabel.NullOrEmpty();
 
-        public bool FitsBeliefsOf(Faction faction)
+        public bool Fits(Faction faction)
+        {
+            return forMechanoids ? faction == Faction.OfMechanoids : faction.def.humanlikeFaction && FitsBeliefsOf(faction);
+        }
+
+        private bool FitsBeliefsOf(Faction faction)
         {
             return factionMemes.NullOrEmpty()
                 || (faction.ideos?.PrimaryIdeo is Ideo ideo && factionMemes.Any(ideo.HasMeme));

@@ -149,4 +149,52 @@
 			</subNodes>
 		</thinkNode>
 	</DutyDef>
+
+	<!-- For mechanoids. Like vanilla's AssaultColony, but they only start on random buildings when there's nobody left to fight. -->
+	<DutyDef>
+		<defName>RR_BreakDefence</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>65</targetAcquireRadius>
+					<targetKeepRadius>72</targetKeepRadius>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_GoToTarget" />
+				<li Class="JobGiver_AITrashColonyClose" />
+				<li Class="JobGiver_AITrashBuildingsDistant" />
+				<li Class="JobGiver_AIGotoNearestHostile" />
+				<li Class="JobGiver_AITrashBuildingsDistant">
+					<attackAllInert>true</attackAllInert>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- For mechanoids who come for people, and for nothing else -->
+	<DutyDef>
+		<defName>RR_HuntSurvivors</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>65</targetAcquireRadius>
+					<targetKeepRadius>72</targetKeepRadius>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_FinishOff" />
+				<!-- Make their way to the closest person, breaks through walls and doors if there's no open route -->
+				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_GoToTarget" />
+				<!-- Nobody they can get to. They leave soon after that. -->
+				<li Class="JobGiver_WanderAnywhere">
+					<maxDanger>Deadly</maxDanger>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
 </Defs>

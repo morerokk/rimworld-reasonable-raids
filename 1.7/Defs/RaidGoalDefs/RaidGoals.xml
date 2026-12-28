@@ -217,4 +217,62 @@
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on getting revenge and are leaving.</gaveUpMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Every ordinary mechanoid raid. Mechanoids never talk, and never leave because of losses. -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_Extermination</defName>
+		<label>extermination</label>
+		<description>The mechanoids want to destroy the colony's defenses, and then move on. If they succeed, a smaller group will come back to hunt down survivors later.</description>
+		<forMechanoids>true</forMechanoids>
+		<selectionWeight>1</selectionWeight>
+		<worker Class="Rokk.ReasonableRaids.Exterminate.RaidGoalWorker_BreakDefence">
+			<!-- The part of the colony's defenses that has to be downed, killed or destroyed before they move on. They also move on if there's only one person left. -->
+			<defenceToBreak>0.5</defenceToBreak>
+			<!-- They also move on if there's been nothing to attack for this long. 2500 ticks is one hour. -->
+			<ticksWithoutTargets>15000</ticksWithoutTargets>
+			<!-- How much everyone and everything counts for -->
+			<strengths>
+				<person>20</person>
+				<!-- Per level of shooting or melee, whichever is higher -->
+				<perSkillLevel>3</perSkillLevel>
+				<nonviolentPerson>10</nonviolentPerson>
+				<!-- For animals trained to attack, and for mechs that can fight. A militor has a combat power of 45, a centipede has 400. -->
+				<perCombatPower>0.5</perCombatPower>
+				<!-- For turrets and mortars. Multiplied by their market value, but never more than the best fighter counts for. -->
+				<perTurretValue>0.1</perTurretValue>
+				<turretRange>10~80</turretRange>
+			</strengths>
+		</worker>
+		<!-- {2} = the part of the defence they want to break -->
+		<letterText>The {0} want every human dead. They can't be reasoned with, and no amount of losses will drive them off. Their army will move on to its next target once it has broken your defence, by taking out about {2} of everyone and everything that can fight back. If anyone survives, expect them to come back for you later.</letterText>
+		<!-- There's no satisfiedMessage, because the letter that warns about the hunters already explains it -->
+		<gaveUpMessage>The {0} can't find anyone left to kill and are moving on.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
+	<!-- Comes a few days after mechanoids have broken the colony's defence -->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_SurvivorHunt</defName>
+		<label>survivor hunt</label>
+		<description>A small group of mechanoids has arrived to hunt down the survivors of their earlier attack. They will leave when they can't find any survivors.</description>
+		<forMechanoids>true</forMechanoids>
+		<!-- Zero, because it's never picked for an ordinary raid -->
+		<selectionWeight>0</selectionWeight>
+		<worker Class="Rokk.ReasonableRaids.Exterminate.RaidGoalWorker_HuntSurvivors">
+			<!-- The first one that exists is used -->
+			<hunterKinds>
+				<li MayRequire="Ludeon.RimWorld.Biotech">Mech_Militor</li>
+				<li>Mech_Scyther</li>
+			</hunterKinds>
+			<!-- 30 is two militors for every 3 survivors, or one scyther for every 5 survivors. There's always at least one. -->
+			<combatPowerPerSurvivor>30</combatPowerPerSurvivor>
+			<!-- How long after the first raid they arrive. 60000 ticks is one day. -->
+			<ticksBeforeHunt>120000~240000</ticksBeforeHunt>
+			<!-- How long they keep searching -->
+			<ticksToSearch>15000~20000</ticksToSearch>
+		</worker>
+		<letterLabel>Hunters</letterLabel>
+		<letterText>{0} are here to hunt down the survivors of their last attack. They will go after everyone they can find, but they aren't interested in anything else. They will only leave once they can't find anyone anymore.</letterText>
+		<satisfiedMessage>The {0} can't find any survivors and are leaving.</satisfiedMessage>
+		<gaveUpMessage>The {0} have given up on finding survivors and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 </Defs>
