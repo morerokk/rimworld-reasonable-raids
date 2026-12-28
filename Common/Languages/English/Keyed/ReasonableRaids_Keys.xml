@@ -17,4 +17,10 @@
 	<!-- {0} = plural name of the raiders, {1} = faction name, {2} and {3} = the fewest and most days before the hunters arrive -->
 	<ReasonableRaids.SurvivorHunt.WarningLabel>Defenses broken</ReasonableRaids.SurvivorHunt.WarningLabel>
 	<ReasonableRaids.SurvivorHunt.WarningText>The {0} have broken your defenses. You're not a threat to them anymore.\n\nA smaller group will come to hunt down any survivors in {2}-{3} days.\n\nTake care of your wounded, and then decide whether to stand your ground, or flee.</ReasonableRaids.SurvivorHunt.WarningText>
+
+	<!-- Settings -->
+	<ReasonableRaids.Settings.HumanShortcuts>Human raiders take shortcuts through walls</ReasonableRaids.Settings.HumanShortcuts>
+	<ReasonableRaids.Settings.HumanShortcuts.Help>If enabled, human raiders who are after something specific can break through walls when the way around is too long.\n\nThis doesn't affect sappers, or raiders who say they'll breach your walls. Default: enabled.</ReasonableRaids.Settings.HumanShortcuts.Help>
+	<ReasonableRaids.Settings.MechanoidShortcuts>Mechanoids take shortcuts through walls</ReasonableRaids.Settings.MechanoidShortcuts>
+	<ReasonableRaids.Settings.MechanoidShortcuts.Help>If enabled, mechanoids can break through walls to get to your defenses when the way around is too long. If disabled, they walk around as far as possible, and only break through doors, or through walls if there's no other way in.\n\nThis doesn't affect mechanoid raids that come to breach your walls. Default: enabled.</ReasonableRaids.Settings.MechanoidShortcuts.Help>
 </LanguageData>

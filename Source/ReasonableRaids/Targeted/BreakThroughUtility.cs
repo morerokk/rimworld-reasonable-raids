@@ -8,10 +8,17 @@ namespace Rokk.ReasonableRaids.Targeted
     {
         private const int CheckOverrideInterval = 500;
 
+        /// <summary>
+        /// For raiders who don't take shortcuts. They'd rather walk hundreds of cells than break a wall, but don't mind doors.
+        /// Costs of 10000 and up would make walls impossible to break, so hitpoints can't add to it.
+        /// </summary>
+        private static readonly PathFinderCostTuning avoidWalls = new PathFinderCostTuning(6000, 0f, 0, 50, 0f, 70, 300, 0);
+
         /// <summary>Makes a job to break the first thing on the way there, or returns null if nothing is in the way.</summary>
         public static Job TryMakeBreakThroughJob(Pawn pawn, IntVec3 destination)
         {
-            using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, destination, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings));
+            PathFinderCostTuning? tuning = Core.Settings.AllowsShortcutsFor(pawn) ? (PathFinderCostTuning?)null : avoidWalls;
+            using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, destination, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings), tuning);
             Thing blocker = path.FirstBlockingBuilding(out IntVec3 cellBefore, pawn);
             if (blocker == null)
             {
