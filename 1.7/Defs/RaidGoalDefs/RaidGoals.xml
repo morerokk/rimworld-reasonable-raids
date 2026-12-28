@@ -57,7 +57,7 @@
 		<satisfiedMessage>The {0} from {1} have stolen enough food and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on finding more food and are leaving.</gaveUpMessage>
-		<!-- These two make it possible to pay the raiders off. {0} = nutrition they still want -->
+		<!-- These two make it possible to pay the raiders off while they're waiting. {0} = nutrition they want -->
 		<offerLabel>offer food ({0} nutrition)</offerLabel>
 		<paidOffMessage>The {0} from {1} have accepted your food and are leaving in peace.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
@@ -163,7 +163,7 @@
 		</worker>
 		<letterLabel>Extortion</letterLabel>
 		<!-- {2} = what they demand, {3} = how long you have to pay -->
-		<letterText>The {0} are demanding payment. They want {2}, and give you {3} to hand it over. If you send someone to talk and pay them off, and they will leave in peace.\n\nThey won't attack anyone until then.\n\nIf you refuse, attack them or run out of time, they will stop waiting and attack.</letterText>
+		<letterText>The {0} are demanding payment. They want {2}, and give you {3} to hand it over. If you send someone to talk and pay them off, they will leave in peace.\n\nThey won't attack anyone until then.\n\nIf you refuse, attack them or run out of time, they will stop waiting and attack.</letterText>
 		<offerLabel>pay them off ({0})</offerLabel>
 		<paidOffMessage>The {0} from {1} have been paid off and are leaving.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>

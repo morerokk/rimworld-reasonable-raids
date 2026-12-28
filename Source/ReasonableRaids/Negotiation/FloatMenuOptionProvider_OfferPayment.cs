@@ -21,7 +21,7 @@ namespace Rokk.ReasonableRaids.Negotiation
                 return null;
             }
 
-            string label = plan.goal.offerLabel.Formatted(plan.GetMissingLabel(negotiator.Map)).CapitalizeFirst();
+            string label = plan.goal.offerLabel.Formatted(plan.PaymentLabel).CapitalizeFirst();
             if (negotiator.skills.GetSkill(SkillDefOf.Social).TotallyDisabled || !negotiator.health.capacities.CapableOf(PawnCapacityDefOf.Talking))
             {
                 return Disabled(label, "ReasonableRaids.OfferPayment.CantTalk".Translate());

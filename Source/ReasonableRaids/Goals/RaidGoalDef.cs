@@ -33,7 +33,7 @@ namespace Rokk.ReasonableRaids.Goals
         public string gaveUpMessage;
 
         // Only for raiders who can be talked to. Leave these empty for raiders who can't.
-        /// <summary>The menu option to offer the raiders what they want. {0} is what they still want.</summary>
+        /// <summary>The menu option to offer the raiders what they want. {0} is what they want.</summary>
         [MustTranslate]
         public string offerLabel;
         [MustTranslate]

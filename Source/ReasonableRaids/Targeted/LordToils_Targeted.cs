@@ -40,12 +40,10 @@ namespace Rokk.ReasonableRaids.Targeted
     public class LordToil_LeaveInOrder : LordToil
     {
         private readonly DutyDef leaveDuty;
-        private readonly bool inPeace;
 
         /// <param name="inPeace">Whether the raiders and the colony leave each other alone. Turrets won't shoot at them either.</param>
         public LordToil_LeaveInOrder(bool inPeace = false)
         {
-            this.inPeace = inPeace;
             leaveDuty = inPeace ? TargetedDefOf.RR_LeaveInPeace : DutyDefOf.ExitMapBest;
         }
 
@@ -67,10 +65,8 @@ namespace Rokk.ReasonableRaids.Targeted
                     continue;
                 }
                 pawn.mindState.duty = MakeLeaveDuty(leaveDuty);
-                // Interrupting someone who's carrying loot or a person would make them drop it. Kidnapping isn't part of any
-                // peaceful deal, so then they should.
-                bool keepsCarrying = CarryUtility.IsCarryingSomethingOff(pawn) && !(inPeace && pawn.CurJobDef == JobDefOf.Kidnap);
-                if (!keepsCarrying && pawn.jobs.curJob != null)
+                // Interrupting someone who's carrying loot or a person would make them drop it
+                if (!CarryUtility.IsCarryingSomethingOff(pawn) && pawn.jobs.curJob != null)
                 {
                     pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
                 }

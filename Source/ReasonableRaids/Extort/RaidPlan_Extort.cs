@@ -11,7 +11,7 @@ namespace Rokk.ReasonableRaids.Extort
 {
     /// <summary>
     /// The raiders wait in peace until they're paid. If that doesn't happen, they continue with whatever their vanilla
-    /// strategy is, but they can still be paid off after that.
+    /// strategy is, and the time for talking is over.
     /// </summary>
     public class RaidPlan_Extort : RaidPlan
     {
@@ -20,18 +20,13 @@ namespace Rokk.ReasonableRaids.Extort
         public int timeToPay;
         public int deadlineTick;
 
-        protected override string LetterDetail => DemandLabel;
+        protected override string LetterDetail => PaymentLabel;
 
         protected override string LetterTimeLimit => timeToPay.ToStringTicksToPeriod();
 
-        private string DemandLabel => GenLabel.ThingLabel(demandedDef, null, demandedCount);
+        public override string PaymentLabel => GenLabel.ThingLabel(demandedDef, null, demandedCount);
 
         public override bool AttacksWhenRefused => true;
-
-        public override string GetMissingLabel(Map map)
-        {
-            return DemandLabel;
-        }
 
         public override bool TryMakeOffer(Pawn negotiator, out List<ThingCount> offer)
         {
@@ -40,40 +35,40 @@ namespace Rokk.ReasonableRaids.Extort
 
         public override void ModifyGraph(Lord lord, StateGraph graph)
         {
-            if (!TryAddPeacefulStart(graph))
+            if (!TryAddPeacefulStart(graph, out LordToil prepare))
             {
                 Log.Warning($"[Reasonable Raids] Can't use {goal.defName} for {lord.LordJob}, because there's no moment to wait for payment.");
                 return;
             }
 
-            List<LordToil> fromAnywhere = graph.lordToils.Where(toil => !(toil is LordToil_ExitMap)).ToList();
             LordToil leaveInPeace = new LordToil_LeaveInOrder(inPeace: true) { useAvoidGrid = true };
             graph.AddToil(leaveInPeace);
-            RaidGraphUtility.AddLeaveTransition(this, graph, fromAnywhere[0], leaveInPeace, RaidOutcome.PaidOff, goal.paidOffMessage).AddSources(fromAnywhere.Skip(1));
+            RaidGraphUtility.AddLeaveTransition(this, graph, prepare, leaveInPeace, RaidOutcome.PaidOff, goal.paidOffMessage);
         }
 
-        private bool TryAddPeacefulStart(StateGraph graph)
+        private bool TryAddPeacefulStart(StateGraph graph, out LordToil prepare)
         {
             LordToil start = graph.StartingToil;
             if (start is LordToil_Stage)
             {
-                LordToil prepare = new LordToil_PrepareInPeace(start.FlagLoc);
-                RaidGraphUtility.ReplaceToil(graph, start, prepare);
-                Transition attack = graph.transitions.Find(transition => transition.sources.Contains(prepare) && transition.triggers.Any(trigger => trigger is Trigger_TicksPassed));
+                Transition attack = graph.transitions.Find(transition => transition.sources.Contains(start) && transition.triggers.Any(trigger => trigger is Trigger_TicksPassed));
                 // These raiders have a deadline of their own
                 attack.triggers.RemoveAll(trigger => trigger is Trigger_TicksPassed);
+                prepare = new LordToil_PrepareInPeace(start.FlagLoc);
+                RaidGraphUtility.ReplaceToil(graph, start, prepare);
                 RaidGraphUtility.AddTruceOverTransition(this, graph, prepare, attack.target, GetAttackMessage("ReasonableRaids.Extortion.Attacking"));
                 return true;
             }
             if (graph.lordToils.Any(toil => toil is LordToil_Siege))
             {
                 // Sieges start by going to the siege spot. The supplies only arrive once they're there.
-                LordToil prepare = new LordToil_PrepareInPeace(start.FlagLoc);
+                prepare = new LordToil_PrepareInPeace(start.FlagLoc);
                 graph.StartingToil = prepare;
                 graph.transitions.Find(transition => transition.sources.Contains(start) && transition.triggers.Any(trigger => trigger is Trigger_BecameNonHostileToPlayer))?.AddSource(prepare);
                 RaidGraphUtility.AddTruceOverTransition(this, graph, prepare, start, GetAttackMessage("ReasonableRaids.Extortion.Besieging"));
                 return true;
             }
+            prepare = null;
             return false;
         }
 
@@ -101,7 +96,7 @@ namespace Rokk.ReasonableRaids.Extort
 
         public override string ToString()
         {
-            return base.ToString() + $", demands {DemandLabel}, truce over {truceOver}, {deadlineTick - Find.TickManager.TicksGame} ticks left";
+            return base.ToString() + $", demands {PaymentLabel}, truce over {truceOver}, {deadlineTick - Find.TickManager.TicksGame} ticks left";
         }
     }
 }

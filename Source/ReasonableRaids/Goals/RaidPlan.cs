@@ -46,11 +46,8 @@ namespace Rokk.ReasonableRaids.Goals
 
         // The members below are only used when goal.CanBePaidOff
 
-        /// <summary>What the raiders still want, for the menu option to offer it.</summary>
-        public virtual string GetMissingLabel(Map map)
-        {
-            return "";
-        }
+        /// <summary>What the raiders want, for the menu option to offer it.</summary>
+        public virtual string PaymentLabel => "";
 
         /// <summary>Picks things from the colony's stockpiles that the raiders would leave for.</summary>
         /// <returns>Whether the colony has enough.</returns>

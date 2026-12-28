@@ -86,15 +86,12 @@ namespace Rokk.ReasonableRaids.Targeted
             }
             graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
 
-            if (goal.CanBePaidOff)
+            LordToil prepareInPeace = null;
+            if (goal.CanBePaidOff && graph.lordToils.Find(toil => toil is LordToil_Stage) is LordToil stage)
             {
-                LordToil stage = graph.lordToils.Find(toil => toil is LordToil_Stage);
-                if (stage != null)
-                {
-                    LordToil prepare = new LordToil_PrepareInPeace(stage.FlagLoc);
-                    RaidGraphUtility.ReplaceToil(graph, stage, prepare);
-                    RaidGraphUtility.AddTruceOverTransition(this, graph, prepare, pursue, "MessageRaidersBeginningAssault".Translate(faction.def.pawnsPlural.CapitalizeFirst(), faction.Name));
-                }
+                prepareInPeace = new LordToil_PrepareInPeace(stage.FlagLoc);
+                RaidGraphUtility.ReplaceToil(graph, stage, prepareInPeace);
+                RaidGraphUtility.AddTruceOverTransition(this, graph, prepareInPeace, pursue, "MessageRaidersBeginningAssault".Translate(faction.def.pawnsPlural.CapitalizeFirst(), faction.Name));
             }
 
             LordToil leave = new LordToil_LeaveInOrder { useAvoidGrid = true };
@@ -105,11 +102,11 @@ namespace Rokk.ReasonableRaids.Targeted
             RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
             RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
 
-            if (goal.CanBePaidOff)
+            if (prepareInPeace != null)
             {
                 LordToil leaveInPeace = new LordToil_LeaveInOrder(inPeace: true) { useAvoidGrid = true };
                 graph.AddToil(leaveInPeace);
-                RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leaveInPeace, RaidOutcome.PaidOff, goal.paidOffMessage).AddSources(preparing);
+                RaidGraphUtility.AddLeaveTransition(this, graph, prepareInPeace, leaveInPeace, RaidOutcome.PaidOff, goal.paidOffMessage);
             }
         }
 

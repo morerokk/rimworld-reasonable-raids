@@ -11,24 +11,18 @@ namespace Rokk.ReasonableRaids.Negotiation
 {
     public static class NegotiationUtility
     {
-        /// <summary>The plan of this raider's raid, if they're willing to talk about payment.</summary>
+        /// <summary>The plan of this raider's raid, if they're willing to talk about payment. That's only while they're waiting in peace.</summary>
         public static RaidPlan PayablePlanOf(Pawn raider)
         {
             return raider != null && raider.Spawned && !raider.Downed && raider.RaceProps.Humanlike
-                && PlanOf(raider) is RaidPlan plan
+                && raider.GetLord() is Lord lord
+                && lord.CurLordToil is LordToil_PrepareInPeace
+                && lord.Map.GetComponent<RaidPlanTracker>()?.PlanFor(lord) is RaidPlan plan
                 && plan.goal.CanBePaidOff
                 && plan.outcome == RaidOutcome.InProgress
-                && !(raider.GetLord().CurLordToil is LordToil_ExitMap || raider.GetLord().CurLordToil is LordToil_PanicFlee)
+                && !plan.truceOver
                 ? plan
                 : null;
-        }
-
-        /// <summary>Whether someone is on their way to offer payment to this raider's raid.</summary>
-        public static bool IsNegotiatingWith(Pawn negotiator, Pawn raider)
-        {
-            return negotiator.CurJobDef == NegotiationDefOf.RR_OfferPayment
-                && negotiator.CurJob.targetA.Thing is Pawn target
-                && (target == raider || (PlanOf(target) is RaidPlan plan && plan == PlanOf(raider)));
         }
 
         /// <summary>Like with trading, only things in storage or in the home area can be handed over.</summary>
@@ -70,11 +64,6 @@ namespace Rokk.ReasonableRaids.Negotiation
                 thingCount.Thing.SplitOff(thingCount.Count).Destroy();
             }
             plan.outcome = RaidOutcome.PaidOff;
-        }
-
-        private static RaidPlan PlanOf(Pawn raider)
-        {
-            return raider.GetLord() is Lord lord ? lord.Map.GetComponent<RaidPlanTracker>()?.PlanFor(lord) : null;
         }
     }
 }

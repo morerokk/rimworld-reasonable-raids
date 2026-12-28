@@ -6,7 +6,7 @@ using Verse.AI;
 
 namespace Rokk.ReasonableRaids.Negotiation
 {
-    /// <summary>Walks up to a raider and asks the player whether to pay. Raiders don't attack anyone who's doing this.</summary>
+    /// <summary>Walks up to a raider and asks the player whether to pay. Ends early if the raiders stop waiting.</summary>
     public class JobDriver_OfferPayment : JobDriver
     {
         private Pawn Raider => (Pawn)TargetThingA;
@@ -40,7 +40,7 @@ namespace Rokk.ReasonableRaids.Negotiation
                 resolveTree = true
             });
             node.options.Add(new DiaOption("ReasonableRaids.OfferPayment.NotNow".Translate()) { resolveTree = true });
-            if (plan.AttacksWhenRefused && !plan.truceOver)
+            if (plan.AttacksWhenRefused)
             {
                 node.options.Add(new DiaOption("ReasonableRaids.OfferPayment.Refuse".Translate())
                 {
