@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
-using Rokk.ReasonableRaids.Retaliate;
-using Rokk.ReasonableRaids.Turncoat;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.Retaliate;
+using Rokk.ReasonableRaids.RaidGoals.Turncoat;
 using Verse;
 
 namespace Rokk.ReasonableRaids

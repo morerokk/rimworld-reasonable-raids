@@ -1,8 +1,8 @@
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
 using Rokk.ReasonableRaids.Negotiation;
-using Rokk.ReasonableRaids.Rescue;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.Rescue;
 using Verse;
 using Verse.AI.Group;
 

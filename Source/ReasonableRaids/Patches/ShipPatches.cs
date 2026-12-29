@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.ShipTakeover;
-using Rokk.ReasonableRaids.ShipTheft;
+using Rokk.ReasonableRaids.RaidGoals.ShipTakeover;
+using Rokk.ReasonableRaids.RaidGoals.ShipTheft;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Patches

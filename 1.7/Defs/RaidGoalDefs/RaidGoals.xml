@@ -6,26 +6,26 @@
 	-->
 
 	<!-- The fallback that is always possible. Behaves like a vanilla raid. -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Intimidation</defName>
 		<label>intimidation</label>
 		<description>The raiders want to hurt the colony. They will leave once they've done enough damage.</description>
 		<selectionWeight>1</selectionWeight>
 		<letterText>The {0} want to make an example of you. They will leave once they've done enough damage (or taken enough losses).</letterText>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- What both kinds of plunder raid have in common -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef Name="RR_PlunderBase" Abstract="True">
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef Name="RR_PlunderBase" Abstract="True">
 		<selectionWeight>1</selectionWeight>
 		<strategies>
 			<li>ImmediateAttack</li>
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Amounts are in nutrition. A person eats about 1.6 per day. -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef ParentName="RR_PlunderBase">
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef ParentName="RR_PlunderBase">
 		<defName>RR_PlunderFood</defName>
 		<label>plunder food</label>
 		<description>Desperate starving raiders will head for the colony's food supply. They will not give up until they have enough food, or take heavy losses.</description>
@@ -33,7 +33,7 @@
 		<strategies Inherit="False">
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderFood">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Plunder.RaidGoalWorker_PlunderFood">
 			<!-- How much they want per raid point -->
 			<amountPerPoint>0.03</amountPerPoint>
 			<!-- They never want more than this part of all food on the map -->
@@ -60,14 +60,14 @@
 		<!-- These two make it possible to pay the raiders off while they're waiting. {0} = nutrition they want -->
 		<offerLabel>offer food ({0} nutrition)</offerLabel>
 		<paidOffMessage>The {0} from {1} have accepted your food and are leaving in peace.</paidOffMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Amounts are in market value -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef ParentName="RR_PlunderBase">
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef ParentName="RR_PlunderBase">
 		<defName>RR_PlunderValuables</defName>
 		<label>plunder valuables</label>
 		<description>Opportunistic raiders head for the colony's valuables. They don't think it's worth dying for, and will give up if they take too many losses.</description>
-		<worker Class="Rokk.ReasonableRaids.Plunder.RaidGoalWorker_PlunderValuables">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Plunder.RaidGoalWorker_PlunderValuables">
 			<amountPerPoint>2</amountPerPoint>
 			<maxColonyFraction>0.3</maxColonyFraction>
 			<minColonyAmount>1500</minColonyAmount>
@@ -82,10 +82,10 @@
 		<satisfiedMessage>The {0} from {1} have what they came for and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have decided your valuables aren't worth dying for, and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on finding more valuables and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Amounts are in people -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Abduction</defName>
 		<label>abduction</label>
 		<description>The raiders want to take captives. They will try to abduct your colonists, and leave as soon as they have enough.</description>
@@ -96,7 +96,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Abduct.RaidGoalWorker_Abduct">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Abduct.RaidGoalWorker_Abduct">
 			<!-- 1 captive below 1000 points, 2 from 1000 points and 3 from about 1700 points -->
 			<amountPerPoint>0.0015</amountPerPoint>
 			<!-- They never want more captives than this -->
@@ -113,10 +113,10 @@
 		<satisfiedMessage>The {0} from {1} have the captives they came for and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on taking captives and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Amounts are in people -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Rescue</defName>
 		<label>prison break</label>
 		<description>The raiders want to free their own people. They will leave when the colony is no longer holding any of their faction's people as prisoners or slaves.</description>
@@ -127,7 +127,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Rescue.RaidGoalWorker_Rescue">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Rescue.RaidGoalWorker_Rescue">
 			<!-- How many of their people you have to be holding -->
 			<minColonyAmount>1</minColonyAmount>
 			<lossesBeforeLeaving>0.4~0.5</lossesBeforeLeaving>
@@ -138,9 +138,9 @@
 		<satisfiedMessage>The {0} from {1} have their people back and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on freeing their people and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Extortion</defName>
 		<label>extortion</label>
 		<description>The raiders demand something that the colony has in abudance. If they don't get it in time, they will besiege or attack the colony.</description>
@@ -149,7 +149,7 @@
 			<li>Siege</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Extort.RaidGoalWorker_Extort">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Extort.RaidGoalWorker_Extort">
 			<!-- Market value they demand per raid point. Lower than for plundering, so paying is worth considering. -->
 			<valuePerPoint>1</valuePerPoint>
 			<!-- They never demand more than this part of what you have of something -->
@@ -166,13 +166,13 @@
 		<letterText>The {0} are demanding payment. They want {2}, and give you {3} to hand it over. If you send someone to talk and pay them off, they will leave in peace.\n\nThey won't attack anyone until then.\n\nIf you refuse, attack them or run out of time, they will stop waiting and attack.</letterText>
 		<offerLabel>pay them off ({0})</offerLabel>
 		<paidOffMessage>The {0} from {1} have been paid off and are leaving.</paidOffMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!--
 		Only possible for factions that hold a grudge against you. See Grievances.xml for what causes those, and how severe they are.
 		Severities and amounts of damage are parts of the whole colony. For comparison, vanilla raiders leave after destroying 0.25 to 0.35.
 	-->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Retaliation</defName>
 		<label>retaliation</label>
 		<description>The raiders want revenge for something the colony did to their faction. They will leave once they've done enough damage.</description>
@@ -183,7 +183,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Retaliate.RaidGoalWorker_Retaliate">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Retaliate.RaidGoalWorker_Retaliate">
 			<!-- Grudges smaller than this don't cause a raid -->
 			<minSeverity>0.05</minSeverity>
 			<!-- They want to do as much damage as their grudge is severe, but always within this range -->
@@ -216,10 +216,10 @@
 		<satisfiedMessage>The {0} from {1} are satisfied with their revenge and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on getting revenge and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Amounts are in machines -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Sabotage</defName>
 		<label>sabotage</label>
 		<description>A small group of raiders wants to cripple the colony. They will try to destroy generators, batteries and comms consoles, and leave before things get too dangerous.</description>
@@ -230,7 +230,7 @@
 			<!-- They stay out of sight of your turrets where possible -->
 			<li>ImmediateAttackSmart</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Sabotage.RaidGoalWorker_Sabotage">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Sabotage.RaidGoalWorker_Sabotage">
 			<!-- 3 machines at 1000 points -->
 			<amountPerPoint>0.003</amountPerPoint>
 			<!-- They never want to destroy more than this part of all of them -->
@@ -248,9 +248,9 @@
 		<satisfiedMessage>The {0} from {1} have done enough damage to your machines and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} can't get to any more of your machines and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef MayRequire="Ludeon.RimWorld.Biotech">
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>RR_DumpWaste</defName>
 		<label>waste dumping</label>
 		<description>The raiders are dumping wastepacks on your colony. They won't attack anyone, unless they're attacked first.</description>
@@ -261,7 +261,7 @@
 		<strategies>
 			<li>ImmediateAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.DumpWaste.RaidGoalWorker_DumpWaste">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.DumpWaste.RaidGoalWorker_DumpWaste">
 			<!-- 30 wastepacks at 1000 points. One wastepack pollutes 6 cells if it isn't cleaned up in time. -->
 			<packsPerPoint>0.03</packsPerPoint>
 			<packRange>10~60</packRange>
@@ -279,10 +279,10 @@
 		<satisfiedMessage>The {0} from {1} have dumped their toxic waste and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses, and are leaving with the rest of their wastepacks.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on dumping their wastepacks and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Only possible for factions that one of your colonists used to belong to -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Turncoat</defName>
 		<label>turncoat</label>
 		<description>One of your colonists used to be a part of the raiding faction. The raiders demand that you hand this person over.\n\nIf you refuse, they will try to take them by force.</description>
@@ -292,7 +292,7 @@
 			<!-- They always wait for a while first, so there's time to decide -->
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Turncoat.RaidGoalWorker_Turncoat">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Turncoat.RaidGoalWorker_Turncoat">
 			<!-- How long someone has to be with you before they come. The same goes for trying again after a failed raid. 60000 ticks is one day. -->
 			<minTicksSinceLeaving>600000</minTicksSinceLeaving>
 			<!-- Colonies with fewer people than this are left alone -->
@@ -310,13 +310,13 @@
 		<!-- These two make it possible to talk to the raiders while they're waiting. {0} = the person they want -->
 		<offerLabel>hand over {0}</offerLabel>
 		<paidOffMessage>The {0} from {1} have their target back, and are leaving peacefully.</paidOffMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!--
 		While a ship reactor is starting up, every human raid has this goal. The game sends a lot more raids during that time.
 		Raids that don't get this goal because of the player's settings are vanilla raids.
 	-->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_ShipTheft</defName>
 		<label>ship theft</label>
 		<description>The raiders want to get off this planet too, and need parts for a ship of their own. Almost every human raid is going to be after your reactor's advanced components while it is booting up.</description>
@@ -326,7 +326,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.ShipTheft.RaidGoalWorker_ShipTheft">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.ShipTheft.RaidGoalWorker_ShipTheft">
 			<!-- What they take. This also has to be replaced before the reactor can start up again. The reactor costs 8 of these to build. -->
 			<stolenPart>ComponentSpacer</stolenPart>
 			<stolenCount>4</stolenCount>
@@ -342,13 +342,13 @@
 		<satisfiedMessage>The {0} from {1} have the ship reactor parts they came for and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on your ship and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!--
 		Replaces RR_ShipTheft if the player turned on ship takeovers in the settings, and the ship has everything it needs to fly.
 		For an unfinished ship, raids are still about the reactor.
 	-->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_ShipTakeover</defName>
 		<label>ship takeover</label>
 		<description>The raiders want to steal the colony's ship. They will camp around it until the reactor is warmed up, and then get into the caskets. This only happens if ship takeovers are turned on, and the ship is complete. Making it rarer gives you vanilla raids instead.</description>
@@ -358,7 +358,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.ShipTakeover.RaidGoalWorker_ShipTakeover">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.ShipTakeover.RaidGoalWorker_ShipTakeover">
 			<!-- How long you have to stop them after the first one is aboard. 2500 ticks is one hour. -->
 			<ticksToTakeoff>2500</ticksToTakeoff>
 			<!-- Survival meals. They bring some, and get more by drop pod when there aren't enough left for everyone. -->
@@ -377,16 +377,16 @@
 		<satisfiedMessage>The {0} from {1} who didn't get a place in the ship are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on your ship and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Every ordinary mechanoid raid. Mechanoids never talk, and never leave because of losses. -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Extermination</defName>
 		<label>extermination</label>
 		<description>The mechanoids want to destroy the colony's defenses, and then move on. If they succeed, a smaller group will come back to hunt down survivors later.</description>
 		<forMechanoids>true</forMechanoids>
 		<selectionWeight>1</selectionWeight>
-		<worker Class="Rokk.ReasonableRaids.Exterminate.RaidGoalWorker_BreakDefence">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Exterminate.RaidGoalWorker_BreakDefence">
 			<!-- The part of the colony's defenses that has to be downed, killed or destroyed before they move on. They also move on if there's only one person left. -->
 			<defenceToBreak>0.5</defenceToBreak>
 			<!-- They also move on if there's been nothing to attack for this long. 2500 ticks is one hour. -->
@@ -408,17 +408,17 @@
 		<letterText>The {0} want every human dead. They can't be reasoned with, and no amount of losses will drive them off. Their army will move on to its next target once it has broken your defence, by taking out about {2} of everyone and everything that can fight back. {3}</letterText>
 		<!-- There's no satisfiedMessage, because the letter that warns about the hunters already explains it -->
 		<gaveUpMessage>The {0} can't find anyone left to kill and are moving on.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 
 	<!-- Comes a few days after mechanoids have broken the colony's defence -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_SurvivorHunt</defName>
 		<label>survivor hunt</label>
 		<description>A small group of mechanoids has arrived to hunt down the survivors of their earlier attack. They will leave when they can't find any survivors.</description>
 		<forMechanoids>true</forMechanoids>
 		<!-- Zero, because it's never picked for an ordinary raid -->
 		<selectionWeight>0</selectionWeight>
-		<worker Class="Rokk.ReasonableRaids.Exterminate.RaidGoalWorker_HuntSurvivors">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Exterminate.RaidGoalWorker_HuntSurvivors">
 			<!-- The first one that exists is used -->
 			<hunterKinds>
 				<li MayRequire="Ludeon.RimWorld.Biotech">Mech_Militor</li>
@@ -435,5 +435,5 @@
 		<letterText>{0} are here to hunt down the survivors of their last attack. They will go after everyone they can find, but they aren't interested in anything else. They will only leave once they can't find anyone anymore.</letterText>
 		<satisfiedMessage>The {0} can't find any survivors and are leaving.</satisfiedMessage>
 		<gaveUpMessage>The {0} have given up on finding survivors and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 </Defs>

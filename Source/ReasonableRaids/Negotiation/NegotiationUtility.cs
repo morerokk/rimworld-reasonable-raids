@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
-using Rokk.ReasonableRaids.DumpWaste;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.DumpWaste;
 using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
 using Verse;

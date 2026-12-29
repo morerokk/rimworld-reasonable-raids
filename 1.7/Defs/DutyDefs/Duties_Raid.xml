@@ -16,12 +16,12 @@
 					<targetKeepRadius>28</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Plunder.JobGiver_GrabLoot" />
-				<!-- Drop pod raiders may have to make a way out before they can take anything -->
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Plunder.JobGiver_GrabLoot" />
+				<!-- Drop pod raiders can make a way out before they take anything -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
-				<!-- Make their way to the loot, breaks through walls and doors if there's no open route -->
+				<!-- Go to the loot and steal it -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
-				<!-- Nothing to do anymore, stand guard for the others -->
+				<!-- Nothing to do anymore, stand guard for the other raiders -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>
 					<locomotionUrgency>Jog</locomotionUrgency>
@@ -46,7 +46,7 @@
 					<targetKeepRadius>28</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Smash.JobGiver_SmashTarget" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Smash.JobGiver_SmashTarget" />
 				<!-- Make their way to the targets, breaks through walls and doors if there's no open route -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
@@ -69,7 +69,7 @@
 				<li Class="ThinkNode_Subtree">
 					<treeDef>Abilities_Aggressive</treeDef>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Abduct.JobGiver_GrabCaptive" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Abduct.JobGiver_GrabCaptive" />
 				<!-- Unlike plunderers they do want to fight, because colonists have to be downed before they can be taken -->
 				<li Class="JobGiver_AIFightEnemies">
 					<targetAcquireRadius>65</targetAcquireRadius>
@@ -106,8 +106,8 @@
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
 				<!-- Freed people who can't walk have to be carried -->
-				<li Class="Rokk.ReasonableRaids.Rescue.JobGiver_CarryFreedPerson" />
-				<li Class="Rokk.ReasonableRaids.Rescue.JobGiver_FreePerson" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Rescue.JobGiver_CarryFreedPerson" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Rescue.JobGiver_FreePerson" />
 				<!-- Drop pod raiders may have to make a way out before they can take anyone along -->
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_BreakOut" />
 				<!-- Make their way to their people, breaks through walls and doors if there's no open route -->
@@ -163,7 +163,7 @@
 					<targetAcquireRadius>65</targetAcquireRadius>
 					<targetKeepRadius>72</targetKeepRadius>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_GoToTarget" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Exterminate.JobGiver_GoToTarget" />
 				<li Class="JobGiver_AITrashColonyClose" />
 				<li Class="JobGiver_AITrashBuildingsDistant" />
 				<li Class="JobGiver_AIGotoNearestHostile" />
@@ -187,9 +187,9 @@
 					<targetAcquireRadius>65</targetAcquireRadius>
 					<targetKeepRadius>72</targetKeepRadius>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_FinishOff" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Exterminate.JobGiver_FinishOff" />
 				<!-- Make their way to the closest person, breaks through walls and doors if there's no open route -->
-				<li Class="Rokk.ReasonableRaids.Exterminate.JobGiver_GoToTarget" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Exterminate.JobGiver_GoToTarget" />
 				<!-- Nobody they can get to. They leave soon after that. -->
 				<li Class="JobGiver_WanderAnywhere">
 					<maxDanger>Deadly</maxDanger>
@@ -213,7 +213,7 @@
 					<targetKeepRadius>15</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Smash.JobGiver_SmashTarget" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Smash.JobGiver_SmashTarget" />
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
@@ -232,7 +232,7 @@
 		<threatDisabled>true</threatDisabled>
 		<thinkNode Class="ThinkNode_Priority">
 			<subNodes>
-				<li Class="Rokk.ReasonableRaids.DumpWaste.JobGiver_DumpWaste" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.DumpWaste.JobGiver_DumpWaste" />
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>8</wanderRadius>
 				</li>
@@ -255,7 +255,7 @@
 					<targetKeepRadius>38</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
-				<li Class="Rokk.ReasonableRaids.DumpWaste.JobGiver_DumpWaste" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.DumpWaste.JobGiver_DumpWaste" />
 				<!-- Nothing to do anymore, stand guard for the others -->
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>7</wanderRadius>
@@ -276,9 +276,9 @@
 				<li Class="ThinkNode_Subtree">
 					<treeDef>Abilities_Aggressive</treeDef>
 				</li>
-				<li Class="Rokk.ReasonableRaids.Turncoat.JobGiver_GrabTurncoat" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Turncoat.JobGiver_GrabTurncoat" />
 				<!-- They aren't here for anyone else, but do fight back -->
-				<li Class="Rokk.ReasonableRaids.Turncoat.JobGiver_FightForTurncoat">
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Turncoat.JobGiver_FightForTurncoat">
 					<targetAcquireRadius>25</targetAcquireRadius>
 					<targetKeepRadius>28</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
@@ -307,7 +307,7 @@
 					<treeDef>Abilities_Aggressive</treeDef>
 				</li>
 				<!-- Only one of them does this, the others keep fighting -->
-				<li Class="Rokk.ReasonableRaids.ShipTheft.JobGiver_StripReactor" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.ShipTheft.JobGiver_StripReactor" />
 				<li Class="JobGiver_AIFightEnemies">
 					<targetAcquireRadius>25</targetAcquireRadius>
 					<targetKeepRadius>28</targetKeepRadius>
@@ -366,7 +366,7 @@
 					<targetAcquireRadius>35</targetAcquireRadius>
 					<targetKeepRadius>38</targetKeepRadius>
 				</li>
-				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_ClearShip" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.ShipTakeover.JobGiver_ClearShip" />
 				<li Class="ThinkNode_ForbidOutsideFlagRadius">
 					<maxDistToSquadFlag>20</maxDistToSquadFlag>
 					<subNodes>
@@ -395,14 +395,14 @@
 				<li Class="ThinkNode_Subtree">
 					<treeDef>Abilities_Aggressive</treeDef>
 				</li>
-				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_EnterShip" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.ShipTakeover.JobGiver_EnterShip" />
 				<li Class="JobGiver_AIFightEnemies">
 					<targetAcquireRadius>25</targetAcquireRadius>
 					<targetKeepRadius>28</targetKeepRadius>
 					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
 				</li>
 				<!-- No empty caskets left, so make one -->
-				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_ClearShip" />
+				<li Class="Rokk.ReasonableRaids.RaidGoals.ShipTakeover.JobGiver_ClearShip" />
 				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
 				<li Class="JobGiver_WanderNearDutyLocation">
 					<wanderRadius>8</wanderRadius>

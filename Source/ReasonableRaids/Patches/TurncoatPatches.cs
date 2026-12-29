@@ -4,9 +4,9 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.Turncoat;
 using Rokk.ReasonableRaids.Targeted;
-using Rokk.ReasonableRaids.Turncoat;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Patches

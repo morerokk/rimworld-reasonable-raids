@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
 using Verse;
 using Verse.AI.Group;
 

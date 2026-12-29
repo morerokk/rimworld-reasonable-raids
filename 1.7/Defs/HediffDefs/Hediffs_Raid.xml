@@ -5,7 +5,7 @@
 		<defName>RR_TiedUp</defName>
 		<label>tied up</label>
 		<description>Tied up by raiders. Wears off when the captor is stopped.</description>
-		<hediffClass>Rokk.ReasonableRaids.Abduct.Hediff_TiedUp</hediffClass>
+		<hediffClass>Rokk.ReasonableRaids.RaidGoals.Abduct.Hediff_TiedUp</hediffClass>
 		<isBad>false</isBad>
 		<initialSeverity>1</initialSeverity>
 		<stages>

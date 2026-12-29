@@ -1,8 +1,8 @@
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.Exterminate;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.Exterminate;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Patches

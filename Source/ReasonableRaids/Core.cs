@@ -1,6 +1,6 @@
 using System.Linq;
 using HarmonyLib;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
 using UnityEngine;
 using Verse;
 

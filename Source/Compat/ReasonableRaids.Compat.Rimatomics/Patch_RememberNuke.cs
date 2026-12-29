@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Rimatomics;
 using RimWorld.Planet;
-using Rokk.ReasonableRaids.Retaliate;
+using Rokk.ReasonableRaids.RaidGoals.Retaliate;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Compat.Rimatomics

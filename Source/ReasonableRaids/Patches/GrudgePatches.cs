@@ -1,8 +1,8 @@
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
-using Rokk.ReasonableRaids.Goals;
-using Rokk.ReasonableRaids.Retaliate;
+using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.RaidGoals.Retaliate;
 using Verse;
 
 namespace Rokk.ReasonableRaids.Patches

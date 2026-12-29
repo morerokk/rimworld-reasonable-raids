@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
 using Rokk.ReasonableRaids.Negotiation;
+using Rokk.ReasonableRaids.RaidGoals;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;

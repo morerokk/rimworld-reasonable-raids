@@ -7,7 +7,7 @@
 		<targetTags>
 			<li>Map_PlayerHome</li>
 		</targetTags>
-		<workerClass>Rokk.ReasonableRaids.Exterminate.IncidentWorker_SurvivorHunt</workerClass>
+		<workerClass>Rokk.ReasonableRaids.RaidGoals.Exterminate.IncidentWorker_SurvivorHunt</workerClass>
 		<baseChance>0</baseChance>
 		<category>ThreatBig</category>
 		<tale>Raid</tale>

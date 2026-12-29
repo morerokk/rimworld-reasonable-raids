@@ -19,7 +19,7 @@
 	<ReasonableRaids.SurvivorHunt.WarningText>The {0} have broken your defenses. You're not a threat to them anymore.\n\nA smaller group will come to hunt down any survivors in {2}-{3} days.\n\nTake care of your wounded, and then decide whether to stand your ground, or flee.</ReasonableRaids.SurvivorHunt.WarningText>
 
 	<!-- Added to the letter of the first raid -->
-	<ReasonableRaids.SurvivorHunt.LetterHint>If anyone survives, expect them to come back for you later.</ReasonableRaids.SurvivorHunt.LetterHint>
+	<ReasonableRaids.SurvivorHunt.LetterHint>If anyone survives, expect a smaller kill squad to come back for survivors later.</ReasonableRaids.SurvivorHunt.LetterHint>
 	<!-- Only shown when no hunters will come. {0} = plural name of the raiders -->
 	<ReasonableRaids.Extermination.MovingOn>the {0} have broken your defenses and are moving on.</ReasonableRaids.Extermination.MovingOn>
 

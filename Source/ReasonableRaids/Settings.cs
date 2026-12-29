@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
 using Verse;
 
 namespace Rokk.ReasonableRaids

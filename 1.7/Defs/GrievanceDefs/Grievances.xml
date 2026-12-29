@@ -6,61 +6,61 @@
 		In deedText, {0} = the name of what you did it to, {1} = how long ago.
 	-->
 
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef Name="RR_GrievanceBase" Abstract="True">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef Name="RR_GrievanceBase" Abstract="True">
 		<!-- How long they prepare before they're ready to raid, 3 to 6 days. 60000 ticks is one day. -->
 		<ticksToPrepare>180000~360000</ticksToPrepare>
 		<!-- The severity slowly goes down to zero during this time. One year is 60 days. -->
 		<daysToForget>60</daysToForget>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GrievanceBase">
 		<defName>RR_DestroyedSettlement</defName>
 		<label>destroyed settlement</label>
 		<severity>0.3</severity>
 		<maxSeverity>0.5</maxSeverity>
 		<replaces>RR_AttackedSettlement</replaces>
 		<deedText>You destroyed their settlement, {0}, {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
 	<!-- Only for factions that stay around. Many worksites belong to a temporary faction, which can't raid. -->
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GrievanceBase">
 		<defName>RR_RaidedWorksite</defName>
 		<label>raided worksite</label>
 		<severity>0.15</severity>
 		<maxSeverity>0.3</maxSeverity>
 		<replaces>RR_AttackedSettlement</replaces>
 		<deedText>You raided their {0}, {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
 	<!--
 		The ones below depend on how much goodwill you lost. Going from neutral (0) to hostile (-75) results in a severity of about 0.11.
 		Factions that are already at -100 or that are always hostile don't lose goodwill, so these don't apply to them.
 	-->
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef Name="RR_GoodwillGrievanceBase" ParentName="RR_GrievanceBase" Abstract="True">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef Name="RR_GoodwillGrievanceBase" ParentName="RR_GrievanceBase" Abstract="True">
 		<severityPerGoodwill>0.0015</severityPerGoodwill>
 		<maxSeverity>0.2</maxSeverity>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
 	<!-- Also used for worksites. Gets replaced if you win. -->
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
 		<defName>RR_AttackedSettlement</defName>
 		<label>attacked settlement</label>
 		<goodwillReasons>
 			<li>AttackedSettlement</li>
 		</goodwillReasons>
 		<deedText>You attacked one of their settlements {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
 		<defName>RR_AttackedCaravan</defName>
 		<label>attacked caravan</label>
 		<goodwillReasons>
 			<li>AttackedCaravan</li>
 		</goodwillReasons>
 		<deedText>You attacked one of their caravans {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
 		<defName>RR_TookPeople</defName>
 		<label>took their people</label>
 		<goodwillReasons>
@@ -69,9 +69,9 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">PawnKidnappedOnGravShip</li>
 		</goodwillReasons>
 		<deedText>You captured or sold one of their people {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 
-	<Rokk.ReasonableRaids.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
+	<Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef ParentName="RR_GoodwillGrievanceBase">
 		<defName>RR_HarmedPeople</defName>
 		<label>harmed their people</label>
 		<goodwillReasons>
@@ -87,5 +87,5 @@
 			<li MayRequire="Ludeon.RimWorld.Anomaly">WasPsychicRitualTarget</li>
 		</goodwillReasons>
 		<deedText>You harmed their people {1} ago.</deedText>
-	</Rokk.ReasonableRaids.Retaliate.GrievanceDef>
+	</Rokk.ReasonableRaids.RaidGoals.Retaliate.GrievanceDef>
 </Defs>

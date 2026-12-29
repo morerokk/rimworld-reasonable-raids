@@ -3,7 +3,7 @@
 	<!-- See RaidGoals.xml for what {0} and {1} mean -->
 
 	<!-- Amounts are in works of art -->
-	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	<Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 		<defName>RR_Iconoclasm</defName>
 		<label>iconoclasm</label>
 		<description>The raiders believe that art and relics are obscene. They come to smash them, and don't steal anything.</description>
@@ -17,7 +17,7 @@
 			<li>ImmediateAttackSmart</li>
 			<li>StageThenAttack</li>
 		</strategies>
-		<worker Class="Rokk.ReasonableRaids.Smash.RaidGoalWorker_SmashIdols">
+		<worker Class="Rokk.ReasonableRaids.RaidGoals.Smash.RaidGoalWorker_SmashIdols">
 			<!-- How much they want to smash per raid point -->
 			<amountPerPoint>0.008</amountPerPoint>
 			<!-- They're satisfied after smashing this part of everything the colony has -->
@@ -34,5 +34,5 @@
 		<satisfiedMessage>The {0} from {1} have smashed enough of your idols and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have lost too many of their own to go on, and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} can't find any more idols to smash and are leaving.</gaveUpMessage>
-	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+	</Rokk.ReasonableRaids.RaidGoals.RaidGoalDef>
 </Defs>

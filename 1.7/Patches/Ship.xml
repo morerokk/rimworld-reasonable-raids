@@ -6,7 +6,7 @@
 		<xpath>Defs/ThingDef[defName="Ship_Reactor"]/comps</xpath>
 		<value>
 			<li>
-				<compClass>Rokk.ReasonableRaids.ShipTheft.CompMissingParts</compClass>
+				<compClass>Rokk.ReasonableRaids.RaidGoals.ShipTheft.CompMissingParts</compClass>
 			</li>
 		</value>
 	</Operation>

@@ -1,5 +1,5 @@
 using RimWorld;
-using Rokk.ReasonableRaids.Goals;
+using Rokk.ReasonableRaids.RaidGoals;
 using Verse.AI.Group;
 
 namespace Rokk.ReasonableRaids.Negotiation

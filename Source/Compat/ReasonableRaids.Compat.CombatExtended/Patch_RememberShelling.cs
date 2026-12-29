@@ -1,7 +1,7 @@
 using CombatExtended.WorldObjects;
 using HarmonyLib;
 using RimWorld;
-using Rokk.ReasonableRaids.Retaliate;
+using Rokk.ReasonableRaids.RaidGoals.Retaliate;
 
 namespace Rokk.ReasonableRaids.Compat.CombatExtended
 {
