@@ -34,6 +34,7 @@ namespace Rokk.ReasonableRaids
             listing.Begin(viewRect);
             listing.CheckboxLabeled("ReasonableRaids.Settings.HumanShortcuts".Translate(), ref Settings.humanShortcuts, "ReasonableRaids.Settings.HumanShortcuts.Help".Translate());
             listing.CheckboxLabeled("ReasonableRaids.Settings.MechanoidShortcuts".Translate(), ref Settings.mechanoidShortcuts, "ReasonableRaids.Settings.MechanoidShortcuts.Help".Translate());
+            listing.CheckboxLabeled("ReasonableRaids.Settings.ShipTakeover".Translate(), ref Settings.shipTakeover, "ReasonableRaids.Settings.ShipTakeover.Help".Translate());
             listing.GapLine();
 
             DoRaidTypes(listing);

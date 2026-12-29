@@ -16,9 +16,9 @@ namespace Rokk.ReasonableRaids.Targeted
             this.plan = plan;
         }
 
-        public override bool ForceHighStoryDanger => true;
-        public override bool AllowSatisfyLongNeeds => false;
-        public override bool AllowSelfTend => false;
+        public override bool ForceHighStoryDanger => !plan.IsCamping;
+        public override bool AllowSatisfyLongNeeds => plan.IsCamping;
+        public override bool AllowSelfTend => plan.IsCamping;
 
         public override void Init()
         {

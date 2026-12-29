@@ -26,6 +26,9 @@ namespace Rokk.ReasonableRaids.Targeted
         /// <summary>What the raiders do on their way to the spot and once they're there. The duty's focus is the spot.</summary>
         protected abstract DutyDef Duty { get; }
 
+        /// <summary>Whether they're staying for a longer time, so they also have to eat and sleep.</summary>
+        public virtual bool IsCamping => false;
+
         /// <summary>How much of the wanted amount the raiders have so far.</summary>
         protected abstract float GetProgress(Map map, List<Lord> lords);
 

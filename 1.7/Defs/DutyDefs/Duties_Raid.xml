@@ -323,4 +323,92 @@
 			</subNodes>
 		</thinkNode>
 	</DutyDef>
+
+	<!-- Fighting their way to a ship. The duty's focus is a place to stand near its reactor. -->
+	<DutyDef>
+		<defName>RR_SeizeShip</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug">
+					<onlyIfInDanger>true</onlyIfInDanger>
+				</li>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>8</wanderRadius>
+					<locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- Like vanilla's Defend, but they also throw everyone else out of the ship, and leave the rest of the colony alone -->
+	<DutyDef>
+		<defName>RR_HoldShip</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug">
+					<onlyIfInDanger>true</onlyIfInDanger>
+				</li>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIDefendPoint">
+					<targetAcquireRadius>35</targetAcquireRadius>
+					<targetKeepRadius>38</targetKeepRadius>
+				</li>
+				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_ClearShip" />
+				<li Class="ThinkNode_ForbidOutsideFlagRadius">
+					<maxDistToSquadFlag>20</maxDistToSquadFlag>
+					<subNodes>
+						<li Class="ThinkNode_Subtree">
+							<treeDef>SatisfyBasicNeeds</treeDef>
+						</li>
+					</subNodes>
+				</li>
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>8</wanderRadius>
+					<locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
+	<!-- The ship is ready, so it's everyone for themselves -->
+	<DutyDef>
+		<defName>RR_BoardShip</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug">
+					<onlyIfInDanger>true</onlyIfInDanger>
+				</li>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_EnterShip" />
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<!-- No empty caskets left, so make one -->
+				<li Class="Rokk.ReasonableRaids.ShipTakeover.JobGiver_ClearShip" />
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>8</wanderRadius>
+					<locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
 </Defs>

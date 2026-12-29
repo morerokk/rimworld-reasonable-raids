@@ -41,7 +41,23 @@
 	<ReasonableRaids.ShipTheft.CantConstruct>incapable of construction</ReasonableRaids.ShipTheft.CantConstruct>
 	<ReasonableRaids.ShipTheft.NoParts>no available {0}</ReasonableRaids.ShipTheft.NoParts>
 
+	<!-- {0} = plural name of the raiders, {1} = faction name, {2} = time until takeoff -->
+	<ReasonableRaids.ShipTakeover.BoardingLabel>Ship being stolen</ReasonableRaids.ShipTakeover.BoardingLabel>
+	<ReasonableRaids.ShipTakeover.BoardingText>the {0} from {1} are getting into your ship! They will take off in {2}.\n\nThe countdown will stop if there are no raiders left aboard.</ReasonableRaids.ShipTakeover.BoardingText>
+	<ReasonableRaids.ShipTakeover.Stopped>There are no raiders left aboard. Early takeoff canceled.</ReasonableRaids.ShipTakeover.Stopped>
+	<!-- {0} = number of raiders aboard, {1} = their factions -->
+	<ReasonableRaids.ShipTakeover.GoneLabel>Ship stolen</ReasonableRaids.ShipTakeover.GoneLabel>
+	<ReasonableRaids.ShipTakeover.GoneText>Your ship has taken off without you, with {0} raiders from {1} aboard.\n\nYou're still stuck on this planet, but so is everyone else who was after your ship.\n\nYou can rebuild the ship to try again.</ReasonableRaids.ShipTakeover.GoneText>
+	<!-- {0} and {1} = faction names -->
+	<ReasonableRaids.ShipTakeover.Feud>{0} and {1} are fighting over your ship.</ReasonableRaids.ShipTakeover.Feud>
+	<ReasonableRaids.ShipTakeover.RaidersAboard>There are raiders aboard</ReasonableRaids.ShipTakeover.RaidersAboard>
+	<ReasonableRaids.ShipTakeover.CantEject>Raiders have locked the casket from being remote-controlled. Send someone to pull them out.</ReasonableRaids.ShipTakeover.CantEject>
+	<!-- {0} = the raider -->
+	<ReasonableRaids.ShipTakeover.PullOut>Pull {0} out of the casket</ReasonableRaids.ShipTakeover.PullOut>
+
 	<!-- Settings -->
+	<ReasonableRaids.Settings.ShipTakeover>Raiders can steal your ship</ReasonableRaids.Settings.ShipTakeover>
+	<ReasonableRaids.Settings.ShipTakeover.Help>Changes what raiders want while your ship reactor is starting up. If disabled, they will only strip parts from the reactor. If enabled, they can camp around your ship until it's ready, and then fly off with it. A ship that isn't complete yet still has its reactor stripped.\n\nExpect chaos.\n\nDefault: disabled.</ReasonableRaids.Settings.ShipTakeover.Help>
 	<ReasonableRaids.Settings.RaidTypes>How often raids can be of each type, on top of the normal chances. If nothing else fits, it will be a vanilla raid.</ReasonableRaids.Settings.RaidTypes>
 	<!-- {0} = mod name -->
 	<ReasonableRaids.Settings.RaidTypesFrom>Added by {0}:</ReasonableRaids.Settings.RaidTypesFrom>

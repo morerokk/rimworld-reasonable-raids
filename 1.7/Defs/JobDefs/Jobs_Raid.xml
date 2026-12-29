@@ -19,6 +19,12 @@
 	</JobDef>
 
 	<JobDef>
+		<defName>RR_EnterStolenShip</defName>
+		<driverClass>Rokk.ReasonableRaids.ShipTakeover.JobDriver_EnterStolenShip</driverClass>
+		<reportString>getting into TargetA.</reportString>
+	</JobDef>
+
+	<JobDef>
 		<defName>RR_StripReactorParts</defName>
 		<driverClass>Rokk.ReasonableRaids.ShipTheft.JobDriver_StripReactorParts</driverClass>
 		<reportString>stripping TargetA.</reportString>

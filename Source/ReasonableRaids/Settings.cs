@@ -10,6 +10,9 @@ namespace Rokk.ReasonableRaids
         public bool humanShortcuts = true;
         public bool mechanoidShortcuts = true;
 
+        /// <summary>Whether raiders try to fly off with the whole ship, instead of only taking parts of its reactor.</summary>
+        public bool shipTakeover = false;
+
         // By name, because defs don't exist yet when the settings are loaded. This also keeps the choice for goals from
         // another mod while that mod is off. Goals that aren't in here have a chance of 1.
         private Dictionary<string, float> goalChances = new Dictionary<string, float>();
@@ -47,6 +50,7 @@ namespace Rokk.ReasonableRaids
             base.ExposeData();
             Scribe_Values.Look(ref humanShortcuts, "humanShortcuts", true);
             Scribe_Values.Look(ref mechanoidShortcuts, "mechanoidShortcuts", true);
+            Scribe_Values.Look(ref shipTakeover, "shipTakeover", false);
             Scribe_Collections.Look(ref goalChances, "goalChances", LookMode.Value, LookMode.Value);
             goalChances ??= new Dictionary<string, float>();
         }
