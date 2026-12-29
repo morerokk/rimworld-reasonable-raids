@@ -295,4 +295,32 @@
 			</subNodes>
 		</thinkNode>
 	</DutyDef>
+
+	<!-- Taking parts out of a ship reactor. The duty's focus is a place to stand near it. -->
+	<DutyDef>
+		<defName>RR_StripReactor</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug" />
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<!-- Only one of them does this, the others keep fighting -->
+				<li Class="Rokk.ReasonableRaids.ShipTheft.JobGiver_StripReactor" />
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.Targeted.JobGiver_GoToSpot" />
+				<!-- Stand guard for the others -->
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
 </Defs>

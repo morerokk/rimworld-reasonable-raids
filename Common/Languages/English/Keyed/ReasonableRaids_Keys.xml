@@ -32,6 +32,15 @@
 	<!-- {0} = plural name of the raiders, {1} = faction name, {2} = the person they want -->
 	<ReasonableRaids.Turncoat.OfferText>the {0} from {1} will leave peacefully if you hand over {2}.\n\n{2} will go with them and will not be part of your colony anymore. Your other colonists will not like this.</ReasonableRaids.Turncoat.OfferText>
 
+	<!-- {0} = plural name of the raiders, {1} = faction name, {2} = the parts they took, {3} = the reactor -->
+	<ReasonableRaids.ShipTheft.StrippedLabel>Reactor stripped</ReasonableRaids.ShipTheft.StrippedLabel>
+	<ReasonableRaids.ShipTheft.StrippedText>the {0} from {1} have stripped vital parts from your {3}: {2}.\n\nYou need to replace the missing parts in order to restart the bootup sequence.\n\nThe cold reactor is currently not attracting any more raiders.</ReasonableRaids.ShipTheft.StrippedText>
+	<!-- {0} = the missing parts -->
+	<ReasonableRaids.ShipTheft.MissingParts>Missing parts: {0}</ReasonableRaids.ShipTheft.MissingParts>
+	<ReasonableRaids.ShipTheft.ReplaceParts>Replace missing parts ({0})</ReasonableRaids.ShipTheft.ReplaceParts>
+	<ReasonableRaids.ShipTheft.CantConstruct>incapable of construction</ReasonableRaids.ShipTheft.CantConstruct>
+	<ReasonableRaids.ShipTheft.NoParts>no available {0}</ReasonableRaids.ShipTheft.NoParts>
+
 	<!-- Settings -->
 	<ReasonableRaids.Settings.RaidTypes>How often raids can be of each type, on top of the normal chances. If nothing else fits, it will be a vanilla raid.</ReasonableRaids.Settings.RaidTypes>
 	<!-- {0} = mod name -->

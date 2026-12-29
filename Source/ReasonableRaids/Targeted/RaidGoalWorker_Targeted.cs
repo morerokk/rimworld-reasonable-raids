@@ -111,7 +111,8 @@ namespace Rokk.ReasonableRaids.Targeted
             return false;
         }
 
-        private static bool TryFindCellToStand(Thing thing, out IntVec3 result)
+        /// <summary>Finds a place to stand at this target.</summary>
+        protected virtual bool TryFindCellToStand(Thing thing, out IntVec3 result)
         {
             Map map = thing.Map;
             Room room = thing.GetRoom();

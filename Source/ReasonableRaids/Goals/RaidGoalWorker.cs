@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using Verse;
 
 namespace Rokk.ReasonableRaids.Goals
 {
@@ -13,6 +14,15 @@ namespace Rokk.ReasonableRaids.Goals
         public virtual float SelectionWeight(IncidentParms parms)
         {
             return def.Fits(parms.faction) ? def.selectionWeight : 0f;
+        }
+
+        /// <summary>
+        /// Whether raids on this map only happen because of this goal. They never get another goal then: if this one isn't
+        /// possible, or if the player made it rare, it's a vanilla raid.
+        /// </summary>
+        public virtual bool IsOnlyReasonFor(Map map)
+        {
+            return false;
         }
 
         /// <summary>The strategies that this raid can use. If this is empty, vanilla picks one.</summary>

@@ -18,8 +18,12 @@ namespace Rokk.ReasonableRaids.Targeted
         public static Job TryMakeBreakThroughJob(Pawn pawn, IntVec3 destination)
         {
             PathFinderCostTuning? tuning = Core.Settings.AllowsShortcutsFor(pawn) ? (PathFinderCostTuning?)null : avoidWalls;
-            using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, destination, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings), tuning);
-            Thing blocker = path.FirstBlockingBuilding(out IntVec3 cellBefore, pawn);
+            Thing blocker = FindFirstBlocker(pawn, destination, tuning, out IntVec3 cellBefore);
+            if (tuning == null && blocker?.def.building?.shipPart == true && pawn.RaceProps.Humanlike)
+            {
+                // Nobody who wants to leave this planet would hack their way through a ship
+                blocker = FindFirstBlocker(pawn, destination, avoidWalls, out cellBefore);
+            }
             if (blocker == null)
             {
                 return null;
@@ -29,6 +33,12 @@ namespace Rokk.ReasonableRaids.Targeted
             return job?.def == JobDefOf.UseVerbOnThing && !CanUseVerbOn(pawn, job.verbToUse, blocker)
                 ? MakeDigByHandJob(pawn, blocker, cellBefore)
                 : job;
+        }
+
+        private static Thing FindFirstBlocker(Pawn pawn, IntVec3 destination, PathFinderCostTuning? tuning, out IntVec3 cellBefore)
+        {
+            using PawnPath path = pawn.Map.pathFinder.FindPathNow(pawn.Position, destination, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings), tuning);
+            return path.FirstBlockingBuilding(out cellBefore, pawn);
         }
 
         private static bool CanUseVerbOn(Pawn pawn, Verb verb, Thing target)

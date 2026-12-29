@@ -61,7 +61,7 @@ namespace Rokk.ReasonableRaids.Goals
 
             List<RaidGoalDef> candidates = forcedGoal != null
                 ? new List<RaidGoalDef> { forcedGoal }
-                : DefDatabase<RaidGoalDef>.AllDefsListForReading.Where(goal => IsAllowed(goal, parms)).ToList();
+                : PossibleGoalsFor(parms).Where(goal => IsAllowed(goal, parms)).ToList();
 
             while (candidates.TryRandomElementByWeight(goal => forcedGoal != null ? 1f : goal.worker.SelectionWeight(parms), out RaidGoalDef goal))
             {
@@ -76,6 +76,19 @@ namespace Rokk.ReasonableRaids.Goals
             {
                 Log.Warning($"[Reasonable Raids] {forcedGoal.defName} isn't possible for this raid, so it will be a vanilla raid. {parms}");
             }
+        }
+
+        private static IEnumerable<RaidGoalDef> PossibleGoalsFor(IncidentParms parms)
+        {
+            return OnlyReasonFor((Map)parms.target) is RaidGoalDef reason && reason.forMechanoids == (parms.faction == Faction.OfMechanoids)
+                ? Gen.YieldSingle(reason)
+                : DefDatabase<RaidGoalDef>.AllDefsListForReading;
+        }
+
+        /// <summary>The goal that all raids on this map are about right now, or null if they can be about anything.</summary>
+        public static RaidGoalDef OnlyReasonFor(Map map)
+        {
+            return DefDatabase<RaidGoalDef>.AllDefsListForReading.Find(goal => goal.worker.IsOnlyReasonFor(map));
         }
 
         /// <summary>

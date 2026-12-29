@@ -23,6 +23,8 @@ namespace Rokk.ReasonableRaids.Sabotage
                 && building.Faction == Faction.OfPlayer
                 && building.def.useHitPoints
                 && building.def.destroyable
+                // A ship reactor is also a generator, but losing that is a lot worse
+                && !building.def.building.shipPart
                 && (building is Building_CommsConsole || building.PowerComp is CompPowerPlant || building.PowerComp is CompPowerBattery);
         }
 

@@ -18,7 +18,19 @@
 		<reportString>tying up and patching up TargetA.</reportString>
 	</JobDef>
 
+	<JobDef>
+		<defName>RR_StripReactorParts</defName>
+		<driverClass>Rokk.ReasonableRaids.ShipTheft.JobDriver_StripReactorParts</driverClass>
+		<reportString>stripping TargetA.</reportString>
+	</JobDef>
+
 	<!-- Done by colonists, not raiders -->
+	<JobDef>
+		<defName>RR_ReplaceReactorParts</defName>
+		<driverClass>Rokk.ReasonableRaids.ShipTheft.JobDriver_ReplaceReactorParts</driverClass>
+		<reportString>replacing missing parts in TargetA.</reportString>
+	</JobDef>
+
 	<JobDef>
 		<defName>RR_OfferPayment</defName>
 		<driverClass>Rokk.ReasonableRaids.Negotiation.JobDriver_OfferPayment</driverClass>

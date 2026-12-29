@@ -312,6 +312,38 @@
 		<paidOffMessage>The {0} from {1} have their target back, and are leaving peacefully.</paidOffMessage>
 	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
 
+	<!--
+		While a ship reactor is starting up, every human raid has this goal. The game sends a lot more raids during that time.
+		Raids that don't get this goal because of the player's settings are vanilla raids.
+	-->
+	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
+		<defName>RR_ShipTheft</defName>
+		<label>ship theft</label>
+		<description>The raiders want to get off this planet too, and need parts for a ship of their own. Almost every human raid is going to be after your reactor's advanced components while it is booting up.</description>
+		<selectionWeight>1</selectionWeight>
+		<strategies>
+			<li>ImmediateAttack</li>
+			<li>ImmediateAttackSmart</li>
+			<li>StageThenAttack</li>
+		</strategies>
+		<worker Class="Rokk.ReasonableRaids.ShipTheft.RaidGoalWorker_ShipTheft">
+			<!-- What they take. This also has to be replaced before the reactor can start up again. The reactor costs 8 of these to build. -->
+			<stolenPart>ComponentSpacer</stolenPart>
+			<stolenCount>4</stolenCount>
+			<!-- How long it takes one raider to get the parts out. 2500 ticks is one hour. -->
+			<ticksToStrip>2500</ticksToStrip>
+			<minColonyAmount>1</minColonyAmount>
+			<!-- They may not get another chance, so they take a lot of losses. They can also panic and flee earlier, like in vanilla. -->
+			<lossesBeforeLeaving>0.6~0.7</lossesBeforeLeaving>
+			<ticksBeforeGivingUp>35000~45000</ticksBeforeGivingUp>
+		</worker>
+		<letterLabel>Ship theft</letterLabel>
+		<letterText>The {0} have noticed a ship reactor starting up. They are desperate to get off this planet.\n\nThey will head straight for the reactor and attempt to strip it for parts. If they succeed, the reactor shuts down, forcing you to repair the reactor and restart the bootup sequence. They aren't interested in anything else, and only heavy losses will drive them off.</letterText>
+		<satisfiedMessage>The {0} from {1} have the ship reactor parts they came for and are leaving.</satisfiedMessage>
+		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
+		<gaveUpMessage>The {0} from {1} have given up on your ship and are leaving.</gaveUpMessage>
+	</Rokk.ReasonableRaids.Goals.RaidGoalDef>
+
 	<!-- Every ordinary mechanoid raid. Mechanoids never talk, and never leave because of losses. -->
 	<Rokk.ReasonableRaids.Goals.RaidGoalDef>
 		<defName>RR_Extermination</defName>
