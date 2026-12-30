@@ -97,10 +97,10 @@
 			<li>StageThenAttack</li>
 		</strategies>
 		<worker Class="Rokk.ReasonableRaids.RaidGoals.Abduct.RaidGoalWorker_Abduct">
-			<!-- 1 captive below 1000 points, 2 from 1000 points and 3 from about 1700 points -->
+			<!-- 1 captive below 1000 points, 2 from 1000 points, 3 from about 1700 points, and so on up to 10 from about 6400 points -->
 			<amountPerPoint>0.0015</amountPerPoint>
 			<!-- They never want more captives than this -->
-			<maxCaptives>3</maxCaptives>
+			<maxCaptives>10</maxCaptives>
 			<!-- They never want more than this part of the colonists, but always at least one -->
 			<maxColonyFraction>0.34</maxColonyFraction>
 			<!-- Colonies with fewer people than this are left alone -->
@@ -212,7 +212,7 @@
 		</worker>
 		<letterLabel>Retaliation</letterLabel>
 		<!-- {2} = sentence about what you did, {3} = how much of the colony they want to destroy -->
-		<letterText>{2} The {0} are here for revenge. They will leave once they've damaged about {3} of your colony, or harmed enough people. They aren't interested in taking anything. Enough losses will drive them off before that, but they may still hold a grudge.</letterText>
+		<letterText>{2} The {0} are here for revenge. They will leave once they've damaged about {3} of your colony, or harmed enough people.\n\nThey aren't interested in taking anything.\n\nEnough losses will drive them off before that, but they may still hold a grudge.</letterText>
 		<satisfiedMessage>The {0} from {1} are satisfied with their revenge and are leaving.</satisfiedMessage>
 		<lossesMessage>The {0} from {1} have taken too many losses and are leaving.</lossesMessage>
 		<gaveUpMessage>The {0} from {1} have given up on getting revenge and are leaving.</gaveUpMessage>

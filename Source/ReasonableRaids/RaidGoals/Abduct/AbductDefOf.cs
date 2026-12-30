@@ -8,6 +8,8 @@ namespace Rokk.ReasonableRaids.RaidGoals.Abduct
     public static class AbductDefOf
     {
         public static DutyDef RR_Abduct;
+        public static DutyDef RR_CoverCarrier;
+        public static JobDef RR_PatchUpCaptive;
         public static HediffDef RR_TiedUp;
 
         static AbductDefOf()

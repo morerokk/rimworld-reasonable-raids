@@ -1,6 +1,6 @@
 using RimWorld;
+using Rokk.ReasonableRaids.RaidGoals.Abduct;
 using Rokk.ReasonableRaids.Targeted;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
@@ -12,12 +12,6 @@ namespace Rokk.ReasonableRaids.RaidGoals.Turncoat
     /// </summary>
     public class JobGiver_GrabTurncoat : ThinkNode_JobGiver
     {
-        /// <summary>Raiders usually make it off the map well within this time, and can take care of the wounds after that.</summary>
-        private const int UsualTicksToGetAway = 3 * GenDate.TicksPerHour;
-
-        /// <summary>How much longer the way out can take than a straight walk with free hands. Carrying someone is slow.</summary>
-        private const float DetourFactor = 2.5f;
-
         protected override Job TryGiveJob(Pawn pawn)
         {
             Pawn person = PersonWantedBy(pawn);
@@ -31,19 +25,7 @@ namespace Rokk.ReasonableRaids.RaidGoals.Turncoat
             {
                 return null;
             }
-            if (HealthUtility.TicksUntilDeathDueToBloodLoss(person) < TicksToGetAway(pawn, exit) && person.health.HasHediffsNeedingTend())
-            {
-                return JobMaker.MakeJob(TurncoatDefOf.RR_PatchUpCaptive, person);
-            }
-            Job job = JobMaker.MakeJob(JobDefOf.Kidnap, person, exit);
-            job.count = 1;
-            return job;
-        }
-
-        // Raiders who are wounded themselves can need a lot longer than usual
-        private static float TicksToGetAway(Pawn raider, IntVec3 exit)
-        {
-            return Mathf.Max(UsualTicksToGetAway, raider.Position.DistanceTo(exit) * raider.TicksPerMoveCardinal * DetourFactor);
+            return CaptiveUtility.MakeCarryOffJob(pawn, person, exit);
         }
 
         internal static Pawn PersonWantedBy(Pawn raider)

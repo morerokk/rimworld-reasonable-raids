@@ -90,6 +90,33 @@
 		</thinkNode>
 	</DutyDef>
 
+	<!-- Helping someone get away with a captive. The duty's focus is the raider who has the captive. -->
+	<DutyDef>
+		<defName>RR_CoverCarrier</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug">
+					<onlyIfInDanger>true</onlyIfInDanger>
+				</li>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Abduct.JobGiver_CoverCarrier">
+					<targetAcquireRadius>65</targetAcquireRadius>
+					<targetKeepRadius>72</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+				<li Class="Rokk.ReasonableRaids.RaidGoals.Abduct.JobGiver_FollowCarrier" />
+				<li Class="JobGiver_WanderNearDutyLocation">
+					<wanderRadius>7</wanderRadius>
+					<locomotionUrgency>Jog</locomotionUrgency>
+					<expiryInterval>200</expiryInterval>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
 	<!-- Freeing prisoners and slaves. The duty's focus is a place to stand near them. -->
 	<DutyDef>
 		<defName>RR_Rescue</defName>

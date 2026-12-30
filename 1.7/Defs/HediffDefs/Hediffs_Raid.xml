@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- For captives, only while a raider is carrying them -->
+	<!-- For captives, from the moment a raider starts patching them up or carrying them -->
 	<HediffDef>
 		<defName>RR_TiedUp</defName>
 		<label>tied up</label>
-		<description>Tied up by raiders. Wears off when the captor is stopped.</description>
+		<description>Tied up by raiders. Wears off when the captor is stopped or leaves them behind.</description>
 		<hediffClass>Rokk.ReasonableRaids.RaidGoals.Abduct.Hediff_TiedUp</hediffClass>
 		<isBad>false</isBad>
 		<initialSeverity>1</initialSeverity>

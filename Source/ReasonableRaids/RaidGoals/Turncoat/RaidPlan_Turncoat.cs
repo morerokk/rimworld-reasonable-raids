@@ -75,7 +75,7 @@ namespace Rokk.ReasonableRaids.RaidGoals.Turncoat
         {
             if (person != null && IsBeingCarriedOff())
             {
-                RaidPlan_Abduct.TieUp(person);
+                RaidPlan_Abduct.TieUp(person, ((Pawn_CarryTracker)person.ParentHolder).pawn);
             }
             base.Update(map, lords);
         }
@@ -126,7 +126,6 @@ namespace Rokk.ReasonableRaids.RaidGoals.Turncoat
     public static class TurncoatDefOf
     {
         public static DutyDef RR_FetchTurncoat;
-        public static JobDef RR_PatchUpCaptive;
 
         static TurncoatDefOf()
         {

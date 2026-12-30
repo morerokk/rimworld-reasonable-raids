@@ -22,9 +22,7 @@ namespace Rokk.ReasonableRaids.RaidGoals.Abduct
             {
                 return null;
             }
-            Job job = JobMaker.MakeJob(JobDefOf.Kidnap, victim, exit);
-            job.count = 1;
-            return job;
+            return CaptiveUtility.MakeCarryOffJob(pawn, victim, exit);
         }
     }
 }

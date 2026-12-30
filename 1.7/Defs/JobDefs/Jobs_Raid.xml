@@ -14,7 +14,7 @@
 
 	<JobDef>
 		<defName>RR_PatchUpCaptive</defName>
-		<driverClass>Rokk.ReasonableRaids.RaidGoals.Turncoat.JobDriver_PatchUpCaptive</driverClass>
+		<driverClass>Rokk.ReasonableRaids.RaidGoals.Abduct.JobDriver_PatchUpCaptive</driverClass>
 		<reportString>tying up and patching up TargetA.</reportString>
 	</JobDef>
 

@@ -10,7 +10,7 @@ namespace Rokk.ReasonableRaids.RaidGoals.Abduct
     public class RaidGoalWorker_Abduct : RaidGoalWorker_Targeted
     {
         /// <summary>The raiders never want more captives than this.</summary>
-        public int maxCaptives = 3;
+        public int maxCaptives = 10;
 
         public override float AmountOf(Thing thing)
         {

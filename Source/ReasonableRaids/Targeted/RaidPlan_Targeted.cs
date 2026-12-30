@@ -29,6 +29,9 @@ namespace Rokk.ReasonableRaids.Targeted
         /// <summary>Whether they're staying for a longer time, so they also have to eat and sleep.</summary>
         public virtual bool IsCamping => false;
 
+        /// <summary>Tells the player that the raiders have what they came for. Can be empty if the plan does that by itself.</summary>
+        protected virtual string SatisfiedMessage => goal.satisfiedMessage;
+
         /// <summary>How much of the wanted amount the raiders have so far.</summary>
         protected abstract float GetProgress(Map map, List<Lord> lords);
 
@@ -48,6 +51,15 @@ namespace Rokk.ReasonableRaids.Targeted
         /// If not, they give up.
         /// </summary>
         protected virtual bool CanFinishWithoutTargets(Map map)
+        {
+            return false;
+        }
+
+        /// <summary>
+        /// Checks whether the raiders only have to get away with what they already have. If so, they don't run out of patience
+        /// and don't look for more targets.
+        /// </summary>
+        protected virtual bool UpdateGetaway(Map map, List<Lord> lords)
         {
             return false;
         }
@@ -91,7 +103,7 @@ namespace Rokk.ReasonableRaids.Targeted
             graph.AddToil(leave);
             // Players can give the raiders what they want while they're still preparing
             List<LordToil> preparing = graph.lordToils.Where(toil => toil is LordToil_Stage).ToList();
-            RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.Satisfied, goal.satisfiedMessage).AddSources(preparing);
+            RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.Satisfied, SatisfiedMessage).AddSources(preparing);
             RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.TooManyLosses, goal.lossesMessage);
             RaidGraphUtility.AddLeaveTransition(this, graph, pursue, leave, RaidOutcome.GaveUp, goal.gaveUpMessage);
 
@@ -116,6 +128,10 @@ namespace Rokk.ReasonableRaids.Targeted
             else if (pawnsLost >= pawnsTotal * maxLosses)
             {
                 outcome = RaidOutcome.TooManyLosses;
+            }
+            else if (UpdateGetaway(map, lords))
+            {
+                // They stay until everyone who's carrying something is gone
             }
             else if (Find.TickManager.TicksGame > movedInTick + patienceTicks || !lords.Any(lord => lord.ownedPawns.Any(CanContribute)))
             {
