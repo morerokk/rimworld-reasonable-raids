@@ -1,4 +1,5 @@
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Rokk.ReasonableRaids.Targeted;
 using Verse;
 using Verse.AI;
@@ -17,8 +18,8 @@ namespace Rokk.ReasonableRaids.RaidGoals.Abduct
                 || GenAI.InDangerousCombat(pawn)
                 || !(pawn.Map.GetComponent<RaidPlanTracker>()?.PlanFor(pawn.GetLord()) is RaidPlan_Abduct plan)
                 || !plan.NeedsMoreGrabbers(pawn.Map)
-                || !KidnapAIUtility.TryFindGoodKidnapVictim(pawn, SearchRadius, out Pawn victim)
-                || !RCellFinder.TryFindBestExitSpot(pawn, out IntVec3 exit))
+                || !CaptiveUtility.TryFindVictim(pawn, SearchRadius, out Pawn victim)
+                || !EscapeUtility.TryFindExit(pawn, out IntVec3 exit))
             {
                 return null;
             }

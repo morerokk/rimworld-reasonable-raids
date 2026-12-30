@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using Rokk.ReasonableRaids.Negotiation;
 using Rokk.ReasonableRaids.RaidGoals;
 using Verse;
 using Verse.AI.Group;
@@ -54,6 +55,10 @@ namespace Rokk.ReasonableRaids.Patches
             {
                 __result += "\n\n" + plan.LetterText;
             }
+            if (plan.dock != null)
+            {
+                __result += "\n\n" + "ReasonableRaids.RaiderShuttle.LetterHint".Translate(parms.faction.def.pawnsPlural);
+            }
         }
     }
 
@@ -84,6 +89,7 @@ namespace Rokk.ReasonableRaids.Patches
                 planBeingStarted.pawnsTotal = pawns.Count;
                 Map map = (Map)parms.target;
                 map.GetComponent<RaidPlanTracker>().Add(planBeingStarted);
+                planBeingStarted.SendShuttle(map);
                 planBeingStarted.Notify_RaidStarted(map, pawns);
             }
         }
@@ -122,7 +128,15 @@ namespace Rokk.ReasonableRaids.Patches
             {
                 plan = lord.Map.GetComponent<RaidPlanTracker>()?.PlanFor(lord);
             }
-            plan?.ModifyGraph(lord, __result);
+            if (plan == null)
+            {
+                return;
+            }
+            plan.ModifyGraph(lord, __result);
+            if (plan.dock != null)
+            {
+                RaidGraphUtility.LeaveByShuttle(__result);
+            }
         }
     }
 

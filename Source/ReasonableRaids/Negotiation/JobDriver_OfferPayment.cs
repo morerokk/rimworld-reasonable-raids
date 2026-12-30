@@ -32,7 +32,11 @@ namespace Rokk.ReasonableRaids.Negotiation
                 Messages.Message("ReasonableRaids.OfferPayment.NotEnoughAnymore".Translate(plan.faction.def.pawnsPlural).CapitalizeFirst(), pawn, MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }
+            Find.WindowStack.Add(plan.MakeOfferWindow(pawn) ?? MakeDefaultWindow(plan, payment));
+        }
 
+        private static Window MakeDefaultWindow(RaidPlan plan, List<ThingCount> payment)
+        {
             DiaNode node = new DiaNode(plan.GetOfferText(payment));
             node.options.Add(new DiaOption(plan.AcceptLabel)
             {
@@ -48,7 +52,7 @@ namespace Rokk.ReasonableRaids.Negotiation
                     resolveTree = true
                 });
             }
-            Find.WindowStack.Add(new Dialog_NodeTreeWithFactionInfo(node, plan.faction, delayInteractivity: true, title: plan.faction.Name));
+            return new Dialog_NodeTreeWithFactionInfo(node, plan.faction, delayInteractivity: true, title: plan.faction.Name);
         }
     }
 }

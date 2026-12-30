@@ -7,6 +7,7 @@
 		<defName>RR_Iconoclasm</defName>
 		<label>iconoclasm</label>
 		<description>The raiders believe that art and relics are obscene. They come to smash them, and don't steal anything.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<!-- High, because only iconoclasts can have this goal, and it's what they care about most -->
 		<selectionWeight>5</selectionWeight>
 		<factionMemes>

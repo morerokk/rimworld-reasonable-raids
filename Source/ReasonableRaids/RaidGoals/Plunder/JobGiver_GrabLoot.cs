@@ -1,4 +1,5 @@
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
 using Verse;
@@ -15,10 +16,10 @@ namespace Rokk.ReasonableRaids.RaidGoals.Plunder
             if (!CarryUtility.CanCarryOff(pawn)
                 || !pawn.Position.InHorDistOf(pawn.mindState.duty.focus.Cell, RaidGoalWorker_Targeted.SpotRadius)
                 || GenAI.InDangerousCombat(pawn)
-                || !pawn.CanReachMapEdge()
+                || !EscapeUtility.CanWalkOut(pawn)
                 || !(pawn.Map.GetComponent<RaidPlanTracker>()?.PlanFor(pawn.GetLord()) is RaidPlan_Plunder plan)
                 || !plan.Worker.TryFindLootFor(pawn, out Thing loot)
-                || !RCellFinder.TryFindBestExitSpot(pawn, out IntVec3 exit))
+                || !EscapeUtility.TryFindExit(pawn, out IntVec3 exit))
             {
                 return null;
             }

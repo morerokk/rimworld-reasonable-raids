@@ -55,6 +55,12 @@
 	<!-- {0} = the raider -->
 	<ReasonableRaids.ShipTakeover.PullOut>Pull {0} out of the casket</ReasonableRaids.ShipTakeover.PullOut>
 
+	<!-- Raids in space. {0} = plural name of the raiders, {1} = faction name -->
+	<ReasonableRaids.RaiderShuttle.LetterHint>Their shuttle is docking, and also their only way out. If you destroy it, the {0} will be stranded, and they will fight to the end.</ReasonableRaids.RaiderShuttle.LetterHint>
+	<ReasonableRaids.RaiderShuttle.Destroyed>the {0} from {1} have lost their shuttle. They're stranded, and will fight to the end!</ReasonableRaids.RaiderShuttle.Destroyed>
+	<!-- {0} = names of captives and number of raiders -->
+	<ReasonableRaids.RaiderShuttle.Aboard>Aboard: {0}</ReasonableRaids.RaiderShuttle.Aboard>
+
 	<!-- Settings -->
 	<ReasonableRaids.Settings.ShipTakeover>Raiders can steal your ship</ReasonableRaids.Settings.ShipTakeover>
 	<ReasonableRaids.Settings.ShipTakeover.Help>Changes what raiders want while your ship reactor is starting up. If disabled, they will only strip parts from the reactor. If enabled, they can camp around your ship until it's ready, and then fly off with it. A ship that isn't complete yet still has its reactor stripped.\n\nExpect chaos.\n\nDefault: disabled.</ReasonableRaids.Settings.ShipTakeover.Help>

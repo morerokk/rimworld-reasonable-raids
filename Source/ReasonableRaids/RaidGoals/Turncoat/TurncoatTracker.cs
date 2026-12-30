@@ -45,15 +45,24 @@ namespace Rokk.ReasonableRaids.RaidGoals.Turncoat
         /// <param name="minTicks">They don't come for people who left them more recently than this.</param>
         public Pawn FindTurncoatOf(Faction faction, Map map, int minTicks)
         {
+            return TurncoatsOf(faction, minTicks).FirstOrDefault(pawn => pawn.Spawned && pawn.Map == map);
+        }
+
+        /// <summary>All colonists who left this faction and who they want back, wherever they are. The one who left the longest ago comes first.</summary>
+        /// <param name="minTicks">They don't come for people who left them more recently than this.</param>
+        public IEnumerable<Pawn> TurncoatsOf(Faction faction, int minTicks)
+        {
             return turncoats
                 .Where(turncoat => turncoat.faction == faction
                     && turncoat.pawn is Pawn pawn
-                    && pawn.Spawned && pawn.Map == map && !pawn.Dead
+                    && !pawn.Dead
                     // Slaves didn't choose to leave, and lodgers go back by themselves
                     && pawn.IsFreeNonSlaveColonist && !pawn.IsQuestLodger()
+                    // They wait until a baby is old enough to walk
+                    && !pawn.DevelopmentalStage.Baby()
                     && Find.TickManager.TicksGame >= turncoat.sinceTick + minTicks)
                 .OrderBy(turncoat => turncoat.sinceTick)
-                .FirstOrDefault()?.pawn;
+                .Select(turncoat => turncoat.pawn);
         }
 
         /// <summary>Their old faction didn't manage to get them back, and leaves them alone for a while.</summary>

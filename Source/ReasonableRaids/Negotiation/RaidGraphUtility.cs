@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Rokk.ReasonableRaids.RaidGoals;
+using Rokk.ReasonableRaids.Targeted;
 using Verse;
 using Verse.AI.Group;
 
@@ -54,6 +55,15 @@ namespace Rokk.ReasonableRaids.Negotiation
                 }
             }
             graph.transitions.RemoveAll(transition => transition.sources.Count == 0);
+        }
+
+        /// <summary>For raids in space, where vanilla has no way to leave.</summary>
+        public static void LeaveByShuttle(StateGraph graph)
+        {
+            foreach (LordToil exit in graph.lordToils.Where(toil => toil is LordToil_ExitMap).ToList())
+            {
+                ReplaceToil(graph, exit, new LordToil_LeaveInOrder { useAvoidGrid = exit.useAvoidGrid });
+            }
         }
 
         /// <summary>Makes raiders leave once the plan reaches this outcome.</summary>

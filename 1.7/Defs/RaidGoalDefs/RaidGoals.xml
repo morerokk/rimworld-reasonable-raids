@@ -3,6 +3,7 @@
 	<!--
 		In all texts: {0} = plural name of the raiders, {1} = faction name.
 		selectionWeight is relative to the other goals that are possible for a raid.
+		possibleInSpace is for goals that work on orbital maps, where the raiders come with a shuttle to leave with.
 	-->
 
 	<!-- The fallback that is always possible. Behaves like a vanilla raid. -->
@@ -67,6 +68,7 @@
 		<defName>RR_PlunderValuables</defName>
 		<label>plunder valuables</label>
 		<description>Opportunistic raiders head for the colony's valuables. They don't think it's worth dying for, and will give up if they take too many losses.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<worker Class="Rokk.ReasonableRaids.RaidGoals.Plunder.RaidGoalWorker_PlunderValuables">
 			<amountPerPoint>2</amountPerPoint>
 			<maxColonyFraction>0.3</maxColonyFraction>
@@ -89,6 +91,7 @@
 		<defName>RR_Abduction</defName>
 		<label>abduction</label>
 		<description>The raiders want to take captives. They will try to abduct your colonists, and leave as soon as they have enough.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<!-- A bit lower than the others, because losing people hurts more than losing things -->
 		<selectionWeight>0.75</selectionWeight>
 		<strategies>
@@ -120,6 +123,7 @@
 		<defName>RR_Rescue</defName>
 		<label>prison break</label>
 		<description>The raiders want to free their own people. They will leave when the colony is no longer holding any of their faction's people as prisoners or slaves.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<!-- High, because this is only possible for factions whose people you're holding -->
 		<selectionWeight>4</selectionWeight>
 		<strategies>
@@ -176,6 +180,7 @@
 		<defName>RR_Retaliation</defName>
 		<label>retaliation</label>
 		<description>The raiders want revenge for something the colony did to their faction. They will leave once they've done enough damage.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<!-- So high that a faction with a grudge practically always picks this -->
 		<selectionWeight>1000</selectionWeight>
 		<strategies>
@@ -223,6 +228,7 @@
 		<defName>RR_Sabotage</defName>
 		<label>sabotage</label>
 		<description>A small group of raiders wants to cripple the colony. They will try to destroy generators, batteries and comms consoles, and leave before things get too dangerous.</description>
+		<possibleInSpace>true</possibleInSpace>
 		<selectionWeight>1</selectionWeight>
 		<!-- Less advanced factions wouldn't know what to break -->
 		<minTechLevel>Industrial</minTechLevel>

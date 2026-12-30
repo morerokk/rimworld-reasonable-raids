@@ -1,4 +1,5 @@
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Verse;
 using Verse.AI;
 
@@ -12,9 +13,9 @@ namespace Rokk.ReasonableRaids.Targeted
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
-            if (pawn.CanReachMapEdge()
+            if (EscapeUtility.CanWalkOut(pawn)
                 || !pawn.CanReach(pawn.mindState.duty.focus.Cell, PathEndMode.OnCell, Danger.Deadly)
-                || !RCellFinder.TryFindBestExitSpot(pawn, out IntVec3 exit, TraverseMode.PassAllDestroyableThings))
+                || !EscapeUtility.TryFindExit(pawn, out IntVec3 exit, TraverseMode.PassAllDestroyableThings))
             {
                 return null;
             }

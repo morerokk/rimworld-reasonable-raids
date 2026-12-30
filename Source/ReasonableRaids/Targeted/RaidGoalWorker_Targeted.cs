@@ -119,7 +119,7 @@ namespace Rokk.ReasonableRaids.Targeted
             // Things that block movement have no room of their own. If those are against an outer wall, the inside is the right side.
             result = thing.OccupiedRect().Concat(GenAdj.CellsAdjacent8Way(thing))
                 .Where(cell => cell.InBounds(map) && cell.Standable(map) && (room == null || cell.GetRoom(map) == room))
-                .OrderBy(cell => cell.GetRoom(map)?.TouchesMapEdge ?? true)
+                .OrderBy(cell => !(cell.GetRoom(map) is Room side) || side.TouchesMapEdge || (map.Biome.inVacuum && side.PsychologicallyOutdoors))
                 .FirstOrFallback(IntVec3.Invalid);
             return result.IsValid;
         }

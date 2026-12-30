@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
+using Rokk.ReasonableRaids.Escape;
 using Rokk.ReasonableRaids.Targeted;
 using UnityEngine;
 using Verse;
@@ -22,7 +23,7 @@ namespace Rokk.ReasonableRaids.RaidGoals.Rescue
         public override PawnDuty MakeDutyFor(Pawn pawn)
         {
             // Freed people don't stay to fight
-            return people.Contains(pawn) ? LordToil_LeaveInOrder.MakeLeaveDuty(DutyDefOf.ExitMapBest) : base.MakeDutyFor(pawn);
+            return people.Contains(pawn) ? LordToil_LeaveInOrder.MakeLeaveDuty(LeaveDuty) : base.MakeDutyFor(pawn);
         }
 
         public override void Update(Map map, List<Lord> lords)
@@ -71,7 +72,8 @@ namespace Rokk.ReasonableRaids.RaidGoals.Rescue
             {
                 return RaidGoalWorker_Rescue.IsHeld(person) || person.Downed;
             }
-            return !(person.ParentHolder is Pawn_CarryTracker carrier && carrier.pawn.Faction == faction);
+            return !(person.ParentHolder is Building_RaiderShuttle)
+                && !(person.ParentHolder is Pawn_CarryTracker carrier && carrier.pawn.Faction == faction);
         }
 
         private bool IsFree(Pawn person, Map map)

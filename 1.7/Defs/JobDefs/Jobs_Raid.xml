@@ -19,6 +19,12 @@
 	</JobDef>
 
 	<JobDef>
+		<defName>RR_BoardShuttle</defName>
+		<driverClass>Rokk.ReasonableRaids.Escape.JobDriver_BoardShuttle</driverClass>
+		<reportString>boarding TargetA.</reportString>
+	</JobDef>
+
+	<JobDef>
 		<defName>RR_EnterStolenShip</defName>
 		<driverClass>Rokk.ReasonableRaids.RaidGoals.ShipTakeover.JobDriver_EnterStolenShip</driverClass>
 		<reportString>getting into TargetA.</reportString>

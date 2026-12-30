@@ -1,5 +1,6 @@
 using System.Linq;
 using RimWorld;
+using Rokk.ReasonableRaids.RaidGoals;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
@@ -39,12 +40,12 @@ namespace Rokk.ReasonableRaids.Targeted
     /// <summary>The raid is over, and everyone goes straight home. Raiders who are carrying loot or a person keep it.</summary>
     public class LordToil_LeaveInOrder : LordToil
     {
-        private readonly DutyDef leaveDuty;
+        private readonly bool inPeace;
 
         /// <param name="inPeace">Whether the raiders and the colony leave each other alone. Turrets won't shoot at them either.</param>
         public LordToil_LeaveInOrder(bool inPeace = false)
         {
-            leaveDuty = inPeace ? TargetedDefOf.RR_LeaveInPeace : DutyDefOf.ExitMapBest;
+            this.inPeace = inPeace;
         }
 
         public static PawnDuty MakeLeaveDuty(DutyDef def)
@@ -57,6 +58,7 @@ namespace Rokk.ReasonableRaids.Targeted
 
         public override void UpdateAllDuties()
         {
+            DutyDef leaveDuty = inPeace ? TargetedDefOf.RR_LeaveInPeace : Map.GetComponent<RaidPlanTracker>().PlanFor(lord)?.LeaveDuty ?? DutyDefOf.ExitMapBest;
             // Someone who's already at the map edge leaves the map, and with that the lord, as soon as their job is interrupted
             foreach (Pawn pawn in lord.ownedPawns.ToList())
             {

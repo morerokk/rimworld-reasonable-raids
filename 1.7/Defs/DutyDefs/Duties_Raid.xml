@@ -177,6 +177,23 @@
 		</thinkNode>
 	</DutyDef>
 
+	<!-- For raids in space, where they can't walk off the map -->
+	<DutyDef>
+		<defName>RR_LeaveByShuttle</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="Rokk.ReasonableRaids.Escape.JobGiver_BoardShuttle" />
+				<!-- The shuttle isn't there yet -->
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>25</targetAcquireRadius>
+					<targetKeepRadius>28</targetKeepRadius>
+					<needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+				</li>
+			</subNodes>
+		</thinkNode>
+	</DutyDef>
+
 	<!-- For mechanoids. Like vanilla's AssaultColony, but they only start on random buildings when there's nobody left to fight. -->
 	<DutyDef>
 		<defName>RR_BreakDefence</defName>

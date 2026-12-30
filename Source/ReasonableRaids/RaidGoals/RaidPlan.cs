@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace Rokk.ReasonableRaids.RaidGoals
@@ -30,6 +32,15 @@ namespace Rokk.ReasonableRaids.RaidGoals
 
         /// <summary>Whether raiders who were waiting in peace are done with that, for example because the player attacked them.</summary>
         public bool truceOver;
+
+        /// <summary>Only for raids in space: where the raiders' shuttle goes.</summary>
+        public ShuttleDock dock;
+
+        /// <summary>The raiders' only way out in space. Null once it's gone.</summary>
+        public Building_RaiderShuttle shuttle;
+
+        /// <summary>What raiders do when it's time to go.</summary>
+        public DutyDef LeaveDuty => dock != null ? EscapeDefOf.RR_LeaveByShuttle : DutyDefOf.ExitMapBest;
 
         public List<Lord> LordsOn(Map map)
         {
@@ -82,6 +93,15 @@ namespace Rokk.ReasonableRaids.RaidGoals
             return "ReasonableRaids.OfferPayment.Text".Translate(faction.def.pawnsPlural, faction.NameColored, GenLabel.ThingsLabel(offer)).CapitalizeFirst();
         }
 
+        /// <summary>
+        /// The window where the player makes an offer, for plans that need more than a yes or no. If this is null, the player
+        /// is asked whether to hand over what <see cref="TryMakeOffer"/> picked.
+        /// </summary>
+        public virtual Window MakeOfferWindow(Pawn negotiator)
+        {
+            return null;
+        }
+
         /// <summary>The raiders take what they were offered.</summary>
         public virtual void AcceptOffer(List<ThingCount> offer)
         {
@@ -126,6 +146,20 @@ namespace Rokk.ReasonableRaids.RaidGoals
         {
         }
 
+        /// <summary>Sends the shuttle that the raiders will leave with, if they need one.</summary>
+        public void SendShuttle(Map map)
+        {
+            if (dock == null)
+            {
+                return;
+            }
+            shuttle = (Building_RaiderShuttle)ThingMaker.MakeThing(EscapeDefOf.RR_RaiderShuttle);
+            shuttle.SetFaction(faction);
+            // The game also uses this for the shuttle on its way down
+            shuttle.Rotation = dock.rotation;
+            GenSpawn.Spawn(SkyfallerMaker.MakeSkyfaller(EscapeDefOf.RR_RaiderShuttleIncoming, shuttle), dock.position, map, dock.rotation);
+        }
+
         public virtual void Notify_PawnLost(Pawn pawn, PawnLostCondition condition)
         {
             // The same conditions that vanilla counts towards raiders fleeing
@@ -140,6 +174,8 @@ namespace Rokk.ReasonableRaids.RaidGoals
             Scribe_Defs.Look(ref goal, "goal");
             Scribe_References.Look(ref faction, "faction");
             Scribe_Values.Look(ref outcome, "outcome", RaidOutcome.InProgress);
+            Scribe_Deep.Look(ref dock, "dock");
+            Scribe_References.Look(ref shuttle, "shuttle");
             Scribe_Values.Look(ref pawnsTotal, "pawnsTotal", 0);
             Scribe_Values.Look(ref pawnsLost, "pawnsLost", 0);
             Scribe_Collections.Look(ref lordIds, "lordIds", LookMode.Value);

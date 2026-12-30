@@ -21,6 +21,12 @@ namespace Rokk.ReasonableRaids.RaidGoals
         /// <summary>Whether this goal is for mechanoids instead of people. They never share goals.</summary>
         public bool forMechanoids;
 
+        /// <summary>
+        /// Whether raids in space can have this goal. The raiders leave with a shuttle there, because they can't walk off the map.
+        /// Goals of other mods have to use <see cref="Escape.EscapeUtility"/> for that.
+        /// </summary>
+        public bool possibleInSpace;
+
         /// <summary>Holds the goal's logic and its tuning values.</summary>
         public RaidGoalWorker worker = new RaidGoalWorker();
 

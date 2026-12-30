@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using RimWorld;
 using RimWorld.QuestGen;
 using Rokk.ReasonableRaids.Compat;
+using Rokk.ReasonableRaids.Escape;
 using Verse;
 
 namespace Rokk.ReasonableRaids.RaidGoals
@@ -40,8 +41,8 @@ namespace Rokk.ReasonableRaids.RaidGoals
         public static bool IsOrdinaryRaid(IncidentParms parms)
         {
             return parms.raidStrategy == null
-                // Nobody can leave a map in space, so raiders there couldn't do anything with their goal
-                && parms.target is Map map && map.IsPlayerHome && map.CanEverExit
+                // Raiders who can't leave couldn't do anything with their goal
+                && parms.target is Map map && map.IsPlayerHome && (map.CanEverExit || EscapeUtility.NeedsShuttle(map))
                 && parms.attackTargets.NullOrEmpty()
                 && parms.controllerPawn == null
                 && parms.pawnKind == null
@@ -65,6 +66,10 @@ namespace Rokk.ReasonableRaids.RaidGoals
             List<RaidGoalDef> candidates = forcedGoal != null
                 ? new List<RaidGoalDef> { forcedGoal }
                 : PossibleGoalsFor(parms).Where(goal => IsAllowed(goal, parms)).ToList();
+            if (EscapeUtility.NeedsShuttle((Map)parms.target))
+            {
+                candidates.RemoveAll(goal => !goal.possibleInSpace);
+            }
 
             while (candidates.TryRandomElementByWeight(goal => forcedGoal != null ? 1f : goal.worker.SelectionWeight(parms), out RaidGoalDef goal))
             {
@@ -150,7 +155,7 @@ namespace Rokk.ReasonableRaids.RaidGoals
                 return false;
             }
 
-            RaidPlan plan = goal.worker.TryMakePlan(parms);
+            RaidPlan plan = EscapeUtility.TryFindDock(parms, out ShuttleDock dock) ? goal.worker.TryMakePlan(parms) : null;
             if (plan == null)
             {
                 return false;
@@ -158,6 +163,11 @@ namespace Rokk.ReasonableRaids.RaidGoals
 
             // If this is still null, vanilla picks a strategy. The plan can also have picked one.
             parms.raidStrategy = strategy ?? parms.raidStrategy;
+            if (dock != null)
+            {
+                plan.dock = dock;
+                EscapeUtility.ChooseLandingSpot(parms);
+            }
             pendingPlans.AddOrUpdate(parms, plan);
             return true;
         }

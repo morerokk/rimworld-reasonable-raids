@@ -1,4 +1,5 @@
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Verse;
 using Verse.AI;
 
@@ -17,7 +18,9 @@ namespace Rokk.ReasonableRaids.Targeted
         /// <summary>Makes a job to break the first thing on the way there, or returns null if nothing is in the way.</summary>
         public static Job TryMakeBreakThroughJob(Pawn pawn, IntVec3 destination)
         {
-            PathFinderCostTuning? tuning = Core.Settings.AllowsShortcutsFor(pawn) ? (PathFinderCostTuning?)null : avoidWalls;
+            // In space, every hole in a wall lets the air out
+            bool allowShortcuts = Core.Settings.AllowsShortcutsFor(pawn) && !EscapeUtility.NeedsShuttle(pawn.Map);
+            PathFinderCostTuning? tuning = allowShortcuts ? (PathFinderCostTuning?)null : avoidWalls;
             Thing blocker = FindFirstBlocker(pawn, destination, tuning, out IntVec3 cellBefore);
             if (tuning == null && blocker?.def.building?.shipPart == true && pawn.RaceProps.Humanlike)
             {

@@ -1,5 +1,6 @@
 using System.Linq;
 using RimWorld;
+using Rokk.ReasonableRaids.Escape;
 using Rokk.ReasonableRaids.Targeted;
 using Verse;
 using Verse.AI;
@@ -32,8 +33,8 @@ namespace Rokk.ReasonableRaids.RaidGoals.Rescue
                 || !plan.PeopleToCarry(pawn.Map)
                     .Where(person => pawn.CanReserveAndReach(person, PathEndMode.ClosestTouch, Danger.Deadly))
                     .TryMinBy(person => person.Position.DistanceToSquared(pawn.Position), out Pawn closest)
-                || !pawn.CanReachMapEdge()
-                || !RCellFinder.TryFindBestExitSpot(pawn, out IntVec3 exit))
+                || !EscapeUtility.CanWalkOut(pawn)
+                || !EscapeUtility.TryFindExit(pawn, out IntVec3 exit))
             {
                 return null;
             }

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+		What raiders leave with in space. A copy of Odyssey's passenger shuttle, because that one always belongs to the player.
+		It has no weight limit, so there's room for the whole raid.
+	-->
+	<ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>RR_RaiderShuttle</defName>
+		<label>raider shuttle</label>
+		<description>A shuttle that's waiting for a group of raiders. It will take off as soon as they're all aboard. If destroyed before that, everyone and everything inside is ejected, and the raiders have no way (or reason) to leave anymore.</description>
+		<thingClass>Rokk.ReasonableRaids.Escape.Building_RaiderShuttle</thingClass>
+		<preventDroppingThingsOn>true</preventDroppingThingsOn>
+		<preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+		<altitudeLayer>Building</altitudeLayer>
+		<pathCost>50</pathCost>
+		<blockWind>true</blockWind>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.5</fillPercent>
+		<size>(3,5)</size>
+		<graphicData>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<texPath>Things/Building/PassengerShuttle/PassengerShuttle</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(3,5)</drawSize>
+			<color>(110,80,75)</color>
+			<shadowData>
+				<volume>(1.8, 1.0, 4.1)</volume>
+				<offset>(-0.1, 0, 0)</offset>
+			</shadowData>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<tickerType>Normal</tickerType>
+		<canOverlapZones>true</canOverlapZones>
+		<killedLeavings>
+			<Steel>50</Steel>
+			<Plasteel>50</Plasteel>
+			<ChunkSlagSteel>4</ChunkSlagSteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</killedLeavings>
+		<rotatable>true</rotatable>
+		<bringAlongOnGravship>false</bringAlongOnGravship>
+		<defaultPlacingRot>East</defaultPlacingRot>
+		<selectable>true</selectable>
+		<terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<drawerType>RealtimeOnly</drawerType>
+		<building>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+			<repairable>false</repairable>
+			<destroySound>BuildingDestroyed_Metal_Big</destroySound>
+			<isInert>true</isInert>
+		</building>
+		<comps>
+			<li Class="CompProperties_AmbientSound">
+				<sound>ShuttleIdle_Ambience</sound>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="ShuttleSkyfallerBase" MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>RR_RaiderShuttleIncoming</defName>
+		<label>raider shuttle (incoming)</label>
+		<thingClass>Rokk.ReasonableRaids.Escape.RaiderShuttleIncoming</thingClass>
+		<rotatable>true</rotatable>
+		<graphicData>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<texPath>Things/Building/PassengerShuttle/PassengerShuttle</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(3,5)</drawSize>
+			<color>(110,80,75)</color>
+		</graphicData>
+		<size>(3,5)</size>
+		<skyfaller>
+			<anticipationSound>Shuttle_Landing</anticipationSound>
+			<anticipationSoundTicks>250</anticipationSoundTicks>
+			<ticksToImpactRange>200~250</ticksToImpactRange>
+			<hitRoof>false</hitRoof>
+			<shadowSize>(3.5,5.5)</shadowSize>
+			<rotationCurve>
+				<points>
+					<li>(0,30)</li>
+					<li>(0.5,5)</li>
+					<li>(0.9,-5)</li>
+					<li>(0.95,0)</li>
+				</points>
+			</rotationCurve>
+			<zPositionCurve>
+				<points>
+					<li>(0.95,2.5)</li>
+					<li>(1,0)</li>
+				</points>
+			</zPositionCurve>
+			<speedCurve>
+				<points>
+					<li>(0.6,0.6)</li>
+					<li>(0.95,0.1)</li>
+				</points>
+			</speedCurve>
+		</skyfaller>
+	</ThingDef>
+
+	<ThingDef ParentName="ShuttleSkyfallerBase" MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>RR_RaiderShuttleLeaving</defName>
+		<label>raider shuttle (leaving)</label>
+		<thingClass>Rokk.ReasonableRaids.Escape.RaiderShuttleLeaving</thingClass>
+		<rotatable>true</rotatable>
+		<graphicData>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<texPath>Things/Building/PassengerShuttle/PassengerShuttle</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(3,5)</drawSize>
+			<color>(110,80,75)</color>
+		</graphicData>
+		<size>(3,5)</size>
+		<skyfaller>
+			<reversed>true</reversed>
+			<anticipationSound>Shuttle_Leaving</anticipationSound>
+			<anticipationSoundTicks>-10</anticipationSoundTicks>
+			<ticksToImpactRange>-40~-15</ticksToImpactRange>
+			<moteSpawnTime>0.05</moteSpawnTime>
+			<shadowSize>(3.5,5.5)</shadowSize>
+			<rotationCurve>
+				<points>
+					<li>(0,0)</li>
+					<li>(0.15,10)</li>
+					<li>(0.5,-5)</li>
+				</points>
+			</rotationCurve>
+			<zPositionCurve>
+				<points>
+					<li>(0,0)</li>
+					<li>(0.08,2)</li>
+				</points>
+			</zPositionCurve>
+			<speedCurve>
+				<points>
+					<li>(0,0.2)</li>
+					<li>(0.4,0.7)</li>
+				</points>
+			</speedCurve>
+		</skyfaller>
+	</ThingDef>
+</Defs>
